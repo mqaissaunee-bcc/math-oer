@@ -528,9 +528,12 @@ footer{
 .license{max-width:70ch}
 
 .sr-only{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  position:absolute!important;width:1px!important;height:1px!important;
+  max-width:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);
+  white-space:nowrap;border:0;
 }
+.sr-only table{min-width:0;width:1px;table-layout:fixed}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -703,6 +706,92 @@ html{font-size:100%}
 @media (max-width:520px){ .pn{max-width:100%;flex:1 1 100%} .pn.next{text-align:left} }
 @media print{ #prevNext,.chapnav{display:none} }
 
+/* ============================================================
+   COLLAPSIBLE CHROME + SCAFFOLDED HINTS
+   ============================================================ */
+details.chrome{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper-2);margin:0 0 var(--s4);
+}
+details.chrome > summary{
+  cursor:pointer;list-style:none;padding:.55rem .8rem;min-height:40px;
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.8rem;font-weight:650;color:var(--ink-soft);
+}
+details.chrome > summary::-webkit-details-marker{display:none}
+details.chrome > summary::before{
+  content:"\25B8";color:var(--accent);font-size:.72rem;transition:transform .18s ease;
+}
+details.chrome[open] > summary::before{transform:rotate(90deg)}
+details.chrome > summary:hover{background:var(--paper-3);color:var(--ink)}
+details.chrome .chrome-body{padding:0 .8rem .8rem}
+details.chrome .chrome-body > :last-child{margin-bottom:0}
+details.chrome.attribution{border-left:3px solid var(--accent);padding:0}
+details.chrome.attribution .chrome-body{
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+details.chrome.attribution p{margin:0 0 .5rem}
+
+/* rail groups fold away on small screens */
+details.railgroup{margin:0 0 var(--s3)}
+details.railgroup > summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;padding:.4rem 0;min-height:32px;
+  display:flex;align-items:center;gap:.4rem;
+}
+details.railgroup > summary::-webkit-details-marker{display:none}
+details.railgroup > summary::before{
+  content:"\25B8";font-size:.7rem;color:var(--accent);transition:transform .18s ease;
+}
+details.railgroup[open] > summary::before{transform:rotate(90deg)}
+details.railgroup > summary:hover{color:var(--ink)}
+
+/* ---- tiered hints ---- */
+.hints{
+  border:1px dashed var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper-2);padding:.65rem .8rem;margin:0 0 var(--s3);
+}
+.hints .hint{
+  margin:0 0 .55rem;padding-left:1.6rem;position:relative;
+  font-size:.95rem;
+}
+.hints .hint::before{
+  content:attr(data-n);position:absolute;left:0;top:.1em;
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+  border:1px solid var(--accent);border-radius:99px;
+  width:1.15rem;height:1.15rem;display:flex;align-items:center;justify-content:center;
+}
+.hints .hint[hidden]{display:none}
+.hint-btn{
+  font-family:var(--sans);font-size:.8rem;font-weight:650;
+  min-height:40px;padding:.4rem .8rem;
+  border:1px solid var(--accent);border-radius:var(--radius);
+  background:transparent;color:var(--accent);cursor:pointer;
+}
+.hint-btn:hover{background:var(--accent-soft)}
+.hint-btn[disabled]{opacity:.5;cursor:default;border-color:var(--rule-strong);color:var(--ink-faint)}
+.hint-lead{
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-faint);
+  margin:0 0 .5rem;
+}
+
+/* ---- inline SVG figures ---- */
+.svgfig{width:100%;height:auto;display:block}
+.svgfig .ink{fill:var(--ink)}
+.svgfig .soft{fill:var(--ink-soft)}
+.svgfig .faint{fill:var(--ink-faint)}
+.svgfig .stroke-ink{stroke:var(--ink);fill:none}
+.svgfig .stroke-accent{stroke:var(--accent);fill:none}
+.svgfig .stroke-rule{stroke:var(--rule-strong);fill:none}
+.svgfig .fill-accent{fill:var(--accent)}
+.svgfig .fill-soft{fill:var(--paper-3)}
+.svgfig .fill-accent-soft{fill:var(--accent-soft)}
+.svgfig .fill-moss{fill:var(--moss)}
+.svgfig .stroke-moss{stroke:var(--moss);fill:none}
+.svgfig .stroke-brick{stroke:var(--brick);fill:none}
+.svgfig text{font-family:var(--sans);font-size:13px}
+
 </style>
 </head>
 <body data-section="1.0">
@@ -734,8 +823,9 @@ html{font-size:100%}
 
 <nav class="rail" aria-label="Contents">
   <div class="chapnav" id="chapterNav"></div>
-  <h2>In this section</h2>
-  <ol id="railList">
+  <details class="railgroup" open>
+    <summary>In this section</summary>
+    <ol id="railList">
     <li><a href="#p-open" data-acc="open"><span class="num">&#9679;</span>Why this chapter exists</a></li>
     <li><a href="#p-six" data-acc="six"><span class="num">1</span>The six functions</a></li>
     <li><a href="#p-values" data-acc="values"><span class="num">2</span>Exact values</a></li>
@@ -743,7 +833,8 @@ html{font-size:100%}
     <li><a href="#p-other" data-acc="other"><span class="num">4</span>Tangent &amp; reciprocals</a></li>
     <li><a href="#p-practice" data-acc="practice"><span class="num">5</span>Practice</a></li>
     <li><a href="#p-wrap" data-acc="wrap"><span class="num">6</span>Exercises &amp; summary</a></li>
-  </ol>
+    </ol>
+  </details>
   <div class="acc-controls" style="margin-top:var(--s3);display:block">
     <button type="button" class="btn" id="expandAll" style="width:100%;margin-bottom:.35rem">Expand all</button>
     <button type="button" class="btn" id="collapseAll" style="width:100%">Collapse all</button>
@@ -848,10 +939,12 @@ html{font-size:100%}
       <p style="font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);margin-top:var(--s3);margin-bottom:0">
         Watch the vertical green segment. Its <em>height</em> is sin&#8201;&#952;, and as you drag, that height is carried to the right to trace the sine curve. The sine graph is not a new object — it is the unit circle unrolled.
       </p>
-      <table class="sr-only" id="ucTable">
-        <caption>Current values from the unit circle explorer</caption>
-        <tbody></tbody>
-      </table>
+      <div class="sr-only">
+        <table id="ucTable">
+          <caption>Current values from the unit circle explorer</caption>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -1357,6 +1450,11 @@ html{font-size:100%}
     <math display="block"><mrow><mi>y</mi><mo>=</mo><mo>&#8722;</mo><mn>3</mn><mi>sin</mi><mo>&#8289;</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>&#8722;</mo><mi>&#960;</mi><mo>)</mo></mrow><mo>+</mo><mn>1</mn></mrow></math>
   </div>
 
+  <div class="hints">
+    <p class="hint">Amplitude, vertical shift, and midline can be read straight off. Do those first and bank them.</p>
+    <p class="hint">The inside is 2x &#8722; &#960;, which is not yet in the form B(x &#8722; C). Factor the 2 out of <em>both</em> terms before reading any shift.</p>
+    <p class="hint">After factoring you have 2(x &#8722; &#960;/2). Now B = 2 gives the period and C = &#960;/2 gives the phase shift.</p>
+  </div>
   <details class="step"><summary><span class="step-num">1</span> Rewrite in standard form</summary>
     <div class="step-body">
       <p>The inside is 2x &#8722; &#960;, not 2(x &#8722; C). Factor the 2 out of both terms:</p>
@@ -1792,8 +1890,17 @@ function css(name){
 /* Fit a canvas to its container at device pixel ratio.
    Returns {ctx, W, H} in CSS pixels. Aspect comes from the markup attributes. */
 function fit(canvas){
-  var parent = canvas.parentNode;
-  var cssW = parent.clientWidth - 2;
+  /* Measure the canvas itself. Measuring the parent overstates the width by
+     the parent's padding, which squashes every drawing horizontally and, worse,
+     throws off pointer hit-testing by the same proportion. */
+  var cssW = canvas.clientWidth || Math.round(canvas.getBoundingClientRect().width);
+  if(!cssW){
+    /* laid out but hidden: fall back to the parent's content box */
+    var parent = canvas.parentNode, ps = getComputedStyle(parent);
+    cssW = parent.clientWidth
+         - (parseFloat(ps.paddingLeft) || 0)
+         - (parseFloat(ps.paddingRight) || 0);
+  }
   if(cssW < 40) cssW = 40;
   var aspect = (canvas.getAttribute('height')|0) / (canvas.getAttribute('width')|0);
   var cssH = Math.round(cssW * aspect);
@@ -2934,27 +3041,69 @@ var ACC=(function(){
 
   return {open:function(k){ setOpen(k,true); }};
 })();
+
 /* ============================================================
-   CHAPTER NAVIGATION
-   Edit this one array when a new section is published.
+   TIERED HINTS (optional scaffolding on worked examples)
    ============================================================ */
+(function(){
+  [].forEach.call(document.querySelectorAll('.hints'),function(box){
+    var hints=[].slice.call(box.querySelectorAll('.hint'));
+    if(!hints.length) return;
+    var shown=0;
+    hints.forEach(function(h,i){ h.setAttribute('hidden',''); h.setAttribute('data-n',i+1); });
+    var lead=document.createElement('p');
+    lead.className='hint-lead';
+    lead.textContent='Stuck? Take a nudge before the full solution.';
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='hint-btn';
+    btn.textContent='Show a hint (1 of '+hints.length+')';
+    btn.addEventListener('click',function(){
+      if(shown>=hints.length) return;
+      hints[shown].removeAttribute('hidden');
+      shown++;
+      if(shown>=hints.length){
+        btn.textContent='That is every hint';
+        btn.disabled=true;
+      } else {
+        btn.textContent='Show another hint ('+(shown+1)+' of '+hints.length+')';
+      }
+    });
+    box.insertBefore(lead,box.firstChild);
+    box.appendChild(btn);
+  });
+})();
+
+/* rail groups: open on wide screens, folded away on narrow ones */
+(function(){
+  var groups=document.querySelectorAll('details.railgroup');
+  if(!groups.length || !window.matchMedia) return;
+  var mq=window.matchMedia('(min-width: 1040px)');
+  function sync(){ [].forEach.call(groups,function(g){ g.open = mq.matches; }); }
+  sync();
+  if(mq.addEventListener) mq.addEventListener('change',sync);
+  else if(mq.addListener) mq.addListener(sync);
+})();
 var NAV=[
  {n:'1.0', t:'Review of Trigonometric Functions and Their Graphs', f:'1-0-review-of-trig-functions.html', ready:true, parts:6},
  {n:'1.1', t:'Solving Basic Trigonometric Equations',              f:'1-1-solving-basic-trig-equations.html', ready:true, parts:5},
- {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:false},
- {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:false},
+ {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:true, parts:5},
+ {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:true, parts:6},
  {n:'1.4', t:'Solving Trig Equations Using Inverse Functions',     f:'1-4-solving-with-inverses.html', ready:false},
  {n:'1.5', t:'Trigonometric Identities',                           f:'1-5-trigonometric-identities.html', ready:false},
  {n:'1.6', t:'Addition and Subtraction Identities',                f:'1-6-addition-subtraction-identities.html', ready:false},
  {n:'1.7', t:'Solving Trigonometric Equations',                    f:'1-7-solving-trig-equations.html', ready:false}
 ];
 var HUB='index.html';
+var TOOLS=[
+ {t:'TI-84 simulator',  d:'A working calculator in your browser', f:'tools-ti-84-simulator.html'},
+ {t:'Keystroke guide',  d:'Worked examples, discipline by discipline', f:'tools-ti-84-keystroke-guide.html'}
+];
 
 (function(){
   var here=document.body.getAttribute('data-section');
   var host=document.getElementById('chapterNav');
   if(host){
-    var html='<h2>Chapter 1</h2><ol>';
+    var html='<details class="railgroup" open><summary>Chapter 1</summary><ol>';
     NAV.forEach(function(s){
       if(s.n===here){
         html+='<li><span class="here"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></span></li>';
@@ -2964,7 +3113,12 @@ var HUB='index.html';
         html+='<li><span class="soon"><span class="sn">'+s.n+'</span><span>'+s.t+' \u2014 not yet published</span></span></li>';
       }
     });
-    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a>';
+    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a></details>';
+    html+='<details class="railgroup" open><summary>Tools</summary><ol>';
+    TOOLS.forEach(function(t){
+      html+='<li><a href="'+t.f+'"><span class="sn">&#9744;</span><span>'+t.t+'</span></a></li>';
+    });
+    html+='</ol></details>';
     host.innerHTML=html;
   }
   var pn=document.getElementById('prevNext');

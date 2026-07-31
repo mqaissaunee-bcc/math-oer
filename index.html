@@ -810,10 +810,9 @@ a.seccard.ready::after{
     <p style="margin-bottom:0">Built to WCAG 2.1 AA. Every interactive is keyboard-operable, every graph has a text alternative, color is never the only signal, text size is adjustable, dark mode follows your system setting, and reduced-motion preferences are honored. If you hit a barrier, tell your instructor &#8212; it will be fixed.</p>
   </div>
 
-  <div class="card">
-    <span class="card-label">Tools</span>
-    <p style="margin-bottom:0">A TI-84 simulator and a keystroke tutorial accompany this text. Each section's <em>Calculator corner</em> points to the specific keys for that topic.</p>
-  </div>
+  <h2 style="margin-top:var(--s6)">Tools</h2>
+  <p class="prose">These accompany the text. Each section's <em>Calculator corner</em> links to the relevant keys.</p>
+  <div class="hub-grid" id="toolGrid"></div>
 
 </main>
 </div>
@@ -838,14 +837,18 @@ function redrawAll(){}
 var NAV=[
  {n:'1.0', t:'Review of Trigonometric Functions and Their Graphs', f:'1-0-review-of-trig-functions.html', ready:true, parts:6},
  {n:'1.1', t:'Solving Basic Trigonometric Equations',              f:'1-1-solving-basic-trig-equations.html', ready:true, parts:5},
- {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:false},
- {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:false},
+ {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:true, parts:5},
+ {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:true, parts:6},
  {n:'1.4', t:'Solving Trig Equations Using Inverse Functions',     f:'1-4-solving-with-inverses.html', ready:false},
  {n:'1.5', t:'Trigonometric Identities',                           f:'1-5-trigonometric-identities.html', ready:false},
  {n:'1.6', t:'Addition and Subtraction Identities',                f:'1-6-addition-subtraction-identities.html', ready:false},
  {n:'1.7', t:'Solving Trigonometric Equations',                    f:'1-7-solving-trig-equations.html', ready:false}
 ];
 var HUB='index.html';
+var TOOLS=[
+ {t:'TI-84 simulator',  d:'A working calculator in your browser', f:'tools-ti-84-simulator.html'},
+ {t:'Keystroke guide',  d:'Worked examples, discipline by discipline', f:'tools-ti-84-keystroke-guide.html'}
+];
 
 (function(){
   var here=document.body.getAttribute('data-section');
@@ -862,6 +865,11 @@ var HUB='index.html';
       }
     });
     html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a>';
+    html+='<h2 style="margin-top:var(--s3)">Tools</h2><ol>';
+    TOOLS.forEach(function(t){
+      html+='<li><a href="'+t.f+'"><span class="sn">&#9744;</span><span>'+t.t+'</span></a></li>';
+    });
+    html+='</ol>';
     host.innerHTML=html;
   }
   var pn=document.getElementById('prevNext');
@@ -962,12 +970,25 @@ function render(){
 render();
 
 (function(){
+  var tg=document.getElementById('toolGrid');
+  if(tg){
+    tg.innerHTML=TOOLS.map(function(t){
+      return '<a class="seccard ready" href="'+t.f+'">'+
+        '<div class="sechead"><span class="secnum">&#9744;</span><h3>'+t.t+'</h3></div>'+
+        '<ul><li>'+t.d+'</li></ul>'+
+        '<div class="status"><span class="pill new">Always available</span></div></a>';
+    }).join('');
+  }
+})();
+
+(function(){
   var fl=document.getElementById('fileList');
   if(fl){
     fl.innerHTML='<li>index.html &#8212; this page</li>'+
       NAV.filter(function(s){return s.ready;}).map(function(s){
         return '<li>'+s.f+'</li>';
-      }).join('');
+      }).join('')+
+      TOOLS.map(function(t){ return '<li>'+t.f+'</li>'; }).join('');
   }
   var note=document.getElementById('hostNote');
   if(note){

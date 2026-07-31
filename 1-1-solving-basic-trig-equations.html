@@ -529,9 +529,12 @@ footer{
 .license{max-width:70ch}
 
 .sr-only{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  position:absolute!important;width:1px!important;height:1px!important;
+  max-width:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);
+  white-space:nowrap;border:0;
 }
+.sr-only table{min-width:0;width:1px;table-layout:fixed}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -704,6 +707,92 @@ html{font-size:100%}
 @media (max-width:520px){ .pn{max-width:100%;flex:1 1 100%} .pn.next{text-align:left} }
 @media print{ #prevNext,.chapnav{display:none} }
 
+/* ============================================================
+   COLLAPSIBLE CHROME + SCAFFOLDED HINTS
+   ============================================================ */
+details.chrome{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper-2);margin:0 0 var(--s4);
+}
+details.chrome > summary{
+  cursor:pointer;list-style:none;padding:.55rem .8rem;min-height:40px;
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.8rem;font-weight:650;color:var(--ink-soft);
+}
+details.chrome > summary::-webkit-details-marker{display:none}
+details.chrome > summary::before{
+  content:"\25B8";color:var(--accent);font-size:.72rem;transition:transform .18s ease;
+}
+details.chrome[open] > summary::before{transform:rotate(90deg)}
+details.chrome > summary:hover{background:var(--paper-3);color:var(--ink)}
+details.chrome .chrome-body{padding:0 .8rem .8rem}
+details.chrome .chrome-body > :last-child{margin-bottom:0}
+details.chrome.attribution{border-left:3px solid var(--accent);padding:0}
+details.chrome.attribution .chrome-body{
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+details.chrome.attribution p{margin:0 0 .5rem}
+
+/* rail groups fold away on small screens */
+details.railgroup{margin:0 0 var(--s3)}
+details.railgroup > summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;padding:.4rem 0;min-height:32px;
+  display:flex;align-items:center;gap:.4rem;
+}
+details.railgroup > summary::-webkit-details-marker{display:none}
+details.railgroup > summary::before{
+  content:"\25B8";font-size:.7rem;color:var(--accent);transition:transform .18s ease;
+}
+details.railgroup[open] > summary::before{transform:rotate(90deg)}
+details.railgroup > summary:hover{color:var(--ink)}
+
+/* ---- tiered hints ---- */
+.hints{
+  border:1px dashed var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper-2);padding:.65rem .8rem;margin:0 0 var(--s3);
+}
+.hints .hint{
+  margin:0 0 .55rem;padding-left:1.6rem;position:relative;
+  font-size:.95rem;
+}
+.hints .hint::before{
+  content:attr(data-n);position:absolute;left:0;top:.1em;
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+  border:1px solid var(--accent);border-radius:99px;
+  width:1.15rem;height:1.15rem;display:flex;align-items:center;justify-content:center;
+}
+.hints .hint[hidden]{display:none}
+.hint-btn{
+  font-family:var(--sans);font-size:.8rem;font-weight:650;
+  min-height:40px;padding:.4rem .8rem;
+  border:1px solid var(--accent);border-radius:var(--radius);
+  background:transparent;color:var(--accent);cursor:pointer;
+}
+.hint-btn:hover{background:var(--accent-soft)}
+.hint-btn[disabled]{opacity:.5;cursor:default;border-color:var(--rule-strong);color:var(--ink-faint)}
+.hint-lead{
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-faint);
+  margin:0 0 .5rem;
+}
+
+/* ---- inline SVG figures ---- */
+.svgfig{width:100%;height:auto;display:block}
+.svgfig .ink{fill:var(--ink)}
+.svgfig .soft{fill:var(--ink-soft)}
+.svgfig .faint{fill:var(--ink-faint)}
+.svgfig .stroke-ink{stroke:var(--ink);fill:none}
+.svgfig .stroke-accent{stroke:var(--accent);fill:none}
+.svgfig .stroke-rule{stroke:var(--rule-strong);fill:none}
+.svgfig .fill-accent{fill:var(--accent)}
+.svgfig .fill-soft{fill:var(--paper-3)}
+.svgfig .fill-accent-soft{fill:var(--accent-soft)}
+.svgfig .fill-moss{fill:var(--moss)}
+.svgfig .stroke-moss{stroke:var(--moss);fill:none}
+.svgfig .stroke-brick{stroke:var(--brick);fill:none}
+.svgfig text{font-family:var(--sans);font-size:13px}
+
 </style>
 </head>
 <body data-section="1.1">
@@ -735,15 +824,17 @@ html{font-size:100%}
 
 <nav class="rail" aria-label="Contents">
   <div class="chapnav" id="chapterNav"></div>
-  <h2>In this section</h2>
-  <ol id="railList">
+  <details class="railgroup" open>
+    <summary>In this section</summary>
+    <ol id="railList">
     <li><a href="#p-open" data-acc="open"><span class="num">&#9679;</span>Why the pyramids</a></li>
     <li><a href="#p-linear" data-acc="linear"><span class="num">1</span>Linear equations</a></li>
     <li><a href="#p-single" data-acc="single"><span class="num">2</span>A single function</a></li>
     <li><a href="#p-multiple" data-acc="multiple"><span class="num">3</span>Multiple angles</a></li>
     <li><a href="#p-apply" data-acc="apply"><span class="num">4</span>Real-world models</a></li>
     <li><a href="#p-practice" data-acc="practice"><span class="num">5</span>Practice &amp; exercises</a></li>
-  </ol>
+    </ol>
+  </details>
   <div class="acc-controls" style="margin-top:var(--s3);display:block">
     <button type="button" class="btn" id="expandAll" style="width:100%;margin-bottom:.35rem">Expand all</button>
     <button type="button" class="btn" id="collapseAll" style="width:100%">Collapse all</button>
@@ -752,11 +843,14 @@ html{font-size:100%}
 
 <main id="main">
 
-<div class="attribution">
+<details class="chrome attribution">
+  <summary>Source, licence, and what was changed</summary>
+  <div class="chrome-body">
   <p><strong>Attribution.</strong> This section is adapted from <em>Precalculus 2e</em> by Jay Abramson et&#160;al., published by OpenStax and licensed <span class="cc">CC BY 4.0</span>. The original is free at <span style="font-family:var(--mono);font-size:.8rem">openstax.org/books/precalculus-2e</span>. Chapter-opener photograph of the Egyptian pyramids: credit Oisin Mulvihill, from the same source.</p>
   <p><strong>Changes made.</strong> Reorganized into collapsible parts for on-screen reading; static figures replaced with interactive graphs generated in the browser; worked examples rebuilt with step-by-step disclosure; real-world analogies, additional commentary on common errors, a solution-family explorer, self-check questions, and calculator notes added.</p>
   <p>This adaptation is likewise released under <span class="cc">CC BY 4.0</span>. Math 153, Brookdale Community College.</p>
-</div>
+  </div>
+</details>
 
 <!-- ============ OPENER ============ -->
 <section class="acc" id="p-open" data-acc="open" data-open="true">
@@ -771,6 +865,64 @@ html{font-size:100%}
     <div class="prose">
       <p>Thales of Miletus (circa 625&#8211;547 BC) is remembered as the founder of geometry. The legend is that he measured the height of the Great Pyramid of Giza without climbing it. He waited until his own shadow was exactly as long as he was tall, then measured the pyramid's shadow &#8212; at that moment, the pyramid's height had to equal the length of its shadow too. The reasoning is <em>similar triangles</em>, and it still underwrites surveying, engineering, and architecture. Angles of elevation and depression are found the same way.</p>
 
+    </div>
+
+    <figure>
+      <svg class="svgfig" viewBox="0 0 760 350" role="img"
+        aria-labelledby="pyrTitle pyrDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="pyrTitle">How Thales measured the Great Pyramid</title>
+        <desc id="pyrDesc">A pyramid and a vertical staff both cast shadows in parallel sunlight. Because the sun strikes both at the same angle, the two right triangles formed by object and shadow are similar. At the moment the staff's shadow equals the staff's height, the pyramid's shadow equals the pyramid's height.</desc>
+
+        <!-- sun rays -->
+        <g class="stroke-rule" stroke-width="1.4" stroke-dasharray="6 5">
+          <line x1="40"  y1="8"   x2="212" y2="180"/>
+          <line x1="120" y1="8"   x2="292" y2="180"/>
+          <line x1="212" y1="20"  x2="382" y2="190"/>
+          <line x1="470" y1="60"  x2="600" y2="190"/>
+          <line x1="520" y1="60"  x2="650" y2="190"/>
+        </g>
+        <text class="faint" x="46" y="26" font-size="12">parallel sunlight</text>
+
+        <!-- ground -->
+        <line class="stroke-ink" x1="20" y1="270" x2="740" y2="270" stroke-width="2"/>
+
+        <!-- pyramid shadow -->
+        <polygon class="fill-soft" points="212,270 382,270 382,266 212,266"/>
+        <line class="stroke-accent" x1="212" y1="270" x2="382" y2="270" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- pyramid -->
+        <polygon class="fill-accent-soft stroke-accent" points="212,100 92,270 332,270" stroke-width="2"/>
+        <!-- height -->
+        <line class="stroke-moss" x1="212" y1="100" x2="212" y2="270" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle class="fill-moss" cx="212" cy="270" r="3"/>
+
+        <!-- the 45 degree angle at the shadow tip -->
+        <path class="stroke-brick" d="M 358 270 A 24 24 0 0 0 382 246" stroke-width="2"/>
+        <text class="soft" x="344" y="292" font-size="12">45&#176;</text>
+
+        <!-- labels, pyramid -->
+        <text class="soft" x="222" y="190" font-size="13">height <tspan font-style="italic">h</tspan></text>
+        <text class="soft" x="252" y="292" font-size="13">shadow = <tspan font-style="italic">h</tspan></text>
+        <text class="faint" x="92" y="316" font-size="12">Great Pyramid of Giza</text>
+
+        <!-- staff -->
+        <line class="stroke-accent" x1="520" y1="190" x2="520" y2="270" stroke-width="3"/>
+        <line class="stroke-accent" x1="520" y1="270" x2="600" y2="270" stroke-width="5" stroke-linecap="round"/>
+        <line class="stroke-rule" x1="520" y1="190" x2="600" y2="270" stroke-width="1.6"/>
+        <path class="stroke-brick" d="M 576 270 A 24 24 0 0 0 600 246" stroke-width="2"/>
+        <text class="soft" x="588" y="292" font-size="12">45&#176;</text>
+        <text class="soft" x="470" y="232" font-size="13">staff</text>
+        <text class="soft" x="524" y="292" font-size="13">its shadow</text>
+        <text class="faint" x="470" y="316" font-size="12">Thales&#8217; walking staff</text>
+
+        <!-- similarity note -->
+        <text class="soft" x="380" y="30" font-size="13" text-anchor="middle">the same angle at both shadow tips</text>
+        <text class="faint" x="380" y="48" font-size="12" text-anchor="middle">&#8658; the two triangles are similar</text>
+      </svg>
+      <figcaption><b>Figure 1.</b> Thales&#8217; method. Sunlight arrives in parallel rays, so the pyramid and the staff cast shadows at the same angle, and the two right triangles are <b>similar</b>. He waited for the moment his own shadow matched his height &#8212; when that angle is 45&#176; &#8212; and then the pyramid&#8217;s shadow had to equal the pyramid&#8217;s height too. No climbing required.</figcaption>
+    </figure>
+
+    <div class="prose">
       <p>What Thales did with a stick, this section does with an equation. If the angle of elevation &#952; satisfies tan&#8201;&#952;&#8201;=&#8201;1, what is &#952;? Answering that is a <strong>trigonometric equation</strong>, and unlike the equations you have solved before, it will usually have infinitely many answers.</p>
     </div>
 
@@ -870,6 +1022,12 @@ html{font-size:100%}
     </div>
 
     <h3>Example 1 &#183; A linear equation in cosine</h3>
+    <p class="prose" style="font-family:var(--sans);font-size:.85rem;color:var(--ink-soft)">Work it before opening a step &#8212; the reveal is more useful once you have committed to an answer.</p>
+    <div class="hints">
+      <p class="hint">Cosine is the x-coordinate. In which two quadrants is the x-coordinate positive?</p>
+      <p class="hint">The reference angle whose cosine is 1/2 is &#960;/3. Place it in each of those two quadrants.</p>
+      <p class="hint">Once you have the two angles in [0,&#8201;2&#960;), &ldquo;all possible solutions&rdquo; means adding whole revolutions to each.</p>
+    </div>
     <p class="prose">Find all possible exact solutions for
       <math><mrow><mi>cos</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>.</p>
 
@@ -1140,6 +1298,11 @@ html{font-size:100%}
       <math><mrow><mi>cos</mi><mo>&#8289;</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>
       &#160;on [0,&#8201;2&#960;).</p>
 
+    <div class="hints">
+      <p class="hint">Do not divide by 2 yet. Treat the whole expression 2x as a single unknown angle.</p>
+      <p class="hint">Cosine equals 1/2 at &#960;/3 and 5&#960;/3. Set 2x equal to each of those.</p>
+      <p class="hint">Before dividing, add 2&#960; to each inside angle and check whether the resulting x still lands below 2&#960;. That is where the extra solutions come from.</p>
+    </div>
     <details class="step"><summary><span class="step-num">1</span> Solve for the inside angle first</summary>
       <div class="step-body">
         <p>Let the inside angle be &#945; = 2x. Cosine equals 1/2 in Quadrants I and IV, so</p>
@@ -1405,8 +1568,17 @@ function css(name){
 /* Fit a canvas to its container at device pixel ratio.
    Returns {ctx, W, H} in CSS pixels. Aspect comes from the markup attributes. */
 function fit(canvas){
-  var parent = canvas.parentNode;
-  var cssW = parent.clientWidth - 2;
+  /* Measure the canvas itself. Measuring the parent overstates the width by
+     the parent's padding, which squashes every drawing horizontally and, worse,
+     throws off pointer hit-testing by the same proportion. */
+  var cssW = canvas.clientWidth || Math.round(canvas.getBoundingClientRect().width);
+  if(!cssW){
+    /* laid out but hidden: fall back to the parent's content box */
+    var parent = canvas.parentNode, ps = getComputedStyle(parent);
+    cssW = parent.clientWidth
+         - (parseFloat(ps.paddingLeft) || 0)
+         - (parseFloat(ps.paddingRight) || 0);
+  }
   if(cssW < 40) cssW = 40;
   var aspect = (canvas.getAttribute('height')|0) / (canvas.getAttribute('width')|0);
   var cssH = Math.round(cssW * aspect);
@@ -1783,27 +1955,69 @@ var ACC=(function(){
 
   return {open:function(k){ setOpen(k,true); }};
 })();
+
 /* ============================================================
-   CHAPTER NAVIGATION
-   Edit this one array when a new section is published.
+   TIERED HINTS (optional scaffolding on worked examples)
    ============================================================ */
+(function(){
+  [].forEach.call(document.querySelectorAll('.hints'),function(box){
+    var hints=[].slice.call(box.querySelectorAll('.hint'));
+    if(!hints.length) return;
+    var shown=0;
+    hints.forEach(function(h,i){ h.setAttribute('hidden',''); h.setAttribute('data-n',i+1); });
+    var lead=document.createElement('p');
+    lead.className='hint-lead';
+    lead.textContent='Stuck? Take a nudge before the full solution.';
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='hint-btn';
+    btn.textContent='Show a hint (1 of '+hints.length+')';
+    btn.addEventListener('click',function(){
+      if(shown>=hints.length) return;
+      hints[shown].removeAttribute('hidden');
+      shown++;
+      if(shown>=hints.length){
+        btn.textContent='That is every hint';
+        btn.disabled=true;
+      } else {
+        btn.textContent='Show another hint ('+(shown+1)+' of '+hints.length+')';
+      }
+    });
+    box.insertBefore(lead,box.firstChild);
+    box.appendChild(btn);
+  });
+})();
+
+/* rail groups: open on wide screens, folded away on narrow ones */
+(function(){
+  var groups=document.querySelectorAll('details.railgroup');
+  if(!groups.length || !window.matchMedia) return;
+  var mq=window.matchMedia('(min-width: 1040px)');
+  function sync(){ [].forEach.call(groups,function(g){ g.open = mq.matches; }); }
+  sync();
+  if(mq.addEventListener) mq.addEventListener('change',sync);
+  else if(mq.addListener) mq.addListener(sync);
+})();
 var NAV=[
  {n:'1.0', t:'Review of Trigonometric Functions and Their Graphs', f:'1-0-review-of-trig-functions.html', ready:true, parts:6},
  {n:'1.1', t:'Solving Basic Trigonometric Equations',              f:'1-1-solving-basic-trig-equations.html', ready:true, parts:5},
- {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:false},
- {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:false},
+ {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:true, parts:5},
+ {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:true, parts:6},
  {n:'1.4', t:'Solving Trig Equations Using Inverse Functions',     f:'1-4-solving-with-inverses.html', ready:false},
  {n:'1.5', t:'Trigonometric Identities',                           f:'1-5-trigonometric-identities.html', ready:false},
  {n:'1.6', t:'Addition and Subtraction Identities',                f:'1-6-addition-subtraction-identities.html', ready:false},
  {n:'1.7', t:'Solving Trigonometric Equations',                    f:'1-7-solving-trig-equations.html', ready:false}
 ];
 var HUB='index.html';
+var TOOLS=[
+ {t:'TI-84 simulator',  d:'A working calculator in your browser', f:'tools-ti-84-simulator.html'},
+ {t:'Keystroke guide',  d:'Worked examples, discipline by discipline', f:'tools-ti-84-keystroke-guide.html'}
+];
 
 (function(){
   var here=document.body.getAttribute('data-section');
   var host=document.getElementById('chapterNav');
   if(host){
-    var html='<h2>Chapter 1</h2><ol>';
+    var html='<details class="railgroup" open><summary>Chapter 1</summary><ol>';
     NAV.forEach(function(s){
       if(s.n===here){
         html+='<li><span class="here"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></span></li>';
@@ -1813,7 +2027,12 @@ var HUB='index.html';
         html+='<li><span class="soon"><span class="sn">'+s.n+'</span><span>'+s.t+' \u2014 not yet published</span></span></li>';
       }
     });
-    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a>';
+    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a></details>';
+    html+='<details class="railgroup" open><summary>Tools</summary><ol>';
+    TOOLS.forEach(function(t){
+      html+='<li><a href="'+t.f+'"><span class="sn">&#9744;</span><span>'+t.t+'</span></a></li>';
+    });
+    html+='</ol></details>';
     host.innerHTML=html;
   }
   var pn=document.getElementById('prevNext');

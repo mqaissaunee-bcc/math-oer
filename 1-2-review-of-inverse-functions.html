@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1.2 &#183; Review of Inverse Functions &#8212; Interactive Text</title>
+<meta name="description" content="Interactive open educational resource for Math 153, Section 1.2: one-to-one functions, verifying inverses by composition, finding the inverse of a polynomial, and restricting a domain so an inverse exists.">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --paper:#FCFCFA;
+  --paper-2:#F4F4F0;
+  --paper-3:#EDEDE7;
+  --ink:#16181D;
+  --ink-soft:#4A5058;
+  --ink-faint:#787E86;
+  --rule:#DDDCD6;
+  --rule-strong:#C3C2BA;
+  --accent:#1E5F74;
+  --accent-soft:#E4EFF2;
+  --accent-line:#2E7E96;
+  --brick:#9C4A2F;
+  --brick-soft:#F6EAE5;
+  --moss:#3F6B45;
+  --moss-soft:#E7F0E8;
+  --curve-1:#1E5F74;
+  --curve-2:#9C4A2F;
+  --curve-3:#5B6472;
+  --grid:#E6E5DF;
+  --axis:#8C9099;
+
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+
+  --s1:.35rem; --s2:.6rem; --s3:1rem; --s4:1.5rem; --s5:2.25rem; --s6:3.5rem;
+  --measure:70ch;
+  --radius:3px;
+  --focus:#1E5F74;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15181B;
+    --paper-2:#1D2126;
+    --paper-3:#252A30;
+    --ink:#E9EAE6;
+    --ink-soft:#B2B7BD;
+    --ink-faint:#878D95;
+    --rule:#333940;
+    --rule-strong:#464D55;
+    --accent:#6FB4C9;
+    --accent-soft:#1B2C33;
+    --accent-line:#6FB4C9;
+    --brick:#D98A6E;
+    --brick-soft:#2E211C;
+    --moss:#8CBE93;
+    --moss-soft:#1C2A1E;
+    --curve-1:#6FB4C9;
+    --curve-2:#D98A6E;
+    --curve-3:#9AA3AF;
+    --grid:#282D33;
+    --axis:#6B727B;
+    --focus:#6FB4C9;
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(1rem,.96rem + .2vw,1.075rem);
+  line-height:1.65;
+}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:99;
+  background:var(--accent);color:#fff;padding:.75rem 1.25rem;
+  font-family:var(--sans);font-size:.9rem;text-decoration:none;
+}
+.skip-link:focus{left:0}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:2px}
+
+p{margin:0 0 var(--s3)}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin:0 0 var(--s1);
+  display:block;
+}
+h1{
+  font-size:clamp(1.85rem,1.4rem + 2vw,2.9rem);
+  line-height:1.12;
+  font-weight:400;
+  letter-spacing:-.015em;
+  margin:0 0 var(--s3);
+}
+h2{
+  font-size:clamp(1.4rem,1.2rem + .9vw,1.9rem);
+  line-height:1.2;
+  font-weight:400;
+  letter-spacing:-.01em;
+  margin:0 0 var(--s3);
+  padding-bottom:var(--s2);
+  border-bottom:1px solid var(--rule);
+}
+h3{
+  font-size:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  line-height:1.3;
+  font-weight:700;
+  margin:var(--s5) 0 var(--s2);
+}
+h4{
+  font-family:var(--sans);
+  font-size:.94rem;
+  font-weight:650;
+  letter-spacing:.005em;
+  margin:var(--s4) 0 var(--s2);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3) var(--s3);
+}
+.masthead-inner{max-width:1180px;margin:0 auto}
+.course-line{
+  font-family:var(--sans);
+  font-size:.74rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 var(--s2);
+}
+.masthead h1{margin-bottom:var(--s2);max-width:22ch}
+.masthead .standfirst{
+  color:var(--ink-soft);
+  max-width:58ch;
+  font-size:1.02rem;
+  margin-bottom:var(--s3);
+}
+.progress-wrap{
+  display:flex;align-items:center;gap:var(--s2);
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+  flex-wrap:wrap;
+}
+.progress-track{
+  flex:1 1 180px;max-width:320px;height:6px;
+  background:var(--paper-3);border:1px solid var(--rule);border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.shell{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:var(--s4);
+  padding:var(--s4) var(--s3) var(--s6);
+}
+@media (min-width:1040px){
+  .shell{grid-template-columns:230px minmax(0,1fr);gap:var(--s5)}
+}
+.rail{font-family:var(--sans);font-size:.86rem}
+@media (min-width:1040px){
+  .rail{position:sticky;top:var(--s3);align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto}
+}
+.rail h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:600;
+  border:0;padding:0;margin:0 0 var(--s2);
+}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{margin:0}
+.rail a{
+  display:block;padding:.4rem .55rem;text-decoration:none;color:var(--ink-soft);
+  border-left:2px solid var(--rule);line-height:1.35;min-height:34px;
+}
+.rail a:hover{background:var(--paper-2);color:var(--ink)}
+.rail a.current{border-left-color:var(--accent);color:var(--ink);font-weight:600;background:var(--accent-soft)}
+.rail .num{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-right:.4em}
+.rail .pending{
+  display:block;padding:.4rem .55rem;border-left:2px solid var(--rule);
+  color:var(--ink-faint);line-height:1.35;
+}
+.rail .pending .tagline{
+  display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
+}
+
+main{min-width:0}
+section[id]{scroll-margin-top:1rem}
+.block{margin:0 0 var(--s5)}
+.prose{max-width:var(--measure)}
+
+/* ============================================================
+   CARDS & CALLOUTS
+   ============================================================ */
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:var(--s3) var(--s3) calc(var(--s3) - .35rem);
+  margin:0 0 var(--s4);
+}
+.card > :last-child{margin-bottom:0}
+.card-label{
+  font-family:var(--sans);font-size:.7rem;font-weight:650;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  display:block;margin-bottom:var(--s2);
+}
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--accent-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.note > :last-child{margin-bottom:0}
+.note .card-label{color:var(--accent)}
+.warn{
+  border-left:3px solid var(--brick);
+  background:var(--brick-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.warn > :last-child{margin-bottom:0}
+.warn .card-label{color:var(--brick)}
+.win{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.win > :last-child{margin-bottom:0}
+.win .card-label{color:var(--moss)}
+
+.objectives{list-style:none;margin:0;padding:0}
+.objectives li{
+  position:relative;padding-left:1.6rem;margin-bottom:var(--s2);
+}
+.objectives li::before{
+  content:"";position:absolute;left:.15rem;top:.62em;
+  width:8px;height:8px;border:1.5px solid var(--accent);border-radius:1px;
+}
+
+/* ============================================================
+   MATH
+   ============================================================ */
+math{font-size:1.06em}
+.display-math{
+  display:block;text-align:center;
+  margin:var(--s3) 0;
+  font-size:1.12em;
+}
+.display-math math{font-size:1.1em}
+.mathline{
+  display:block;text-align:center;margin:var(--s3) 0;
+  font-family:var(--serif);font-size:1.1em;font-style:italic;
+}
+var{font-style:italic;font-family:var(--serif)}
+.fn{font-style:normal}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap{overflow-x:auto;margin:0 0 var(--s4);-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;width:100%;min-width:min(100%,340px);
+  font-size:.95rem;
+}
+caption{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);text-align:left;
+  padding-bottom:var(--s2);font-weight:600;
+}
+th,td{
+  border:1px solid var(--rule);
+  padding:.5rem .7rem;
+  text-align:left;
+  vertical-align:middle;
+}
+thead th{
+  background:var(--paper-3);
+  font-family:var(--sans);font-size:.82rem;font-weight:650;
+  letter-spacing:.01em;
+}
+tbody th{background:var(--paper-2);font-weight:650}
+tr:nth-child(even) td{background:var(--paper-2)}
+@media (prefers-color-scheme:dark){
+  tr:nth-child(even) td{background:var(--paper-2)}
+}
+td.num,th.num{font-family:var(--mono);font-size:.88rem}
+
+/* ============================================================
+   FIGURES / CANVAS
+   ============================================================ */
+figure{margin:0 0 var(--s4)}
+figcaption{
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+  margin-top:var(--s2);line-height:1.45;
+}
+figcaption b{color:var(--ink)}
+.plot-frame{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:var(--paper);
+  padding:var(--s2);
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+
+/* ============================================================
+   INTERACTIVE WIDGETS
+   ============================================================ */
+.widget{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper-2);
+  margin:0 0 var(--s4);
+  overflow:hidden;
+}
+.widget-head{
+  padding:var(--s2) var(--s3);
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-3);
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:var(--s2);flex-wrap:wrap;
+}
+.widget-head h4{margin:0;font-size:.9rem;letter-spacing:.02em}
+.widget-head .hint{font-family:var(--sans);font-size:.76rem;color:var(--ink-soft)}
+.widget-body{padding:var(--s3)}
+.widget-body > :last-child{margin-bottom:0}
+
+.split{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:680px){
+  .split.circle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+.readout{
+  font-family:var(--mono);font-size:.85rem;
+  background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s2);
+}
+.readout dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0}
+.readout dt{color:var(--ink-faint);font-family:var(--sans);font-size:.78rem}
+.readout dd{margin:0;color:var(--ink)}
+.readout dd.undef{color:var(--brick)}
+
+.controls{display:grid;gap:var(--s2)}
+.ctrl{
+  display:grid;grid-template-columns:2.6rem 1fr auto;
+  align-items:center;gap:var(--s2);
+}
+.ctrl label{font-family:var(--sans);font-size:.85rem;font-weight:650}
+.ctrl output{
+  font-family:var(--mono);font-size:.85rem;min-width:4.5rem;text-align:right;
+  color:var(--accent);
+}
+input[type=range]{
+  width:100%;accent-color:var(--accent);height:24px;background:transparent;
+}
+.btn{
+  font-family:var(--sans);font-size:.85rem;font-weight:600;
+  min-height:44px;padding:.5rem 1rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.btn:hover{background:var(--paper-3);border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-line);color:#fff}
+.btn-row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.toggles{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.toggle{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--sans);font-size:.83rem;
+  border:1px solid var(--rule-strong);border-radius:99px;
+  padding:.4rem .8rem;min-height:38px;cursor:pointer;background:var(--paper);
+}
+.toggle input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+/* answer checking */
+.tryit{display:grid;gap:var(--s2);margin-bottom:var(--s3)}
+.answer-row{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+}
+.answer-row label{font-family:var(--sans);font-size:.85rem;min-width:2rem}
+input[type=text]{
+  font-family:var(--mono);font-size:.9rem;
+  padding:.5rem .6rem;min-height:44px;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  flex:1 1 9rem;max-width:14rem;
+}
+.verdict{
+  font-family:var(--sans);font-size:.83rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.verdict.ok{color:var(--moss)}
+.verdict.no{color:var(--brick)}
+.palette{
+  display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:var(--s2);
+}
+.palette button{
+  font-family:var(--mono);font-size:.85rem;
+  min-width:38px;min-height:38px;padding:.3rem .5rem;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.palette button:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+/* step reveal */
+details.step{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);margin-bottom:var(--s2);
+}
+details.step > summary{
+  cursor:pointer;padding:.65rem var(--s3);min-height:44px;
+  font-family:var(--sans);font-size:.86rem;font-weight:600;
+  display:flex;align-items:center;gap:.5rem;list-style:none;
+}
+details.step > summary::-webkit-details-marker{display:none}
+details.step > summary::before{
+  content:"▸";color:var(--accent);font-size:.8rem;transition:transform .18s ease;
+  display:inline-block;
+}
+details.step[open] > summary::before{transform:rotate(90deg)}
+details.step > summary:hover{background:var(--paper-2)}
+.step-body{padding:0 var(--s3) var(--s3);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.step-body > :last-child{margin-bottom:0}
+.step-num{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  border:1px solid var(--rule);border-radius:2px;padding:.05rem .35rem;
+}
+
+/* quiz */
+.q{border-bottom:1px solid var(--rule);padding:var(--s3) 0}
+.q:first-of-type{padding-top:0}
+.q-stem{font-weight:400;margin-bottom:var(--s2)}
+.q-stem .qnum{font-family:var(--mono);font-size:.8rem;color:var(--ink-faint);margin-right:.5em}
+.choices{display:grid;gap:.4rem;margin-bottom:var(--s2)}
+.choice{
+  display:flex;gap:.6rem;align-items:flex-start;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  padding:.6rem .7rem;min-height:44px;cursor:pointer;background:var(--paper);
+  font-size:.96rem;
+}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.choice input{margin-top:.35rem;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.choice.correct{border-color:var(--moss);background:var(--moss-soft)}
+.choice.wrong{border-color:var(--brick);background:var(--brick-soft)}
+.feedback{
+  font-family:var(--sans);font-size:.85rem;line-height:1.5;
+  padding:.6rem .75rem;border-radius:var(--radius);margin-top:var(--s2);
+}
+.feedback.ok{background:var(--moss-soft);border-left:3px solid var(--moss)}
+.feedback.no{background:var(--brick-soft);border-left:3px solid var(--brick)}
+.score{
+  font-family:var(--sans);font-weight:650;font-size:1rem;
+  padding:var(--s3);background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  margin-top:var(--s3);
+}
+
+/* match game */
+.match-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:620px){.match-grid{grid-template-columns:1fr 1fr}}
+.match-col h5{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 var(--s2);font-weight:650;
+}
+.chip{
+  display:block;width:100%;text-align:left;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  padding:.55rem .7rem;min-height:44px;margin-bottom:.4rem;cursor:pointer;
+  font-family:var(--serif);font-size:.95rem;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:650}
+.chip.matched{background:var(--moss-soft);border-color:var(--moss);cursor:default;opacity:.85}
+.chip.miss{border-color:var(--brick);background:var(--brick-soft)}
+
+/* section complete */
+.complete-bar{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s3);
+  font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);
+}
+
+/* calculator corner */
+.keys{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center;vertical-align:middle}
+.key{
+  font-family:var(--sans);font-size:.74rem;font-weight:650;
+  border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:3px;
+  padding:.15rem .4rem;background:var(--paper);color:var(--ink);
+  white-space:nowrap;
+}
+.key.k2{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+footer{
+  border-top:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3);
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;gap:var(--s2)}
+.license{max-width:70ch}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  .rail,.widget,.skip-link,.complete-bar,.btn-row{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .shell{display:block;max-width:none}
+}
+
+/* ============================================================
+   ADDITIONS FOR 1.1 : font scaling, accordions, attribution
+   ============================================================ */
+html{font-size:100%}
+
+.reader-tools{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+}
+.fs-group{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule-strong);
+  border-radius:var(--radius);padding:.15rem;background:var(--paper)}
+.fs-btn{
+  font-family:var(--sans);font-weight:650;
+  min-width:44px;min-height:38px;padding:.25rem .5rem;
+  border:0;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;
+  line-height:1;
+}
+.fs-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.fs-btn[disabled]{opacity:.35;cursor:default}
+.fs-btn.small{font-size:.8rem}
+.fs-btn.big{font-size:1.15rem}
+.fs-readout{font-family:var(--mono);font-size:.75rem;min-width:3.2rem;text-align:center;color:var(--ink-soft)}
+
+/* ---- accordions ---- */
+.acc{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper);
+  margin:0 0 var(--s3);
+  overflow:hidden;
+}
+.acc-head{
+  width:100%;text-align:left;display:flex;align-items:center;gap:.65rem;
+  padding:.8rem 1rem;min-height:52px;
+  background:var(--paper-2);border:0;
+  font-family:var(--sans);font-weight:650;font-size:.98rem;color:var(--ink);
+  cursor:pointer;
+}
+.acc-head:hover{background:var(--paper-3)}
+.acc-head:focus-visible{outline:2.5px solid var(--focus);outline-offset:-3px}
+.acc[data-open="true"] > .acc-head{border-bottom:1px solid var(--rule)}
+.acc-chev{
+  flex:none;color:var(--accent);font-size:.78rem;transition:transform .2s ease;
+  display:inline-block;width:1em;
+}
+.acc[data-open="true"] > .acc-head .acc-chev{transform:rotate(90deg)}
+.acc-title{flex:1 1 auto}
+.acc-kicker{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  flex:none;border:1px solid var(--rule);border-radius:2px;padding:.1rem .35rem;
+}
+.acc-state{
+  flex:none;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:650;color:var(--ink-faint);
+}
+.acc[data-done="true"] .acc-state{color:var(--moss)}
+.acc[data-done="true"] > .acc-head{background:var(--moss-soft)}
+.acc-panel{padding:var(--s4) var(--s3) var(--s3)}
+.acc-panel > :last-child{margin-bottom:0}
+.acc-foot{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s4);padding-top:var(--s3);
+}
+.acc-foot .msg{font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)}
+.acc-controls{
+  display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;
+  margin:0 0 var(--s3);font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+
+/* ---- attribution ---- */
+.attribution{
+  border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  background:var(--paper-2);
+  padding:var(--s3);margin:0 0 var(--s4);
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+.attribution p{margin:0 0 .5rem}
+.attribution p:last-child{margin-bottom:0}
+.attribution .cc{
+  font-weight:700;letter-spacing:.04em;border:1px solid var(--rule-strong);
+  border-radius:2px;padding:.05rem .3rem;font-size:.78rem;
+}
+
+/* ---- analogy callout ---- */
+.analogy{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.analogy > :last-child{margin-bottom:0}
+.analogy .card-label{color:var(--moss)}
+
+/* ---- solution chips ---- */
+.solset{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin:var(--s2) 0 0;
+}
+.solchip{
+  font-family:var(--mono);font-size:.86rem;
+  border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);
+  border-radius:99px;padding:.25rem .7rem;
+}
+.solchip.none{border-color:var(--rule-strong);background:var(--paper-3);color:var(--ink-faint)}
+
+@media print{
+  .acc-panel{display:block!important}
+  .acc-head{background:none}
+  .reader-tools{display:none}
+}
+
+/* ============================================================
+   COLLAPSIBLE CHROME + SCAFFOLDED HINTS
+   ============================================================ */
+details.chrome{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper-2);margin:0 0 var(--s4);
+}
+details.chrome > summary{
+  cursor:pointer;list-style:none;padding:.55rem .8rem;min-height:40px;
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.8rem;font-weight:650;color:var(--ink-soft);
+}
+details.chrome > summary::-webkit-details-marker{display:none}
+details.chrome > summary::before{
+  content:"\25B8";color:var(--accent);font-size:.72rem;transition:transform .18s ease;
+}
+details.chrome[open] > summary::before{transform:rotate(90deg)}
+details.chrome > summary:hover{background:var(--paper-3);color:var(--ink)}
+details.chrome .chrome-body{padding:0 .8rem .8rem}
+details.chrome .chrome-body > :last-child{margin-bottom:0}
+details.chrome.attribution{border-left:3px solid var(--accent);padding:0}
+details.chrome.attribution .chrome-body{
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+details.chrome.attribution p{margin:0 0 .5rem}
+
+/* rail groups fold away on small screens */
+details.railgroup{margin:0 0 var(--s3)}
+details.railgroup > summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;padding:.4rem 0;min-height:32px;
+  display:flex;align-items:center;gap:.4rem;
+}
+details.railgroup > summary::-webkit-details-marker{display:none}
+details.railgroup > summary::before{
+  content:"\25B8";font-size:.7rem;color:var(--accent);transition:transform .18s ease;
+}
+details.railgroup[open] > summary::before{transform:rotate(90deg)}
+details.railgroup > summary:hover{color:var(--ink)}
+
+/* ---- tiered hints ---- */
+.hints{
+  border:1px dashed var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper-2);padding:.65rem .8rem;margin:0 0 var(--s3);
+}
+.hints .hint{
+  margin:0 0 .55rem;padding-left:1.6rem;position:relative;
+  font-size:.95rem;
+}
+.hints .hint::before{
+  content:attr(data-n);position:absolute;left:0;top:.1em;
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+  border:1px solid var(--accent);border-radius:99px;
+  width:1.15rem;height:1.15rem;display:flex;align-items:center;justify-content:center;
+}
+.hints .hint[hidden]{display:none}
+.hint-btn{
+  font-family:var(--sans);font-size:.8rem;font-weight:650;
+  min-height:40px;padding:.4rem .8rem;
+  border:1px solid var(--accent);border-radius:var(--radius);
+  background:transparent;color:var(--accent);cursor:pointer;
+}
+.hint-btn:hover{background:var(--accent-soft)}
+.hint-btn[disabled]{opacity:.5;cursor:default;border-color:var(--rule-strong);color:var(--ink-faint)}
+.hint-lead{
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-faint);
+  margin:0 0 .5rem;
+}
+
+/* ---- inline SVG figures ---- */
+.svgfig{width:100%;height:auto;display:block}
+.svgfig .ink{fill:var(--ink)}
+.svgfig .soft{fill:var(--ink-soft)}
+.svgfig .faint{fill:var(--ink-faint)}
+.svgfig .stroke-ink{stroke:var(--ink);fill:none}
+.svgfig .stroke-accent{stroke:var(--accent);fill:none}
+.svgfig .stroke-rule{stroke:var(--rule-strong);fill:none}
+.svgfig .fill-accent{fill:var(--accent)}
+.svgfig .fill-soft{fill:var(--paper-3)}
+.svgfig .fill-accent-soft{fill:var(--accent-soft)}
+.svgfig .fill-moss{fill:var(--moss)}
+.svgfig .stroke-moss{stroke:var(--moss);fill:none}
+.svgfig .stroke-brick{stroke:var(--brick);fill:none}
+.svgfig text{font-family:var(--sans);font-size:13px}
+
+/* ============================================================
+   CHAPTER NAVIGATION (shared across all section files)
+   ============================================================ */
+.chapnav{margin:0 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule)}
+.chapnav h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;border:0;padding:0;margin:0 0 var(--s2);
+}
+.chapnav ol{list-style:none;margin:0;padding:0}
+.chapnav a,.chapnav .soon,.chapnav .here{
+  display:flex;gap:.45rem;align-items:baseline;
+  padding:.35rem .5rem;line-height:1.3;min-height:32px;
+  border-left:2px solid var(--rule);text-decoration:none;
+  font-size:.82rem;
+}
+.chapnav a{color:var(--ink-soft)}
+.chapnav a:hover{background:var(--paper-2);color:var(--ink);border-left-color:var(--accent-line)}
+.chapnav .here{
+  background:var(--accent-soft);border-left-color:var(--accent);
+  color:var(--ink);font-weight:650;
+}
+.chapnav .soon{color:var(--ink-faint);border-left-style:dashed}
+.chapnav .sn{font-family:var(--mono);font-size:.76rem;color:var(--ink-faint);flex:none;min-width:2rem}
+.chapnav .here .sn{color:var(--accent)}
+.chapnav .hub{
+  display:inline-block;margin-top:var(--s2);font-family:var(--sans);
+  font-size:.78rem;color:var(--accent);text-decoration:none;padding:.3rem .5rem;
+}
+.chapnav .hub:hover{text-decoration:underline}
+
+#prevNext{
+  display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s4);
+}
+.pn{
+  display:block;text-decoration:none;max-width:46%;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  padding:.6rem .85rem;min-height:44px;background:var(--paper);
+}
+.pn:hover{border-color:var(--accent);background:var(--paper-2)}
+.pn .dir{
+  display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:650;margin-bottom:.15rem;
+}
+.pn .ttl{display:block;font-family:var(--serif);font-size:.92rem;color:var(--ink);line-height:1.3}
+.pn.next{margin-left:auto;text-align:right}
+.pn.disabled{opacity:.45;pointer-events:none}
+@media (max-width:520px){ .pn{max-width:100%;flex:1 1 100%} .pn.next{text-align:left} }
+@media print{ #prevNext,.chapnav{display:none} }
+
+</style>
+</head>
+<body data-section="1.2">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="course-line">Math 153 &#183; Chapter 1 &#183; Section 1.2</p>
+    <h1>Review of Inverse Functions</h1>
+    <p class="standfirst">Every function that can be undone has a partner that undoes it. Finding that partner is mechanical; deciding whether it exists at all is the interesting part &#8212; and it is exactly the question Section 1.3 has to settle for sine, cosine, and tangent.</p>
+    <div class="progress-wrap">
+      <span id="progressLabel">0 of 5 parts complete</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progressLabel"></div></div>
+      <button type="button" class="btn" id="resetProgress">Reset progress</button>
+    </div>
+    <div class="reader-tools" style="margin-top:var(--s3)">
+      <span id="fsLabel">Text size</span>
+      <div class="fs-group" role="group" aria-labelledby="fsLabel">
+        <button type="button" class="fs-btn small" id="fsDown" aria-label="Decrease text size">A&#8722;</button>
+        <span class="fs-readout" id="fsOut" aria-live="polite">100%</span>
+        <button type="button" class="fs-btn big" id="fsUp" aria-label="Increase text size">A+</button>
+      </div>
+      <button type="button" class="btn" id="fsReset">Reset size</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="rail" aria-label="Contents">
+  <div class="chapnav" id="chapterNav"></div>
+  <details class="railgroup" open>
+    <summary>In this section</summary>
+    <ol id="railList">
+    <li><a href="#p-open" data-acc="open"><span class="num">&#9679;</span>Why inverses</a></li>
+    <li><a href="#p-onetoone" data-acc="onetoone"><span class="num">1</span>One-to-one</a></li>
+    <li><a href="#p-verify" data-acc="verify"><span class="num">2</span>Verifying</a></li>
+    <li><a href="#p-finding" data-acc="finding"><span class="num">3</span>Finding one</a></li>
+    <li><a href="#p-restrict" data-acc="restrict"><span class="num">4</span>Restricting</a></li>
+    <li><a href="#p-practice" data-acc="practice"><span class="num">5</span>Practice</a></li>
+    </ol>
+  </details>
+  <div class="acc-controls" style="margin-top:var(--s3);display:block">
+    <button type="button" class="btn" id="expandAll" style="width:100%;margin-bottom:.35rem">Expand all</button>
+    <button type="button" class="btn" id="collapseAll" style="width:100%">Collapse all</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<details class="chrome attribution">
+  <summary>Source, licence, and what was changed</summary>
+  <div class="chrome-body">
+  <p><strong>Attribution.</strong> This section is adapted from <em>Precalculus 2e</em> by Jay Abramson et&#160;al., published by OpenStax and licensed <span class="cc">CC BY 4.0</span>. The original is free at <span style="font-family:var(--mono);font-size:.8rem">openstax.org/books/precalculus-2e</span>.</p>
+  <p><strong>Changes made.</strong> Reorganized into collapsible parts for on-screen reading; static figures replaced with graphs generated live in the browser; worked examples rebuilt with step-by-step disclosure; real-world analogies, interactive explorers, self-check questions, and calculator notes added.</p>
+  <p>This adaptation is likewise released under <span class="cc">CC BY 4.0</span>. Math 153, Brookdale Community College.</p>
+  </div>
+</details>
+
+<section class="acc" id="p-open" data-acc="open" data-open="true">
+  <button type="button" class="acc-head" aria-expanded="true" aria-controls="pan-open" id="head-open">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Start</span>
+    <span class="acc-title">Undoing a function</span>
+    <span class="acc-state" data-state>Open</span>
+  </button>
+  <div class="acc-panel" id="pan-open" role="region" aria-labelledby="head-open">
+    <div class="prose">
+      <p>Every useful process has a matching process that undoes it. Celsius converts to Fahrenheit; Fahrenheit converts back. A parcel gets a tracking number; the number retrieves the parcel. Encoding a message is only worth doing if someone can decode it.</p>
+      <p>In mathematics that pairing is the <strong>inverse function</strong>, and it is the machinery Section 1.3 needs. Asking &ldquo;what angle has a sine of 0.6?&rdquo; is asking sine to run backwards &#8212; and as you will see, sine cannot do that until we force it to behave.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-label">Learning objectives</span>
+      <p style="margin-bottom:var(--s2)">In this section, you will:</p>
+      <ul class="objectives">
+        <li>Verify that two functions are inverses of one another.</li>
+        <li>Find the inverse of a polynomial function.</li>
+        <li>Restrict a domain so that a function that is not one-to-one becomes invertible.</li>
+      </ul>
+    </div>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; getting dressed</span>
+      <p style="margin-bottom:0">Socks then shoes. To undo it you take off the shoes, then the socks &#8212; the same steps, reversed, in reverse order. That is exactly what finding an inverse does algebraically: identify what the function did to <var>x</var>, then undo each step backwards. It is also why <span style="font-family:var(--mono)">(f&#8728;g)&#8315;&#185; = g&#8315;&#185;&#8728;f&#8315;&#185;</span> and not the other way round.</p>
+    </div>
+
+    <div class="warn">
+      <span class="card-label">Notation warning &#8212; read this twice</span>
+      <p>The symbol <math><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup></math>(x) does <strong>not</strong> mean 1/f(x). The exponent &#8722;1 is reserved for inverse functions. To write the reciprocal you would need</p>
+      <div class="display-math"><math display="block"><mrow><msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math></div>
+      <p style="margin-bottom:0">This collision causes more confusion in Section 1.3 than any other single thing, because sin&#8315;&#185;x and 1/sin&#8201;x are both common expressions and they mean completely different things.</p>
+    </div>
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="onetoone">Start Part 1</button>
+      <span class="msg">Next: what makes a function invertible.</span>
+    </div>
+  </div>
+</section>
+
+<section class="acc" id="p-onetoone" data-acc="onetoone" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-onetoone" id="head-onetoone">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 1</span>
+    <span class="acc-title">What makes a function invertible</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-onetoone" role="region" aria-labelledby="head-onetoone" hidden>
+    <div class="prose">
+      <p>Two functions <var>f</var> and <var>g</var> are <strong>inverse functions</strong> if for every coordinate pair (a,&#8201;b) on <var>f</var> there is a corresponding pair (b,&#8201;a) on <var>g</var>. The inputs and outputs trade places.</p>
+      <p>That swap is only possible if <var>f</var> never sends two different inputs to the same output &#8212; if it is <strong>one-to-one</strong>. Otherwise the reversed relation would have to send one input to two outputs, and that is not a function.</p>
+      <p>Graphically, one-to-one is what the <strong>horizontal line test</strong> checks: no horizontal line may cross the graph more than once.</p>
+    </div>
+
+    <div class="widget">
+      <div class="widget-head">
+        <h4>Reflection Explorer</h4>
+        <span class="hint">An inverse is a mirror image across y = x</span>
+      </div>
+      <div class="widget-body">
+        <figure class="plot-frame" style="margin:0 0 var(--s3)">
+          <canvas id="invCanvas" width="720" height="720" role="img" aria-label="A function graphed with the line y equals x and its inverse reflected across that line."></canvas>
+        </figure>
+        <div class="toggles">
+          <label class="toggle"><input type="radio" name="invFn" value="linear" checked> linear</label>
+          <label class="toggle"><input type="radio" name="invFn" value="cubic"> cubic</label>
+          <label class="toggle"><input type="radio" name="invFn" value="quad"> quadratic</label>
+        </div>
+        <div class="toggles" id="invRestrict">
+          <label class="toggle"><input type="radio" name="invRes" value="right" checked> restrict to x &#8805; 4</label>
+          <label class="toggle"><input type="radio" name="invRes" value="left"> restrict to x &#8804; 4</label>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="invShowLine" checked><span class="swatch" style="background:var(--rule-strong)"></span> line y = x</label>
+          <label class="toggle"><input type="checkbox" id="invShowInv" checked><span class="swatch" style="background:var(--curve-2)"></span> inverse</label>
+          <label class="toggle"><input type="checkbox" id="invHLT"> horizontal line test</label>
+        </div>
+        <div class="controls" id="invHLTrow">
+          <div class="ctrl">
+            <label for="invHY">y =</label>
+            <input type="range" id="invHY" min="-8" max="8" step="0.5" value="1.5">
+            <output for="invHY" id="invHYOut">1.5</output>
+          </div>
+        </div>
+        <div class="readout" style="margin-top:var(--s3)">
+          <dl>
+            <dt>Function</dt><dd id="invLab">f(x) = (x + 5)/3</dd>
+            <dt>Inverse</dt><dd id="invILab">f&#8315;&#185;(x) = 3x &#8722; 5</dd>
+            <dt>Crossings</dt><dd id="invHits">&#8212;</dd>
+          </dl>
+        </div>
+        <p class="verdict" id="invVerdict" aria-live="polite" style="min-height:1.3em;margin-top:var(--s2);margin-bottom:0"></p>
+        <p style="font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);margin-top:var(--s3);margin-bottom:0">
+          Switch to <strong>quadratic</strong> and turn on the horizontal line test. Every height above the vertex is hit twice &#8212; that is the failure. Then choose a restriction and watch half the parabola grey out, leaving a curve that passes.
+        </p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>The defining relationship is that inverses undo each other:</p>
+      <div class="display-math">
+        <math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>
+      </div>
+      <p style="text-align:center;font-size:.9rem;color:var(--ink-soft);margin-top:-.5rem">for all <var>x</var> in the domain of <var>f</var>, and</p>
+      <div class="display-math">
+        <math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>
+      </div>
+      <p style="text-align:center;font-size:.9rem;color:var(--ink-soft);margin-top:-.5rem">for all <var>x</var> in the domain of <math><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup></math>.</p>
+    </div>
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="verify">Mark complete and continue</button>
+      <span class="msg">Next: proving two functions really are inverses.</span>
+    </div>
+  </div>
+</section>
+
+<section class="acc" id="p-verify" data-acc="verify" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-verify" id="head-verify">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 2</span>
+    <span class="acc-title">Verifying that two functions are inverses</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-verify" role="region" aria-labelledby="head-verify" hidden>
+    <div class="prose">
+      <p>To confirm a proposed inverse, compose the two functions both ways. If both compositions collapse to <var>x</var>, they are inverses:</p>
+      <div class="display-math">
+        <math display="block"><mrow><mi>g</mi><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>
+      </div>
+      <p>Both directions matter. One composition collapsing is not enough on a restricted domain.</p>
+    </div>
+
+    <h3>Example 1 &#183; Verifying inverse functions</h3>
+    <p class="prose">Show that
+      <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>
+      and
+      <math><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>&#8722;</mo><mn>1</mn></mrow></math>
+      are inverses, for x &#8800; 0, &#8722;1.</p>
+
+    <details class="step"><summary><span class="step-num">1</span> Compose one way</summary>
+      <div class="step-body">
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mfrac><mo>&#8722;</mo><mn>1</mn></mrow></math></div>
+        <p>A fraction divided by a fraction inverts and multiplies, so the complex fraction is just x + 1:</p>
+        <div class="display-math"><math display="block"><mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mo>&#8722;</mo><mn>1</mn><mo>=</mo><mi>x</mi></mrow></math></div>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Compose the other way</summary>
+      <div class="step-body">
+        <div class="display-math"><math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mrow><mo>(</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>&#8722;</mo><mn>1</mn><mo>)</mo></mrow><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mfrac><mn>1</mn><mi>x</mi></mfrac></mfrac><mo>=</mo><mi>x</mi></mrow></math></div>
+        <p style="margin-bottom:0">Both compositions give <var>x</var>, so the two functions are inverses.</p>
+      </div>
+    </details>
+
+    <div class="widget">
+      <div class="widget-head"><h4>Try It #1</h4><span class="hint">Work it on paper first</span></div>
+      <div class="widget-body">
+        <p>Show that
+          <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow><mn>3</mn></mfrac></mrow></math>
+          and
+          <math><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>&#8722;</mo><mn>5</mn></mrow></math>
+          are inverses.</p>
+        <details class="step"><summary>Show the verification</summary>
+          <div class="step-body">
+            <div class="display-math"><math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>&#8722;</mo><mn>5</mn><mo>+</mo><mn>5</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mn>3</mn></mfrac><mo>=</mo><mi>x</mi></mrow></math></div>
+            <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow><mn>3</mn></mfrac><mo>)</mo></mrow><mo>&#8722;</mo><mn>5</mn><mo>=</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>&#8722;</mo><mn>5</mn><mo>=</mo><mi>x</mi></mrow></math></div>
+            <p style="margin-bottom:0">Both give <var>x</var>. Select <strong>linear</strong> in the explorer above to see this pair reflected across y = x.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="finding">Mark complete and continue</button>
+      <span class="msg">Next: finding an inverse from scratch.</span>
+    </div>
+  </div>
+</section>
+
+<section class="acc" id="p-finding" data-acc="finding" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-finding" id="head-finding">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 3</span>
+    <span class="acc-title">Finding the inverse of a polynomial</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-finding" role="region" aria-labelledby="head-finding" hidden>
+    <div class="card">
+      <span class="card-label">How to &#183; find an inverse</span>
+      <ol style="margin:0;padding-left:1.3rem">
+        <li style="margin-bottom:.35rem">Replace f(x) with <var>y</var>.</li>
+        <li style="margin-bottom:.35rem">Interchange <var>x</var> and <var>y</var>.</li>
+        <li>Solve for <var>y</var>, and rename it <math><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup></math>(x).</li>
+      </ol>
+    </div>
+
+    <div class="note">
+      <span class="card-label">Why swapping works</span>
+      <p>Step 2 looks like a trick. It is really the definition doing its job: the inverse takes outputs back to inputs, so relabelling the axes and re-solving <em>is</em> the reversal. Geometrically, swapping <var>x</var> and <var>y</var> reflects the whole picture across the line y = x.</p>
+    </div>
+
+    <p class="prose">Most polynomials have no inverse, because most are not one-to-one. Some basic ones do; these are called <strong>invertible functions</strong>. Cubics of the form used below are invertible without any restriction.</p>
+
+    <h3>Example 2 &#183; The inverse of a cubic</h3>
+    <div class="hints">
+      <p class="hint">Replace f(x) with y first, so you are looking at y = 5x&#179; + 1.</p>
+      <p class="hint">Swap x and y, then peel the operations off in reverse: subtract 1, divide by 5, take the cube root.</p>
+    </div>
+    <p class="prose">Find the inverse of
+      <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>1</mn></mrow></math>.</p>
+
+    <details class="step"><summary>Show the solution</summary>
+      <div class="step-body">
+        <p>This is a transformation of the basic cubic, which is one-to-one, so no restriction is needed.</p>
+        <div class="display-math"><math display="block"><mrow><mi>y</mi><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>1</mn></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mi>x</mi><mo>=</mo><mn>5</mn><msup><mi>y</mi><mn>3</mn></msup><mo>+</mo><mn>1</mn></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mfrac><mrow><mi>x</mi><mo>&#8722;</mo><mn>1</mn></mrow><mn>5</mn></mfrac><mo>=</mo><msup><mi>y</mi><mn>3</mn></msup></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mroot><mfrac><mrow><mi>x</mi><mo>&#8722;</mo><mn>1</mn></mrow><mn>5</mn></mfrac><mn>3</mn></mroot></mrow></math></div>
+        <p style="margin-bottom:0">Choose <strong>cubic</strong> in the Reflection Explorer to see this pair. Notice the steep curve becomes a flat one and vice versa &#8212; reflection swaps steepness for flatness.</p>
+      </div>
+    </details>
+
+    <div class="widget">
+      <div class="widget-head"><h4>Try It #2</h4></div>
+      <div class="widget-body">
+        <p>Find the inverse of
+          <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mroot><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mn>3</mn></mroot></mrow></math></p>
+        <details class="step"><summary>Show the solution</summary>
+          <div class="step-body">
+            <div class="display-math"><math display="block"><mrow><mi>y</mi><mo>=</mo><mroot><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mn>3</mn></mroot><mspace width="2em"/><mi>x</mi><mo>=</mo><mroot><mrow><mi>y</mi><mo>+</mo><mn>4</mn></mrow><mn>3</mn></mroot></mrow></math></div>
+            <div class="display-math"><math display="block"><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mi>y</mi><mo>+</mo><mn>4</mn><mspace width="2em"/><msup><mi>x</mi><mn>3</mn></msup><mo>&#8722;</mo><mn>4</mn><mo>=</mo><mi>y</mi></mrow></math></div>
+            <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>&#8722;</mo><mn>4</mn></mrow></math></div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="restrict">Mark complete and continue</button>
+      <span class="msg">Next: what to do when the function is not one-to-one.</span>
+    </div>
+  </div>
+</section>
+
+<section class="acc" id="p-restrict" data-acc="restrict" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-restrict" id="head-restrict">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 4</span>
+    <span class="acc-title">Restricting the domain</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-restrict" role="region" aria-labelledby="head-restrict" hidden>
+    <div class="prose">
+      <p>Not every polynomial is one-to-one. Quadratics never are: a parabola takes every output above its vertex twice. But a function that fails the horizontal line test can often be <em>repaired</em> by shrinking its domain until it passes. The shrunken function is a new function, and that new function has an inverse.</p>
+    </div>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; the two-way street</span>
+      <p style="margin-bottom:0">A parabola is a road that doubles back on itself. Told &ldquo;you ended nine miles from the start,&rdquo; you cannot say which direction you drove. Restricting the domain is putting up a one-way sign: now the distance determines the position, and the trip can be reversed. <strong>This is precisely what Section 1.3 does to sine, cosine, and tangent</strong> &#8212; the same repair, applied to periodic functions.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-label">How to &#183; restrict, then invert</span>
+      <ol style="margin:0;padding-left:1.3rem">
+        <li style="margin-bottom:.35rem">Choose a domain on which the original function is one-to-one.</li>
+        <li style="margin-bottom:.35rem">Replace f(x) with <var>y</var>.</li>
+        <li style="margin-bottom:.35rem">Interchange <var>x</var> and <var>y</var>.</li>
+        <li style="margin-bottom:.35rem">Solve for <var>y</var>.</li>
+        <li>Revise the formula so the <em>outputs</em> of the inverse match the restricted domain of the original.</li>
+      </ol>
+    </div>
+
+    <h3>Example 3 &#183; Restricting to find the inverse</h3>
+    <p class="prose">Find the inverse of
+      <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>&#8722;</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+      on each restricted domain: (a) x &#8805; 4, &#160;(b) x &#8804; 4.</p>
+
+    <div class="hints">
+      <p class="hint">Start as usual: replace f(x) with y, swap x and y, and solve. The restriction does not change those steps.</p>
+      <p class="hint">Taking a square root introduces &#177;. Do not discard either sign yet &#8212; that decision is the last step, not the first.</p>
+      <p class="hint">Swapping x and y turned the original domain into the inverse&#8217;s range. So ask: which sign makes the inverse&#8217;s <em>outputs</em> obey the original restriction?</p>
+    </div>
+    <details class="step"><summary><span class="step-num">1</span> Swap and solve</summary>
+      <div class="step-body">
+        <div class="display-math"><math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>&#8722;</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup><mspace width="2em"/><mi>x</mi><mo>=</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>&#8722;</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mo>&#177;</mo><msqrt><mi>x</mi></msqrt><mo>=</mo><mi>y</mi><mo>&#8722;</mo><mn>4</mn><mspace width="2em"/><mi>y</mi><mo>=</mo><mn>4</mn><mo>&#177;</mo><msqrt><mi>x</mi></msqrt></mrow></math></div>
+        <p style="margin-bottom:0">As written this is <strong>not a function</strong> &#8212; the &#177; gives two outputs. The restriction decides which sign survives.</p>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Let the restriction choose the sign</summary>
+      <div class="step-body">
+        <p>Swapping <var>x</var> and <var>y</var> turned the original <em>domain</em> into the inverse's <em>range</em>. So the outputs of the inverse must obey the same restriction the inputs of the original did.</p>
+        <p><strong>(a)</strong> The original was restricted to x &#8805; 4, so the inverse's outputs must satisfy y &#8805; 4. Only the plus sign does that:</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></math></div>
+        <p><strong>(b)</strong> Restricted to x &#8804; 4, the outputs must satisfy y &#8804; 4, so the minus sign survives:</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>&#8722;</mo><msqrt><mi>x</mi></msqrt></mrow></math></div>
+        <p style="margin-bottom:0">Select <strong>quadratic</strong> in the Reflection Explorer and flip between the two restrictions to watch the inverse switch branches.</p>
+      </div>
+    </details>
+
+    <div class="note">
+      <span class="card-label">Analysis &#183; symmetry about y = x</span>
+      <p>Graph a function and its inverse on the same axes and they are mirror images across the line y = x. The pair (4,&#8201;0) on <var>f</var> becomes (0,&#8201;4) on <math><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup></math>; in general (a,&#8201;b) becomes (b,&#8201;a).</p>
+      <p style="margin-bottom:0">A consequence worth remembering: wherever the two graphs meet, they meet <em>on</em> the line y = x, because that line is the mirror.</p>
+    </div>
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="practice">Mark complete and continue</button>
+      <span class="msg">Last part: practice and exercises.</span>
+    </div>
+  </div>
+</section>
+
+<section class="acc" id="p-practice" data-acc="practice" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-practice" id="head-practice">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 5</span>
+    <span class="acc-title">Practice, exercises, and summary</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-practice" role="region" aria-labelledby="head-practice" hidden>
+    <div class="widget">
+      <div class="widget-head"><h4>Section self-check</h4><span class="hint">Six questions, shuffled each attempt</span></div>
+      <div class="widget-body">
+        <div id="quiz"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="quizGrade">Check my answers</button>
+          <button type="button" class="btn" id="quizReset">New attempt</button>
+        </div>
+        <div id="quizScore" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <h3>Section exercises</h3>
+
+    <h4>Conceptual</h4>
+    <details class="step"><summary><span class="step-num">1</span> Why is the horizontal line test an effective way to decide whether a function is one-to-one?</summary>
+      <div class="step-body"><p style="margin-bottom:0">A horizontal line y = c collects every input whose output is c. If such a line meets the graph twice, two different inputs share an output, so the function is not one-to-one and reversing it would produce two outputs for one input &#8212; not a function. One crossing at most, at every height, is exactly the one-to-one condition.</p></div></details>
+    <details class="step"><summary><span class="step-num">2</span> Why must the domain of f(x) = x&#178; be restricted to find an inverse?</summary>
+      <div class="step-body"><p style="margin-bottom:0">Because x and &#8722;x share a square: 3 and &#8722;3 both map to 9. An inverse would have to send 9 to both, which no function can do. Restricting to x &#8805; 0 discards the duplicate and leaves a one-to-one function whose inverse is &#8730;x.</p></div></details>
+    <details class="step"><summary><span class="step-num">3</span> Can a function be its own inverse? Explain.</summary>
+      <div class="step-body"><p>Yes. Such a function is called an involution, and its graph is symmetric about the line y = x. Examples: f(x) = x, f(x) = &#8722;x, f(x) = 1/x, and f(x) = c &#8722; x for any constant c.</p><p style="margin-bottom:0">Check f(x) = 1/x: f(f(x)) = 1/(1/x) = x. Applying it twice returns you to the start.</p></div></details>
+    <details class="step"><summary><span class="step-num">4</span> Are one-to-one functions always increasing or always decreasing?</summary>
+      <div class="step-body"><p><strong>Not necessarily</strong>, though it is true for <em>continuous</em> functions. A continuous function that rose and then fell would repeat a value, failing the test.</p><p style="margin-bottom:0">Discontinuous functions escape this. Define f(x) = x for x &lt; 0 and f(x) = &#8722;x for x &gt; 0: it is one-to-one on its domain yet neither increasing nor decreasing overall. So the honest answer is: continuous one-to-one functions are strictly monotonic; one-to-one functions in general need not be.</p></div></details>
+
+    <h4>5. Find the inverse of each function.</h4>
+    <details class="step"><summary><span class="step-num">a</span> f(x) = x / (x + 2)</summary>
+      <div class="step-body">
+        <p>Swap and solve: x = y/(y + 2) &#8594; x(y + 2) = y &#8594; xy + 2x = y &#8594; 2x = y &#8722; xy = y(1 &#8722; x).</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>1</mn><mo>&#8722;</mo><mi>x</mi></mrow></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">Collecting the <var>y</var> terms on one side and factoring is the move that makes these work.</p>
+      </div></details>
+    <details class="step"><summary><span class="step-num">b</span> g(x) = (2x + 3) / (5x + 4)</summary>
+      <div class="step-body">
+        <p>x(5y + 4) = 2y + 3 &#8594; 5xy + 4x = 2y + 3 &#8594; 5xy &#8722; 2y = 3 &#8722; 4x &#8594; y(5x &#8722; 2) = 3 &#8722; 4x.</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>g</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mo>&#8722;</mo><mn>4</mn><mi>x</mi></mrow><mrow><mn>5</mn><mi>x</mi><mo>&#8722;</mo><mn>2</mn></mrow></mfrac></mrow></math></div>
+      </div></details>
+
+    <h4>6. Use composition to verify these are inverses.</h4>
+    <details class="step"><summary><span class="step-num">a</span> f(x) = &#8731;(x &#8722; 1) and g(x) = x&#179; + 1</summary>
+      <div class="step-body">
+        <p>f(g(x)) = &#8731;((x&#179; + 1) &#8722; 1) = &#8731;(x&#179;) = x.</p>
+        <p style="margin-bottom:0">g(f(x)) = (&#8731;(x &#8722; 1))&#179; + 1 = (x &#8722; 1) + 1 = x. Both give <var>x</var>, so they are inverses.</p>
+      </div></details>
+    <details class="step"><summary><span class="step-num">b</span> f(x) = &#8722;2x + 5 and g(x) = (x &#8722; 5)/(&#8722;2)</summary>
+      <div class="step-body">
+        <p>f(g(x)) = &#8722;2 &#183; (x &#8722; 5)/(&#8722;2) + 5 = (x &#8722; 5) + 5 = x.</p>
+        <p style="margin-bottom:0">g(f(x)) = ((&#8722;2x + 5) &#8722; 5)/(&#8722;2) = (&#8722;2x)/(&#8722;2) = x. Inverses confirmed.</p>
+      </div></details>
+
+    <h4>7. Find the inverse on the given restricted domain.</h4>
+    <details class="step"><summary><span class="step-num">a</span> f(x) = (x + 3)&#178;, &#160;x &#8805; &#8722;3</summary>
+      <div class="step-body">
+        <p>x = (y + 3)&#178; &#8594; y = &#8722;3 &#177; &#8730;x. The original domain x &#8805; &#8722;3 becomes the inverse's range, so outputs must satisfy y &#8805; &#8722;3 and the plus sign survives.</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>&#8722;</mo><mn>3</mn><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></math></div>
+      </div></details>
+    <details class="step"><summary><span class="step-num">b</span> f(x) = x&#178; &#8722; 5, &#160;x &#8804; 0</summary>
+      <div class="step-body">
+        <p>x = y&#178; &#8722; 5 &#8594; y&#178; = x + 5 &#8594; y = &#177;&#8730;(x + 5). The restriction x &#8804; 0 forces outputs y &#8804; 0, so take the negative branch.</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>&#8722;</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></msqrt></mrow></math></div>
+        <p style="margin-bottom:0">Domain of the inverse: x &#8805; &#8722;5, matching the range of the original.</p>
+      </div></details>
+
+    <h3>Summary</h3>
+    <div class="card">
+      <span class="card-label">Formula card &#183; printable</span>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <tbody>
+            <tr><th scope="row">Inverse notation</th><td><math><msup><mi>f</mi><mrow><mo>&#8722;</mo><mn>1</mn></mrow></msup></math>(x) is the inverse, <strong>not</strong> 1/f(x)</td></tr>
+            <tr><th scope="row">Defining property</th><td>f&#8315;&#185;(f(x)) = x and f(f&#8315;&#185;(x)) = x</td></tr>
+            <tr><th scope="row">Exists when</th><td>f is one-to-one &#8212; it passes the horizontal line test</td></tr>
+            <tr><th scope="row">Finding it</th><td>Replace f(x) with y, swap x and y, solve for y</td></tr>
+            <tr><th scope="row">Geometry</th><td>Reflection across y = x; (a,&#8201;b) becomes (b,&#8201;a)</td></tr>
+            <tr><th scope="row">Domain and range</th><td>They trade places: domain of f = range of f&#8315;&#185;</td></tr>
+            <tr><th scope="row">If not one-to-one</th><td>Restrict the domain first, then let that restriction pick the sign</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h4>Glossary</h4>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">one-to-one</th><td>No two different inputs share an output; equivalently, the graph passes the horizontal line test.</td></tr>
+          <tr><th scope="row">invertible function</th><td>A function that has an inverse, which is exactly a one-to-one function.</td></tr>
+          <tr><th scope="row">horizontal line test</th><td>A graph represents a one-to-one function if no horizontal line meets it more than once.</td></tr>
+          <tr><th scope="row">restricted domain</th><td>A deliberately shrunken domain chosen to make a function one-to-one so it can be inverted.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Calculator corner</h3>
+    <div class="card">
+      <span class="card-label">TI-84 &#183; checking an inverse graphically</span>
+      <p>Enter the function in Y&#8321;, the proposed inverse in Y&#8322;, and <span style="font-family:var(--mono)">X</span> in Y&#8323;. Press <span class="keys"><span class="key">ZOOM</span></span> &#8594; <em>ZSquare</em> so the axes use the same scale &#8212; without it, a reflection across y = x looks crooked and the symmetry is impossible to judge.</p>
+      <p style="margin-bottom:0">If Y&#8321; and Y&#8322; are mirror images about Y&#8323;, you have an inverse pair. <a href="tools-ti-84-simulator.html">Open the simulator</a> to try it, or see the <a href="tools-ti-84-keystroke-guide.html#tab-math">keystroke guide</a> for the exact key sequences.</p>
+    </div>
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="done">Mark section complete</button>
+      <span class="msg">Next: Section 1.3, where all of this is applied to sine, cosine, and tangent.</span>
+    </div>
+  </div>
+</section>
+
+<div id="prevNext"></div>
+
+</main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0"><strong>Math 153 &#183; Chapter 1 &#183; Section 1.2</strong> &#8212; Interactive open educational resource. Version 1.0.</p>
+    <p class="license" style="margin:0">Adapted from <em>Precalculus 2e</em> by Jay Abramson et&#160;al. (OpenStax), <strong>CC BY 4.0</strong>. This adaptation is released under <strong>CC BY 4.0</strong>: share and adapt freely, including commercially, with credit to both the original and this adaptation, and an indication of changes.</p>
+    <p class="license" style="margin:0">Built to WCAG 2.1 AA: keyboard-operable interactives, text alternatives for every graph, adjustable text size, no color-only signaling, reduced motion honored.</p>
+    <p style="margin:0">Built for <span class="program">Math 153</span> &#183; Brookdale Community College &#183; <span class="year">2026</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+var PI = Math.PI;
+var redraws = [];
+function register(fn){ redraws.push(fn); }
+function redrawAll(){ for(var i=0;i<redraws.length;i++){ try{ redraws[i](); }catch(e){} } }
+
+function css(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/* Fit a canvas to its container at device pixel ratio.
+   Returns {ctx, W, H} in CSS pixels. Aspect comes from the markup attributes. */
+function fit(canvas){
+  /* Measure the canvas itself. Measuring the parent overstates the width by
+     the parent's padding, which squashes every drawing horizontally and, worse,
+     throws off pointer hit-testing by the same proportion. */
+  var cssW = canvas.clientWidth || Math.round(canvas.getBoundingClientRect().width);
+  if(!cssW){
+    /* laid out but hidden: fall back to the parent's content box */
+    var parent = canvas.parentNode, ps = getComputedStyle(parent);
+    cssW = parent.clientWidth
+         - (parseFloat(ps.paddingLeft) || 0)
+         - (parseFloat(ps.paddingRight) || 0);
+  }
+  if(cssW < 40) cssW = 40;
+  var aspect = (canvas.getAttribute('height')|0) / (canvas.getAttribute('width')|0);
+  var cssH = Math.round(cssW * aspect);
+  var dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.height = cssH + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  return {ctx:ctx, W:cssW, H:cssH};
+}
+
+/* Format a multiple of pi for display */
+function piLabel(k, den){
+  /* value is k*pi/den in lowest terms */
+  var g = gcd(Math.abs(k), den); if(g===0) g=1;
+  k/=g; den/=g;
+  if(k===0) return '0';
+  var sign = k<0 ? '\u2212' : '';
+  k = Math.abs(k);
+  var num = (k===1?'':k) + '\u03C0';
+  return sign + (den===1 ? num : num + '/' + den);
+}
+function gcd(a,b){ while(b){ var t=b; b=a%b; a=t; } return a; }
+
+function fmt(v, places){
+  if(!isFinite(v)) return 'undefined';
+  var s = v.toFixed(places===undefined?2:places);
+  if(s === '-0.00' || s === '-0.0' || s === '-0') s = s.replace('-','');
+  return s.replace('-','\u2212');
+}
+
+/* ============================================================
+   PLOT ENGINE
+   ============================================================ */
+function Axes(ctx, W, H, opt){
+  var pad = opt.pad || {l:38,r:14,t:14,b:28};
+  this.ctx=ctx; this.W=W; this.H=H; this.pad=pad;
+  this.xmin=opt.xmin; this.xmax=opt.xmax; this.ymin=opt.ymin; this.ymax=opt.ymax;
+  this.left=pad.l; this.right=W-pad.r; this.top=pad.t; this.bottom=H-pad.b;
+  this.iw=this.right-this.left; this.ih=this.bottom-this.top;
+}
+Axes.prototype.X = function(x){ return this.left + (x-this.xmin)/(this.xmax-this.xmin)*this.iw; };
+Axes.prototype.Y = function(y){ return this.bottom - (y-this.ymin)/(this.ymax-this.ymin)*this.ih; };
+Axes.prototype.invX = function(px){ return this.xmin + (px-this.left)/this.iw*(this.xmax-this.xmin); };
+
+Axes.prototype.grid = function(opt){
+  var c=this.ctx, i;
+  opt = opt || {};
+  var step = opt.xstep || PI/2;   /* in radians */
+  var ystep = opt.ystep || 1;
+  c.save();
+  c.strokeStyle = css('--grid'); c.lineWidth = 1;
+  /* vertical grid at multiples of step */
+  var k0 = Math.ceil(this.xmin/step), k1 = Math.floor(this.xmax/step);
+  for(i=k0;i<=k1;i++){
+    var gx = Math.round(this.X(i*step))+0.5;
+    c.beginPath(); c.moveTo(gx,this.top); c.lineTo(gx,this.bottom); c.stroke();
+  }
+  var j0 = Math.ceil(this.ymin/ystep), j1 = Math.floor(this.ymax/ystep);
+  for(i=j0;i<=j1;i++){
+    var gy = Math.round(this.Y(i*ystep))+0.5;
+    c.beginPath(); c.moveTo(this.left,gy); c.lineTo(this.right,gy); c.stroke();
+  }
+  /* axes */
+  c.strokeStyle = css('--axis'); c.lineWidth = 1.4;
+  if(this.ymin<0 && this.ymax>0){
+    var ay = Math.round(this.Y(0))+0.5;
+    c.beginPath(); c.moveTo(this.left,ay); c.lineTo(this.right,ay); c.stroke();
+  }
+  if(this.xmin<0 && this.xmax>0){
+    var ax = Math.round(this.X(0))+0.5;
+    c.beginPath(); c.moveTo(ax,this.top); c.lineTo(ax,this.bottom); c.stroke();
+  }
+  /* x labels in pi units */
+  c.fillStyle = css('--ink-faint');
+  c.font = '11px ' + css('--sans').split(',')[0] + ', sans-serif';
+  c.textAlign='center'; c.textBaseline='top';
+  var den = Math.round(PI/step);
+  for(i=k0;i<=k1;i++){
+    if(i===0 && !(opt.showZero)) continue;
+    var lbl = piLabel(i, den);
+    c.fillText(lbl, this.X(i*step), this.bottom+5);
+  }
+  /* y labels */
+  c.textAlign='right'; c.textBaseline='middle';
+  var ylab = opt.ylabelStep || ystep;
+  var m0 = Math.ceil(this.ymin/ylab), m1 = Math.floor(this.ymax/ylab);
+  for(i=m0;i<=m1;i++){
+    if(i===0) continue;
+    c.fillText(String(i*ylab).replace('-','\u2212'), this.left-6, this.Y(i*ylab));
+  }
+  c.restore();
+};
+
+/* Plot y=f(x) with breaks at discontinuities. */
+Axes.prototype.curve = function(f, opt){
+  var c=this.ctx;
+  opt = opt||{};
+  c.save();
+  c.beginPath(); c.rect(this.left,this.top,this.iw,this.ih); c.clip();
+  c.strokeStyle = opt.color || css('--curve-1');
+  c.lineWidth = opt.width || 2.2;
+  c.lineJoin='round'; c.lineCap='round';
+  if(opt.dash) c.setLineDash(opt.dash);
+  var N = opt.samples || Math.max(400, Math.round(this.iw*2));
+  var span = this.ymax-this.ymin;
+  var started=false, prevY=null;
+  c.beginPath();
+  for(var i=0;i<=N;i++){
+    var x = this.xmin + (this.xmax-this.xmin)*i/N;
+    var y = f(x);
+    var bad = !isFinite(y) || Math.abs(y) > Math.abs(span)*40;
+    var jump = (prevY!==null) && (Math.abs(y-prevY) > span*0.9) &&
+               (Math.abs(y) > span*0.5 || Math.abs(prevY) > span*0.5);
+    if(bad || jump){ started=false; prevY = bad?null:y; continue; }
+    var px=this.X(x), py=this.Y(y);
+    if(!started){ c.moveTo(px,py); started=true; } else { c.lineTo(px,py); }
+    prevY=y;
+  }
+  c.stroke();
+  c.restore();
+};
+
+Axes.prototype.vline = function(x, opt){
+  var c=this.ctx; opt=opt||{};
+  if(x<this.xmin||x>this.xmax) return;
+  c.save();
+  c.strokeStyle = opt.color || css('--rule-strong');
+  c.lineWidth = opt.width||1.4;
+  c.setLineDash(opt.dash||[5,4]);
+  var px=Math.round(this.X(x))+0.5;
+  c.beginPath(); c.moveTo(px,this.top); c.lineTo(px,this.bottom); c.stroke();
+  c.restore();
+};
+Axes.prototype.hline = function(y, opt){
+  var c=this.ctx; opt=opt||{};
+  if(y<this.ymin||y>this.ymax) return;
+  c.save();
+  c.strokeStyle = opt.color || css('--rule-strong');
+  c.lineWidth = opt.width||1.4;
+  c.setLineDash(opt.dash||[5,4]);
+  var py=Math.round(this.Y(y))+0.5;
+  c.beginPath(); c.moveTo(this.left,py); c.lineTo(this.right,py); c.stroke();
+  c.restore();
+};
+Axes.prototype.dot = function(x,y,opt){
+  var c=this.ctx; opt=opt||{};
+  c.save();
+  c.fillStyle = opt.color||css('--curve-1');
+  c.beginPath(); c.arc(this.X(x),this.Y(y),opt.r||4,0,2*PI); c.fill();
+  if(opt.ring){ c.strokeStyle=css('--paper'); c.lineWidth=2; c.stroke(); }
+  c.restore();
+};
+Axes.prototype.label = function(x,y,text,opt){
+  var c=this.ctx; opt=opt||{};
+  c.save();
+  c.fillStyle = opt.color||css('--ink-soft');
+  c.font = (opt.size||11)+'px ' + css('--sans').split(',')[0] + ', sans-serif';
+  c.textAlign = opt.align||'left'; c.textBaseline = opt.baseline||'bottom';
+  if(opt.box){
+    var w=c.measureText(text).width;
+    c.fillStyle=css('--paper');
+    c.globalAlpha=.85;
+    c.fillRect(this.X(x)-3,this.Y(y)-12,w+6,14);
+    c.globalAlpha=1;
+    c.fillStyle=opt.color||css('--ink-soft');
+  }
+  c.fillText(text, this.X(x), this.Y(y));
+  c.restore();
+};
+
+/* ============================================================
+   UNIT CIRCLE DATA
+   ============================================================ */
+var UC = [
+ {lab:'0',        deg:0,   q:'on the positive x-axis', ref:'0',
+  cos:'1', sin:'0', tan:'0', sec:'1', csc:'undefined', cot:'undefined'},
+ {lab:'\u03C0/6', deg:30,  q:'I',  ref:'\u03C0/6',
+  cos:'\u221A3/2', sin:'1/2', tan:'\u221A3/3', sec:'2\u221A3/3', csc:'2', cot:'\u221A3'},
+ {lab:'\u03C0/4', deg:45,  q:'I',  ref:'\u03C0/4',
+  cos:'\u221A2/2', sin:'\u221A2/2', tan:'1', sec:'\u221A2', csc:'\u221A2', cot:'1'},
+ {lab:'\u03C0/3', deg:60,  q:'I',  ref:'\u03C0/3',
+  cos:'1/2', sin:'\u221A3/2', tan:'\u221A3', sec:'2', csc:'2\u221A3/3', cot:'\u221A3/3'},
+ {lab:'\u03C0/2', deg:90,  q:'on the positive y-axis', ref:'\u03C0/2',
+  cos:'0', sin:'1', tan:'undefined', sec:'undefined', csc:'1', cot:'0'},
+ {lab:'2\u03C0/3',deg:120, q:'II', ref:'\u03C0/3',
+  cos:'\u22121/2', sin:'\u221A3/2', tan:'\u2212\u221A3', sec:'\u22122', csc:'2\u221A3/3', cot:'\u2212\u221A3/3'},
+ {lab:'3\u03C0/4',deg:135, q:'II', ref:'\u03C0/4',
+  cos:'\u2212\u221A2/2', sin:'\u221A2/2', tan:'\u22121', sec:'\u2212\u221A2', csc:'\u221A2', cot:'\u22121'},
+ {lab:'5\u03C0/6',deg:150, q:'II', ref:'\u03C0/6',
+  cos:'\u2212\u221A3/2', sin:'1/2', tan:'\u2212\u221A3/3', sec:'\u22122\u221A3/3', csc:'2', cot:'\u2212\u221A3'},
+ {lab:'\u03C0',   deg:180, q:'on the negative x-axis', ref:'0',
+  cos:'\u22121', sin:'0', tan:'0', sec:'\u22121', csc:'undefined', cot:'undefined'},
+ {lab:'7\u03C0/6',deg:210, q:'III',ref:'\u03C0/6',
+  cos:'\u2212\u221A3/2', sin:'\u22121/2', tan:'\u221A3/3', sec:'\u22122\u221A3/3', csc:'\u22122', cot:'\u221A3'},
+ {lab:'5\u03C0/4',deg:225, q:'III',ref:'\u03C0/4',
+  cos:'\u2212\u221A2/2', sin:'\u2212\u221A2/2', tan:'1', sec:'\u2212\u221A2', csc:'\u2212\u221A2', cot:'1'},
+ {lab:'4\u03C0/3',deg:240, q:'III',ref:'\u03C0/3',
+  cos:'\u22121/2', sin:'\u2212\u221A3/2', tan:'\u221A3', sec:'\u22122', csc:'\u22122\u221A3/3', cot:'\u221A3/3'},
+ {lab:'3\u03C0/2',deg:270, q:'on the negative y-axis', ref:'\u03C0/2',
+  cos:'0', sin:'\u22121', tan:'undefined', sec:'undefined', csc:'\u22121', cot:'0'},
+ {lab:'5\u03C0/3',deg:300, q:'IV', ref:'\u03C0/3',
+  cos:'1/2', sin:'\u2212\u221A3/2', tan:'\u2212\u221A3', sec:'2', csc:'\u22122\u221A3/3', cot:'\u2212\u221A3/3'},
+ {lab:'7\u03C0/4',deg:315, q:'IV', ref:'\u03C0/4',
+  cos:'\u221A2/2', sin:'\u2212\u221A2/2', tan:'\u22121', sec:'\u221A2', csc:'\u2212\u221A2', cot:'\u22121'},
+ {lab:'11\u03C0/6',deg:330,q:'IV', ref:'\u03C0/6',
+  cos:'\u221A3/2', sin:'\u22121/2', tan:'\u2212\u221A3/3', sec:'2\u221A3/3', csc:'\u22122', cot:'\u2212\u221A3'}
+];
+
+
+/* ============================================================
+   7. ANSWER NORMALIZATION
+   ============================================================ */
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/\u2212/g,'-').replace(/\u2013/g,'-')
+    .replace(/\u221A/g,'sqrt').replace(/\u03C0/g,'pi')
+    .replace(/square\s*root\s*of\s*/g,'sqrt')
+    .replace(/[()\s{}\[\]]/g,'')
+    .replace(/^y=/,'')
+    .replace(/undef(ined)?|dne|nonexistent/,'undefined')
+    .replace(/^\+/,'');
+}
+function matches(input, accepted){
+  var n=norm(input);
+  if(n==='') return false;
+  for(var i=0;i<accepted.length;i++){ if(n===norm(accepted[i])) return true; }
+  return false;
+}
+
+
+
+/* ============================================================
+   TEXT SIZE CONTROL (shared)
+   ============================================================ */
+(function(){
+  var STEPS=[0.9,1,1.1,1.25,1.4,1.6];
+  var KEY='math153-fontscale-v1';
+  var i=1;
+  var up=document.getElementById('fsUp'), down=document.getElementById('fsDown'),
+      out=document.getElementById('fsOut'), reset=document.getElementById('fsReset');
+  if(!up) return;
+  try{ var st=parseInt(localStorage.getItem(KEY),10); if(!isNaN(st)&&st>=0&&st<STEPS.length) i=st; }catch(e){}
+  function apply(){
+    document.documentElement.style.fontSize=Math.round(STEPS[i]*100)+'%';
+    out.textContent=Math.round(STEPS[i]*100)+'%';
+    down.disabled=(i===0); up.disabled=(i===STEPS.length-1);
+    try{ localStorage.setItem(KEY,String(i)); }catch(e){}
+    setTimeout(redrawAll,60);
+  }
+  up.addEventListener('click',function(){ if(i<STEPS.length-1){i++;apply();} });
+  down.addEventListener('click',function(){ if(i>0){i--;apply();} });
+  reset.addEventListener('click',function(){ i=1; apply(); });
+  apply();
+})();
+
+/* ============================================================
+   ACCORDIONS WITH PROGRESSIVE DISCLOSURE (shared)
+   Reads its structure from the DOM: every section.acc element
+   in document order, the first being the opener.
+   ============================================================ */
+var ACC=(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.acc'));
+  if(!secs.length) return {};
+  var KEY='math153-'+(document.body.getAttribute('data-section')||'x').replace('.','_')+'-progress-v1';
+  var ORDER=secs.map(function(s){ return s.getAttribute('data-acc'); });
+  var PARTS=ORDER.slice(1);
+  var map={};
+  var fill=document.getElementById('progressFill');
+  var label=document.getElementById('progressLabel');
+
+  secs.forEach(function(sec){
+    map[sec.getAttribute('data-acc')]={
+      sec:sec, head:sec.querySelector('.acc-head'),
+      panel:sec.querySelector('.acc-panel'), state:sec.querySelector('[data-state]')
+    };
+  });
+
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{done:{}}; }catch(e){ return {done:{}}; } }
+  function save(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
+  var state=load(); if(!state.done) state.done={};
+
+  function labelState(key){
+    var a=map[key]; if(!a||!a.state) return;
+    var done=!!state.done[key];
+    a.sec.setAttribute('data-done',done?'true':'false');
+    var open=a.sec.getAttribute('data-open')==='true';
+    a.state.textContent = done?'Complete':(open?'Open':'Not started');
+  }
+  function setOpen(key,open,focus){
+    var a=map[key]; if(!a) return;
+    a.sec.setAttribute('data-open',open?'true':'false');
+    a.head.setAttribute('aria-expanded',open?'true':'false');
+    if(open) a.panel.removeAttribute('hidden'); else a.panel.setAttribute('hidden','');
+    labelState(key);
+    if(open){ setTimeout(redrawAll,30); if(focus) a.head.focus(); }
+  }
+  function refresh(){
+    var n=0; PARTS.forEach(function(k){ if(state.done[k]) n++; });
+    if(fill){
+      fill.style.width=(n/PARTS.length*100)+'%';
+      fill.setAttribute('aria-valuenow',n);
+      fill.setAttribute('aria-valuemax',PARTS.length);
+    }
+    if(label) label.textContent=n+' of '+PARTS.length+' parts complete';
+    ORDER.forEach(labelState);
+  }
+  function smooth(){
+    return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';
+  }
+  function advance(from,next){
+    state.done[from]=true; save(state); refresh();
+    setOpen(from,false);
+    if(next==='done'){ refresh(); return; }
+    setOpen(next,true,true);
+    var el=document.getElementById('p-'+next);
+    if(el && el.scrollIntoView) el.scrollIntoView({behavior:smooth(),block:'start'});
+  }
+
+  ORDER.forEach(function(k,i){ if(i>0 && state.done[k]) setOpen(k,false); });
+  var started=PARTS.some(function(k){ return state.done[k]; });
+  if(started){
+    var nextUp=PARTS.filter(function(k){ return !state.done[k]; })[0];
+    setOpen(ORDER[0],false);
+    if(nextUp) setOpen(nextUp,true);
+  }
+  refresh();
+
+  ORDER.forEach(function(k){
+    map[k].head.addEventListener('click',function(){
+      setOpen(k, map[k].sec.getAttribute('data-open')!=='true');
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-next]'),function(btn){
+    btn.addEventListener('click',function(){
+      var sec=btn.closest('.acc');
+      advance(sec.getAttribute('data-acc'), btn.getAttribute('data-next'));
+    });
+  });
+  var ea=document.getElementById('expandAll'), ca=document.getElementById('collapseAll'),
+      rp=document.getElementById('resetProgress');
+  if(ea) ea.addEventListener('click',function(){ ORDER.forEach(function(k){ setOpen(k,true); }); });
+  if(ca) ca.addEventListener('click',function(){ ORDER.forEach(function(k){ setOpen(k,false); }); });
+  if(rp) rp.addEventListener('click',function(){
+    state={done:{}}; save(state);
+    ORDER.forEach(function(k,i){ setOpen(k, i===0); });
+    refresh();
+  });
+  [].forEach.call(document.querySelectorAll('#railList a[data-acc]'),function(a){
+    a.addEventListener('click',function(){ setOpen(a.getAttribute('data-acc'),true); });
+  });
+
+  /* deep links: 1-1-....html#p-multiple opens that part on arrival */
+  function fromHash(){
+    var h=location.hash.replace('#','');
+    if(!h) return;
+    var k=h.indexOf('p-')===0 ? h.slice(2) : null;
+    if(k && map[k]){
+      setOpen(k,true);
+      var el=document.getElementById('p-'+k);
+      if(el && el.scrollIntoView) el.scrollIntoView({behavior:'auto',block:'start'});
+    } else {
+      /* an id inside a collapsed panel: open whichever panel contains it */
+      var target=document.getElementById(h);
+      if(target){
+        var sec=target.closest && target.closest('section.acc');
+        if(sec){ setOpen(sec.getAttribute('data-acc'),true);
+          setTimeout(function(){ target.scrollIntoView({behavior:'auto',block:'start'}); },40); }
+      }
+    }
+  }
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
+
+  return {open:function(k){ setOpen(k,true); }};
+})();
+
+/* ============================================================
+   TIERED HINTS (optional scaffolding on worked examples)
+   ============================================================ */
+(function(){
+  [].forEach.call(document.querySelectorAll('.hints'),function(box){
+    var hints=[].slice.call(box.querySelectorAll('.hint'));
+    if(!hints.length) return;
+    var shown=0;
+    hints.forEach(function(h,i){ h.setAttribute('hidden',''); h.setAttribute('data-n',i+1); });
+    var lead=document.createElement('p');
+    lead.className='hint-lead';
+    lead.textContent='Stuck? Take a nudge before the full solution.';
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='hint-btn';
+    btn.textContent='Show a hint (1 of '+hints.length+')';
+    btn.addEventListener('click',function(){
+      if(shown>=hints.length) return;
+      hints[shown].removeAttribute('hidden');
+      shown++;
+      if(shown>=hints.length){
+        btn.textContent='That is every hint';
+        btn.disabled=true;
+      } else {
+        btn.textContent='Show another hint ('+(shown+1)+' of '+hints.length+')';
+      }
+    });
+    box.insertBefore(lead,box.firstChild);
+    box.appendChild(btn);
+  });
+})();
+
+/* rail groups: open on wide screens, folded away on narrow ones */
+(function(){
+  var groups=document.querySelectorAll('details.railgroup');
+  if(!groups.length || !window.matchMedia) return;
+  var mq=window.matchMedia('(min-width: 1040px)');
+  function sync(){ [].forEach.call(groups,function(g){ g.open = mq.matches; }); }
+  sync();
+  if(mq.addEventListener) mq.addEventListener('change',sync);
+  else if(mq.addListener) mq.addListener(sync);
+})();
+
+
+/* ============================================================
+   SHARED QUIZ ENGINE
+   __runQuiz(hostElement, bank, remedialHint)
+   Each bank item: {s:stem, c:[[choiceText, 1|0], ...], fb:feedback}
+   ============================================================ */
+window.__runQuiz=function(host,BANK,hint){
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var current=[];
+  function build(){
+    current=shuffle(BANK).map(function(q){ return {s:q.s,fb:q.fb,c:shuffle(q.c)}; });
+    host.innerHTML=current.map(function(q,i){
+      return '<div class="q" data-q="'+i+'"><p class="q-stem"><span class="qnum">'+(i+1)+'.</span>'+q.s+'</p>'+
+        '<div class="choices">'+q.c.map(function(ch){
+          return '<label class="choice"><input type="radio" name="q'+i+'" value="'+ch[1]+'"><span>'+ch[0]+'</span></label>';
+        }).join('')+'</div><div class="fbslot"></div></div>';
+    }).join('');
+    var sc=document.getElementById('quizScore'); if(sc) sc.innerHTML='';
+  }
+  var grade=document.getElementById('quizGrade'), reset=document.getElementById('quizReset');
+  if(grade) grade.addEventListener('click',function(){
+    var score=0;
+    current.forEach(function(q,i){
+      var box=host.querySelector('[data-q="'+i+'"]');
+      var chosen=box.querySelector('input:checked');
+      [].forEach.call(box.querySelectorAll('.choice'),function(l){
+        l.classList.remove('correct','wrong');
+        if(l.querySelector('input').value==='1') l.classList.add('correct');
+      });
+      var slot=box.querySelector('.fbslot');
+      if(!chosen){ slot.innerHTML='<div class="feedback no">Not answered. '+q.fb+'</div>'; return; }
+      if(chosen.value==='1'){ score++; slot.innerHTML='<div class="feedback ok">Correct. '+q.fb+'</div>'; }
+      else { chosen.closest('.choice').classList.add('wrong');
+        slot.innerHTML='<div class="feedback no">'+q.fb+'</div>'; }
+    });
+    var pct=Math.round(score/current.length*100);
+    var msg = pct===100 ? 'Every one. Move on with confidence.'
+      : pct>=67 ? 'Solid. Re-read the feedback where you missed, then try the exercises.'
+      : 'Worth another pass. '+(hint||'');
+    document.getElementById('quizScore').innerHTML='<div class="score">'+score+' of '+current.length+
+      ' correct ('+pct+'%). '+msg+'</div>';
+  });
+  if(reset) reset.addEventListener('click',build);
+  build();
+};
+
+
+/* ============================================================
+   CHAPTER NAVIGATION
+   Edit this one array when a new section is published.
+   ============================================================ */
+var NAV=[
+ {n:'1.0', t:'Review of Trigonometric Functions and Their Graphs', f:'1-0-review-of-trig-functions.html', ready:true, parts:6},
+ {n:'1.1', t:'Solving Basic Trigonometric Equations',              f:'1-1-solving-basic-trig-equations.html', ready:true, parts:5},
+ {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:true, parts:5},
+ {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:true, parts:6},
+ {n:'1.4', t:'Solving Trig Equations Using Inverse Functions',     f:'1-4-solving-with-inverses.html', ready:false},
+ {n:'1.5', t:'Trigonometric Identities',                           f:'1-5-trigonometric-identities.html', ready:false},
+ {n:'1.6', t:'Addition and Subtraction Identities',                f:'1-6-addition-subtraction-identities.html', ready:false},
+ {n:'1.7', t:'Solving Trigonometric Equations',                    f:'1-7-solving-trig-equations.html', ready:false}
+];
+var HUB='index.html';
+var TOOLS=[
+ {t:'TI-84 simulator',  d:'A working calculator in your browser', f:'tools-ti-84-simulator.html'},
+ {t:'Keystroke guide',  d:'Worked examples, discipline by discipline', f:'tools-ti-84-keystroke-guide.html'}
+];
+
+(function(){
+  var here=document.body.getAttribute('data-section');
+  var host=document.getElementById('chapterNav');
+  if(host){
+    var html='<details class="railgroup" open><summary>Chapter 1</summary><ol>';
+    NAV.forEach(function(s){
+      if(s.n===here){
+        html+='<li><span class="here"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></span></li>';
+      } else if(s.ready){
+        html+='<li><a href="'+s.f+'"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></a></li>';
+      } else {
+        html+='<li><span class="soon"><span class="sn">'+s.n+'</span><span>'+s.t+' \u2014 not yet published</span></span></li>';
+      }
+    });
+    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a></details>';
+    html+='<details class="railgroup" open><summary>Tools</summary><ol>';
+    TOOLS.forEach(function(t){
+      html+='<li><a href="'+t.f+'"><span class="sn">&#9744;</span><span>'+t.t+'</span></a></li>';
+    });
+    html+='</ol></details>';
+    host.innerHTML=html;
+  }
+  var pn=document.getElementById('prevNext');
+  if(pn){
+    var i=-1;
+    NAV.forEach(function(s,k){ if(s.n===here) i=k; });
+    var out='';
+    var prev=null,next=null,j;
+    for(j=i-1;j>=0;j--){ if(NAV[j].ready){ prev=NAV[j]; break; } }
+    for(j=i+1;j<NAV.length;j++){ if(NAV[j].ready){ next=NAV[j]; break; } }
+    if(prev) out+='<a class="pn prev" href="'+prev.f+'"><span class="dir">&#8592; Previous</span><span class="ttl">'+prev.n+' '+prev.t+'</span></a>';
+    else out+='<a class="pn prev" href="'+HUB+'"><span class="dir">&#8592; Back</span><span class="ttl">Chapter contents</span></a>';
+    if(next) out+='<a class="pn next" href="'+next.f+'"><span class="dir">Next &#8594;</span><span class="ttl">'+next.n+' '+next.t+'</span></a>';
+    else out+='<span class="pn next disabled"><span class="dir">Next</span><span class="ttl">Not yet published</span></span>';
+    pn.innerHTML=out;
+  }
+})();
+
+
+/* ---------- INVERSE EXPLORER ---------- */
+(function(){
+  var cv=document.getElementById('invCanvas'); if(!cv) return;
+  var which='linear', restrict='right', showInv=true, showLine=true, hlt=false, hy=1.5;
+  var FN={
+    linear:{f:function(x){return (x+5)/3;}, inv:function(x){return 3*x-5;},
+            lab:'f(x) = (x + 5)/3', ilab:'f\u207B\u00B9(x) = 3x \u2212 5', oneToOne:true, dom:[-9,9]},
+    cubic:{f:function(x){return 5*Math.pow(x,3)+1;}, inv:function(x){return Math.cbrt((x-1)/5);},
+            lab:'f(x) = 5x\u00B3 + 1', ilab:'f\u207B\u00B9(x) = \u221B((x \u2212 1)/5)', oneToOne:true, dom:[-2,2]},
+    quad:{f:function(x){return Math.pow(x-4,2);},
+            inv:function(x){ return x<0?NaN:(restrict==='right'?4+Math.sqrt(x):4-Math.sqrt(x)); },
+            lab:'f(x) = (x \u2212 4)\u00B2', ilab:'', oneToOne:false, dom:[-2,10]}
+  };
+  function cur(){ return FN[which]; }
+  function draw(){
+    var f2=fit(cv), c=f2.ctx;
+    var lo=-9, hi=9;
+    var ax=new Axes(c,f2.W,f2.H,{xmin:lo,xmax:hi,ymin:lo,ymax:hi});
+    /* square grid in integer units */
+    c.save(); c.strokeStyle=css('--grid'); c.lineWidth=1;
+    for(var g=-9;g<=9;g++){
+      var gx=Math.round(ax.X(g))+0.5, gy=Math.round(ax.Y(g))+0.5;
+      c.beginPath(); c.moveTo(gx,ax.top); c.lineTo(gx,ax.bottom); c.stroke();
+      c.beginPath(); c.moveTo(ax.left,gy); c.lineTo(ax.right,gy); c.stroke();
+    }
+    c.strokeStyle=css('--axis'); c.lineWidth=1.4;
+    c.beginPath(); c.moveTo(ax.left,Math.round(ax.Y(0))+0.5); c.lineTo(ax.right,Math.round(ax.Y(0))+0.5); c.stroke();
+    c.beginPath(); c.moveTo(Math.round(ax.X(0))+0.5,ax.top); c.lineTo(Math.round(ax.X(0))+0.5,ax.bottom); c.stroke();
+    c.fillStyle=css('--ink-faint'); c.font='11px '+css('--sans').split(',')[0]+', sans-serif';
+    c.textAlign='center'; c.textBaseline='top';
+    for(var t=-8;t<=8;t+=2){ if(t) c.fillText(String(t).replace('-','\u2212'),ax.X(t),ax.Y(0)+4); }
+    c.textAlign='right'; c.textBaseline='middle';
+    for(var u=-8;u<=8;u+=2){ if(u) c.fillText(String(u).replace('-','\u2212'),ax.X(0)-5,ax.Y(u)); }
+    c.restore();
+
+    var F=cur();
+    if(showLine){
+      ax.curve(function(x){return x;},{color:css('--rule-strong'),dash:[5,4],width:1.4});
+      ax.label(8.4,8.8,'y = x',{align:'right',color:css('--ink-faint'),size:11});
+    }
+    /* original function, with the excluded half greyed for the quadratic */
+    if(which==='quad'){
+      ax.curve(F.f,{color:css('--curve-3'),width:1.4,dash:[3,4]});
+      var keep = restrict==='right' ? function(x){ return x>=4?F.f(x):NaN; }
+                                    : function(x){ return x<=4?F.f(x):NaN; };
+      ax.curve(keep,{color:css('--curve-1'),width:2.6});
+    } else {
+      ax.curve(F.f,{color:css('--curve-1'),width:2.6});
+    }
+    if(showInv && (F.oneToOne || which==='quad')){
+      ax.curve(F.inv,{color:css('--curve-2'),width:2.6});
+    }
+    if(hlt){
+      ax.hline(hy,{color:css('--brick'),dash:[6,4],width:2});
+      /* count crossings numerically */
+      var hits=0, prev=null;
+      for(var i=0;i<=1400;i++){
+        var x=lo+(hi-lo)*i/1400, y=F.f(x)-hy;
+        if(isFinite(y)&&prev!==null&&((y<=0&&prev>0)||(y>=0&&prev<0))) hits++;
+        if(isFinite(y)) prev=y;
+      }
+      document.getElementById('invHits').textContent=hits;
+      document.getElementById('invVerdict').textContent =
+        hits>1 ? 'Fails the test at this height \u2014 not one-to-one'
+               : 'Passes at this height';
+      document.getElementById('invVerdict').className = hits>1?'verdict no':'verdict ok';
+    }
+    document.getElementById('invLab').textContent=F.lab;
+    document.getElementById('invILab').textContent =
+      which==='quad'
+        ? (restrict==='right'?'f\u207B\u00B9(x) = 4 + \u221Ax':'f\u207B\u00B9(x) = 4 \u2212 \u221Ax')
+        : F.ilab;
+    cv.setAttribute('aria-label','Graph of '+F.lab+' with the line y = x and its inverse reflected across that line.');
+  }
+  document.querySelectorAll('input[name=invFn]').forEach(function(r){
+    r.addEventListener('change',function(){
+      which=this.value;
+      document.getElementById('invRestrict').style.display = which==='quad'?'':'none';
+      draw();
+    });
+  });
+  document.querySelectorAll('input[name=invRes]').forEach(function(r){
+    r.addEventListener('change',function(){ restrict=this.value; draw(); });
+  });
+  document.getElementById('invShowInv').addEventListener('change',function(){ showInv=this.checked; draw(); });
+  document.getElementById('invShowLine').addEventListener('change',function(){ showLine=this.checked; draw(); });
+  var hltBox=document.getElementById('invHLT');
+  hltBox.addEventListener('change',function(){
+    hlt=this.checked;
+    document.getElementById('invHLTrow').style.display=hlt?'':'none';
+    draw();
+  });
+  document.getElementById('invHY').addEventListener('input',function(){
+    hy=parseFloat(this.value); document.getElementById('invHYOut').textContent=hy.toFixed(1); draw();
+  });
+  document.getElementById('invRestrict').style.display='none';
+  document.getElementById('invHLTrow').style.display='none';
+  register(draw);
+})();
+
+/* ---------- QUIZ ---------- */
+(function(){
+  var host=document.getElementById('quiz'); if(!host) return;
+  var BANK=[
+   {s:'What does f\u207B\u00B9(x) mean?',
+    c:[['The inverse function \u2014 it undoes what f does',1],
+       ['The reciprocal, 1 divided by f(x)',0],
+       ['f(x) raised to the power \u22121',0],
+       ['The derivative of f',0]],
+    fb:'The \u201c\u22121\u201d in f\u207B\u00B9 is reserved for inverses. The reciprocal would be written (f(x))\u207B\u00B9 or 1/f(x) \u2014 a completely different object.'},
+   {s:'A function has an inverse exactly when it is\u2026',
+    c:[['one-to-one',1],['continuous',0],['increasing',0],['a polynomial',0]],
+    fb:'One-to-one means no output is repeated, which is what the horizontal line test checks. Continuity and being a polynomial are irrelevant to invertibility.'},
+   {s:'If the point (3,\u20097) lies on the graph of f, which point lies on f\u207B\u00B9?',
+    c:[['(7,\u20093)',1],['(3,\u20097)',0],['(\u22123,\u2009\u22127)',0],['(1/3,\u20091/7)',0]],
+    fb:'Inverses swap inputs and outputs, so every pair (a,\u2009b) on f becomes (b,\u2009a) on f\u207B\u00B9. That swap is exactly what reflecting across y = x does geometrically.'},
+   {s:'Why must the domain of f(x) = x\u00B2 be restricted before inverting?',
+    c:[['Because two different inputs give the same output, so it is not one-to-one',1],
+       ['Because x\u00B2 is never negative',0],
+       ['Because the square root is undefined for negatives',0],
+       ['Because x\u00B2 is not continuous',0]],
+    fb:'Both 3 and \u22123 give 9, so an inverse would have to send 9 to two places at once \u2014 which no function can do. Restricting to x \u2265 0 (or x \u2264 0) removes the duplication.'},
+   {s:'The graphs of f and f\u207B\u00B9 always intersect where?',
+    c:[['On the line y = x, when they intersect at all',1],
+       ['At the origin',0],['On the y-axis',0],['They never intersect',0]],
+    fb:'Because the two graphs are mirror images across y = x, any shared point must sit on the mirror itself.'},
+   {s:'Which composition confirms that f and g are inverses?',
+    c:[['g(f(x)) = x and f(g(x)) = x',1],
+       ['f(x) \u00B7 g(x) = 1',0],
+       ['f(x) + g(x) = 0',0],
+       ['f(x) = g(x)',0]],
+    fb:'Composition, not multiplication, is the test. Multiplying to 1 is the condition for reciprocals \u2014 a different relationship entirely.'}
+  ];
+  window.__runQuiz(host,BANK,'The reflection explorer at the top is the fastest way to rebuild the picture.');
+})();
+
+
+document.querySelectorAll('details.step').forEach(function(d){
+  d.addEventListener('toggle',function(){ if(this.open) setTimeout(redrawAll,10); });
+});
+var rt=null;
+window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener) mq.addEventListener('change',redrawAll);
+  else if(mq.addListener) mq.addListener(redrawAll);
+}
+redrawAll();
+})();
+</script>
+</body>
+</html>

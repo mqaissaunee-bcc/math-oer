@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete control patterns &#8212; mock-ups for Math 153</title>
+<meta name="description" content="Four working candidate patterns for the discrete k and B controls in the Solution Family Explorer.">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --paper:#FCFCFA;
+  --paper-2:#F4F4F0;
+  --paper-3:#EDEDE7;
+  --ink:#16181D;
+  --ink-soft:#4A5058;
+  --ink-faint:#787E86;
+  --rule:#DDDCD6;
+  --rule-strong:#C3C2BA;
+  --accent:#1E5F74;
+  --accent-soft:#E4EFF2;
+  --accent-line:#2E7E96;
+  --brick:#9C4A2F;
+  --brick-soft:#F6EAE5;
+  --moss:#3F6B45;
+  --moss-soft:#E7F0E8;
+  --curve-1:#1E5F74;
+  --curve-2:#9C4A2F;
+  --curve-3:#5B6472;
+  --grid:#E6E5DF;
+  --axis:#8C9099;
+
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+
+  --s1:.35rem; --s2:.6rem; --s3:1rem; --s4:1.5rem; --s5:2.25rem; --s6:3.5rem;
+  --measure:70ch;
+  --radius:3px;
+  --focus:#1E5F74;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15181B;
+    --paper-2:#1D2126;
+    --paper-3:#252A30;
+    --ink:#E9EAE6;
+    --ink-soft:#B2B7BD;
+    --ink-faint:#878D95;
+    --rule:#333940;
+    --rule-strong:#464D55;
+    --accent:#6FB4C9;
+    --accent-soft:#1B2C33;
+    --accent-line:#6FB4C9;
+    --brick:#D98A6E;
+    --brick-soft:#2E211C;
+    --moss:#8CBE93;
+    --moss-soft:#1C2A1E;
+    --curve-1:#6FB4C9;
+    --curve-2:#D98A6E;
+    --curve-3:#9AA3AF;
+    --grid:#282D33;
+    --axis:#6B727B;
+    --focus:#6FB4C9;
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(1rem,.96rem + .2vw,1.075rem);
+  line-height:1.65;
+}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:99;
+  background:var(--accent);color:#fff;padding:.75rem 1.25rem;
+  font-family:var(--sans);font-size:.9rem;text-decoration:none;
+}
+.skip-link:focus{left:0}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:2px}
+
+p{margin:0 0 var(--s3)}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin:0 0 var(--s1);
+  display:block;
+}
+h1{
+  font-size:clamp(1.85rem,1.4rem + 2vw,2.9rem);
+  line-height:1.12;
+  font-weight:400;
+  letter-spacing:-.015em;
+  margin:0 0 var(--s3);
+}
+h2{
+  font-size:clamp(1.4rem,1.2rem + .9vw,1.9rem);
+  line-height:1.2;
+  font-weight:400;
+  letter-spacing:-.01em;
+  margin:0 0 var(--s3);
+  padding-bottom:var(--s2);
+  border-bottom:1px solid var(--rule);
+}
+h3{
+  font-size:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  line-height:1.3;
+  font-weight:700;
+  margin:var(--s5) 0 var(--s2);
+}
+h4{
+  font-family:var(--sans);
+  font-size:.94rem;
+  font-weight:650;
+  letter-spacing:.005em;
+  margin:var(--s4) 0 var(--s2);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3) var(--s3);
+}
+.masthead-inner{max-width:1180px;margin:0 auto}
+.course-line{
+  font-family:var(--sans);
+  font-size:.74rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 var(--s2);
+}
+.masthead h1{margin-bottom:var(--s2);max-width:22ch}
+.masthead .standfirst{
+  color:var(--ink-soft);
+  max-width:58ch;
+  font-size:1.02rem;
+  margin-bottom:var(--s3);
+}
+.progress-wrap{
+  display:flex;align-items:center;gap:var(--s2);
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+  flex-wrap:wrap;
+}
+.progress-track{
+  flex:1 1 180px;max-width:320px;height:6px;
+  background:var(--paper-3);border:1px solid var(--rule);border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.shell{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:var(--s4);
+  padding:var(--s4) var(--s3) var(--s6);
+}
+@media (min-width:1040px){
+  .shell{grid-template-columns:230px minmax(0,1fr);gap:var(--s5)}
+}
+.rail{font-family:var(--sans);font-size:.86rem}
+@media (min-width:1040px){
+  .rail{position:sticky;top:var(--s3);align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto}
+}
+.rail h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:600;
+  border:0;padding:0;margin:0 0 var(--s2);
+}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{margin:0}
+.rail a{
+  display:block;padding:.4rem .55rem;text-decoration:none;color:var(--ink-soft);
+  border-left:2px solid var(--rule);line-height:1.35;min-height:34px;
+}
+.rail a:hover{background:var(--paper-2);color:var(--ink)}
+.rail a.current{border-left-color:var(--accent);color:var(--ink);font-weight:600;background:var(--accent-soft)}
+.rail .num{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-right:.4em}
+.rail .pending{
+  display:block;padding:.4rem .55rem;border-left:2px solid var(--rule);
+  color:var(--ink-faint);line-height:1.35;
+}
+.rail .pending .tagline{
+  display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
+}
+
+main{min-width:0}
+section[id]{scroll-margin-top:1rem}
+.block{margin:0 0 var(--s5)}
+.prose{max-width:var(--measure)}
+
+/* ============================================================
+   CARDS & CALLOUTS
+   ============================================================ */
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:var(--s3) var(--s3) calc(var(--s3) - .35rem);
+  margin:0 0 var(--s4);
+}
+.card > :last-child{margin-bottom:0}
+.card-label{
+  font-family:var(--sans);font-size:.7rem;font-weight:650;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  display:block;margin-bottom:var(--s2);
+}
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--accent-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.note > :last-child{margin-bottom:0}
+.note .card-label{color:var(--accent)}
+.warn{
+  border-left:3px solid var(--brick);
+  background:var(--brick-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.warn > :last-child{margin-bottom:0}
+.warn .card-label{color:var(--brick)}
+.win{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.win > :last-child{margin-bottom:0}
+.win .card-label{color:var(--moss)}
+
+.objectives{list-style:none;margin:0;padding:0}
+.objectives li{
+  position:relative;padding-left:1.6rem;margin-bottom:var(--s2);
+}
+.objectives li::before{
+  content:"";position:absolute;left:.15rem;top:.62em;
+  width:8px;height:8px;border:1.5px solid var(--accent);border-radius:1px;
+}
+
+/* ============================================================
+   MATH
+   ============================================================ */
+math{font-size:1.06em}
+.display-math{
+  display:block;text-align:center;
+  margin:var(--s3) 0;
+  font-size:1.12em;
+}
+.display-math math{font-size:1.1em}
+.mathline{
+  display:block;text-align:center;margin:var(--s3) 0;
+  font-family:var(--serif);font-size:1.1em;font-style:italic;
+}
+var{font-style:italic;font-family:var(--serif)}
+.fn{font-style:normal}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap{overflow-x:auto;margin:0 0 var(--s4);-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;width:100%;min-width:min(100%,340px);
+  font-size:.95rem;
+}
+caption{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);text-align:left;
+  padding-bottom:var(--s2);font-weight:600;
+}
+th,td{
+  border:1px solid var(--rule);
+  padding:.5rem .7rem;
+  text-align:left;
+  vertical-align:middle;
+}
+thead th{
+  background:var(--paper-3);
+  font-family:var(--sans);font-size:.82rem;font-weight:650;
+  letter-spacing:.01em;
+}
+tbody th{background:var(--paper-2);font-weight:650}
+tr:nth-child(even) td{background:var(--paper-2)}
+@media (prefers-color-scheme:dark){
+  tr:nth-child(even) td{background:var(--paper-2)}
+}
+td.num,th.num{font-family:var(--mono);font-size:.88rem}
+
+/* ============================================================
+   FIGURES / CANVAS
+   ============================================================ */
+figure{margin:0 0 var(--s4)}
+figcaption{
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+  margin-top:var(--s2);line-height:1.45;
+}
+figcaption b{color:var(--ink)}
+.plot-frame{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:var(--paper);
+  padding:var(--s2);
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+
+/* ============================================================
+   INTERACTIVE WIDGETS
+   ============================================================ */
+.widget{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper-2);
+  margin:0 0 var(--s4);
+  overflow:hidden;
+}
+.widget-head{
+  padding:var(--s2) var(--s3);
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-3);
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:var(--s2);flex-wrap:wrap;
+}
+.widget-head h4{margin:0;font-size:.9rem;letter-spacing:.02em}
+.widget-head .hint{font-family:var(--sans);font-size:.76rem;color:var(--ink-soft)}
+.widget-body{padding:var(--s3)}
+.widget-body > :last-child{margin-bottom:0}
+
+.split{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:680px){
+  .split.circle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+.readout{
+  font-family:var(--mono);font-size:.85rem;
+  background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s2);
+}
+.readout dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0}
+.readout dt{color:var(--ink-faint);font-family:var(--sans);font-size:.78rem}
+.readout dd{margin:0;color:var(--ink)}
+.readout dd.undef{color:var(--brick)}
+
+.controls{display:grid;gap:var(--s2)}
+.ctrl{
+  display:grid;grid-template-columns:2.6rem 1fr auto;
+  align-items:center;gap:var(--s2);
+}
+.ctrl label{font-family:var(--sans);font-size:.85rem;font-weight:650}
+.ctrl output{
+  font-family:var(--mono);font-size:.85rem;min-width:4.5rem;text-align:right;
+  color:var(--accent);
+}
+input[type=range]{
+  width:100%;accent-color:var(--accent);height:24px;background:transparent;
+}
+.btn{
+  font-family:var(--sans);font-size:.85rem;font-weight:600;
+  min-height:44px;padding:.5rem 1rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.btn:hover{background:var(--paper-3);border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-line);color:#fff}
+.btn-row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.toggles{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.toggle{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--sans);font-size:.83rem;
+  border:1px solid var(--rule-strong);border-radius:99px;
+  padding:.4rem .8rem;min-height:38px;cursor:pointer;background:var(--paper);
+}
+.toggle input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+/* answer checking */
+.tryit{display:grid;gap:var(--s2);margin-bottom:var(--s3)}
+.answer-row{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+}
+.answer-row label{font-family:var(--sans);font-size:.85rem;min-width:2rem}
+input[type=text]{
+  font-family:var(--mono);font-size:.9rem;
+  padding:.5rem .6rem;min-height:44px;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  flex:1 1 9rem;max-width:14rem;
+}
+.verdict{
+  font-family:var(--sans);font-size:.83rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.verdict.ok{color:var(--moss)}
+.verdict.no{color:var(--brick)}
+.palette{
+  display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:var(--s2);
+}
+.palette button{
+  font-family:var(--mono);font-size:.85rem;
+  min-width:38px;min-height:38px;padding:.3rem .5rem;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.palette button:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+/* step reveal */
+details.step{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);margin-bottom:var(--s2);
+}
+details.step > summary{
+  cursor:pointer;padding:.65rem var(--s3);min-height:44px;
+  font-family:var(--sans);font-size:.86rem;font-weight:600;
+  display:flex;align-items:center;gap:.5rem;list-style:none;
+}
+details.step > summary::-webkit-details-marker{display:none}
+details.step > summary::before{
+  content:"▸";color:var(--accent);font-size:.8rem;transition:transform .18s ease;
+  display:inline-block;
+}
+details.step[open] > summary::before{transform:rotate(90deg)}
+details.step > summary:hover{background:var(--paper-2)}
+.step-body{padding:0 var(--s3) var(--s3);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.step-body > :last-child{margin-bottom:0}
+.step-num{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  border:1px solid var(--rule);border-radius:2px;padding:.05rem .35rem;
+}
+
+/* quiz */
+.q{border-bottom:1px solid var(--rule);padding:var(--s3) 0}
+.q:first-of-type{padding-top:0}
+.q-stem{font-weight:400;margin-bottom:var(--s2)}
+.q-stem .qnum{font-family:var(--mono);font-size:.8rem;color:var(--ink-faint);margin-right:.5em}
+.choices{display:grid;gap:.4rem;margin-bottom:var(--s2)}
+.choice{
+  display:flex;gap:.6rem;align-items:flex-start;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  padding:.6rem .7rem;min-height:44px;cursor:pointer;background:var(--paper);
+  font-size:.96rem;
+}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.choice input{margin-top:.35rem;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.choice.correct{border-color:var(--moss);background:var(--moss-soft)}
+.choice.wrong{border-color:var(--brick);background:var(--brick-soft)}
+.feedback{
+  font-family:var(--sans);font-size:.85rem;line-height:1.5;
+  padding:.6rem .75rem;border-radius:var(--radius);margin-top:var(--s2);
+}
+.feedback.ok{background:var(--moss-soft);border-left:3px solid var(--moss)}
+.feedback.no{background:var(--brick-soft);border-left:3px solid var(--brick)}
+.score{
+  font-family:var(--sans);font-weight:650;font-size:1rem;
+  padding:var(--s3);background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  margin-top:var(--s3);
+}
+
+/* match game */
+.match-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:620px){.match-grid{grid-template-columns:1fr 1fr}}
+.match-col h5{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 var(--s2);font-weight:650;
+}
+.chip{
+  display:block;width:100%;text-align:left;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  padding:.55rem .7rem;min-height:44px;margin-bottom:.4rem;cursor:pointer;
+  font-family:var(--serif);font-size:.95rem;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:650}
+.chip.matched{background:var(--moss-soft);border-color:var(--moss);cursor:default;opacity:.85}
+.chip.miss{border-color:var(--brick);background:var(--brick-soft)}
+
+/* section complete */
+.complete-bar{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s3);
+  font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);
+}
+
+/* calculator corner */
+.keys{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center;vertical-align:middle}
+.key{
+  font-family:var(--sans);font-size:.74rem;font-weight:650;
+  border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:3px;
+  padding:.15rem .4rem;background:var(--paper);color:var(--ink);
+  white-space:nowrap;
+}
+.key.k2{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+footer{
+  border-top:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3);
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;gap:var(--s2)}
+.license{max-width:70ch}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  .rail,.widget,.skip-link,.complete-bar,.btn-row{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .shell{display:block;max-width:none}
+}
+
+/* ============================================================
+   ADDITIONS FOR 1.1 : font scaling, accordions, attribution
+   ============================================================ */
+html{font-size:100%}
+
+.reader-tools{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+}
+.fs-group{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule-strong);
+  border-radius:var(--radius);padding:.15rem;background:var(--paper)}
+.fs-btn{
+  font-family:var(--sans);font-weight:650;
+  min-width:44px;min-height:38px;padding:.25rem .5rem;
+  border:0;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;
+  line-height:1;
+}
+.fs-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.fs-btn[disabled]{opacity:.35;cursor:default}
+.fs-btn.small{font-size:.8rem}
+.fs-btn.big{font-size:1.15rem}
+.fs-readout{font-family:var(--mono);font-size:.75rem;min-width:3.2rem;text-align:center;color:var(--ink-soft)}
+
+/* ---- accordions ---- */
+.acc{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper);
+  margin:0 0 var(--s3);
+  overflow:hidden;
+}
+.acc-head{
+  width:100%;text-align:left;display:flex;align-items:center;gap:.65rem;
+  padding:.8rem 1rem;min-height:52px;
+  background:var(--paper-2);border:0;
+  font-family:var(--sans);font-weight:650;font-size:.98rem;color:var(--ink);
+  cursor:pointer;
+}
+.acc-head:hover{background:var(--paper-3)}
+.acc-head:focus-visible{outline:2.5px solid var(--focus);outline-offset:-3px}
+.acc[data-open="true"] > .acc-head{border-bottom:1px solid var(--rule)}
+.acc-chev{
+  flex:none;color:var(--accent);font-size:.78rem;transition:transform .2s ease;
+  display:inline-block;width:1em;
+}
+.acc[data-open="true"] > .acc-head .acc-chev{transform:rotate(90deg)}
+.acc-title{flex:1 1 auto}
+.acc-kicker{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  flex:none;border:1px solid var(--rule);border-radius:2px;padding:.1rem .35rem;
+}
+.acc-state{
+  flex:none;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:650;color:var(--ink-faint);
+}
+.acc[data-done="true"] .acc-state{color:var(--moss)}
+.acc[data-done="true"] > .acc-head{background:var(--moss-soft)}
+.acc-panel{padding:var(--s4) var(--s3) var(--s3)}
+.acc-panel > :last-child{margin-bottom:0}
+.acc-foot{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s4);padding-top:var(--s3);
+}
+.acc-foot .msg{font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)}
+.acc-controls{
+  display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;
+  margin:0 0 var(--s3);font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+
+/* ---- attribution ---- */
+.attribution{
+  border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  background:var(--paper-2);
+  padding:var(--s3);margin:0 0 var(--s4);
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+.attribution p{margin:0 0 .5rem}
+.attribution p:last-child{margin-bottom:0}
+.attribution .cc{
+  font-weight:700;letter-spacing:.04em;border:1px solid var(--rule-strong);
+  border-radius:2px;padding:.05rem .3rem;font-size:.78rem;
+}
+
+/* ---- analogy callout ---- */
+.analogy{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.analogy > :last-child{margin-bottom:0}
+.analogy .card-label{color:var(--moss)}
+
+/* ---- solution chips ---- */
+.solset{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin:var(--s2) 0 0;
+}
+.solchip{
+  font-family:var(--mono);font-size:.86rem;
+  border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);
+  border-radius:99px;padding:.25rem .7rem;
+}
+.solchip.none{border-color:var(--rule-strong);background:var(--paper-3);color:var(--ink-faint)}
+
+@media print{
+  .acc-panel{display:block!important}
+  .acc-head{background:none}
+  .reader-tools{display:none}
+}
+
+/* ============================================================
+   COLLAPSIBLE CHROME + SCAFFOLDED HINTS
+   ============================================================ */
+details.chrome{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper-2);margin:0 0 var(--s4);
+}
+details.chrome > summary{
+  cursor:pointer;list-style:none;padding:.55rem .8rem;min-height:40px;
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.8rem;font-weight:650;color:var(--ink-soft);
+}
+details.chrome > summary::-webkit-details-marker{display:none}
+details.chrome > summary::before{
+  content:"\25B8";color:var(--accent);font-size:.72rem;transition:transform .18s ease;
+}
+details.chrome[open] > summary::before{transform:rotate(90deg)}
+details.chrome > summary:hover{background:var(--paper-3);color:var(--ink)}
+details.chrome .chrome-body{padding:0 .8rem .8rem}
+details.chrome .chrome-body > :last-child{margin-bottom:0}
+details.chrome.attribution{border-left:3px solid var(--accent);padding:0}
+details.chrome.attribution .chrome-body{
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+details.chrome.attribution p{margin:0 0 .5rem}
+
+/* rail groups fold away on small screens */
+details.railgroup{margin:0 0 var(--s3)}
+details.railgroup > summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;padding:.4rem 0;min-height:32px;
+  display:flex;align-items:center;gap:.4rem;
+}
+details.railgroup > summary::-webkit-details-marker{display:none}
+details.railgroup > summary::before{
+  content:"\25B8";font-size:.7rem;color:var(--accent);transition:transform .18s ease;
+}
+details.railgroup[open] > summary::before{transform:rotate(90deg)}
+details.railgroup > summary:hover{color:var(--ink)}
+
+/* ---- tiered hints ---- */
+.hints{
+  border:1px dashed var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper-2);padding:.65rem .8rem;margin:0 0 var(--s3);
+}
+.hints .hint{
+  margin:0 0 .55rem;padding-left:1.6rem;position:relative;
+  font-size:.95rem;
+}
+.hints .hint::before{
+  content:attr(data-n);position:absolute;left:0;top:.1em;
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+  border:1px solid var(--accent);border-radius:99px;
+  width:1.15rem;height:1.15rem;display:flex;align-items:center;justify-content:center;
+}
+.hints .hint[hidden]{display:none}
+.hint-btn{
+  font-family:var(--sans);font-size:.8rem;font-weight:650;
+  min-height:40px;padding:.4rem .8rem;
+  border:1px solid var(--accent);border-radius:var(--radius);
+  background:transparent;color:var(--accent);cursor:pointer;
+}
+.hint-btn:hover{background:var(--accent-soft)}
+.hint-btn[disabled]{opacity:.5;cursor:default;border-color:var(--rule-strong);color:var(--ink-faint)}
+.hint-lead{
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-faint);
+  margin:0 0 .5rem;
+}
+
+/* ---- inline SVG figures ---- */
+.svgfig{width:100%;height:auto;display:block}
+.svgfig .ink{fill:var(--ink)}
+.svgfig .soft{fill:var(--ink-soft)}
+.svgfig .faint{fill:var(--ink-faint)}
+.svgfig .stroke-ink{stroke:var(--ink);fill:none}
+.svgfig .stroke-accent{stroke:var(--accent);fill:none}
+.svgfig .stroke-rule{stroke:var(--rule-strong);fill:none}
+.svgfig .fill-accent{fill:var(--accent)}
+.svgfig .fill-soft{fill:var(--paper-3)}
+.svgfig .fill-accent-soft{fill:var(--accent-soft)}
+.svgfig .fill-moss{fill:var(--moss)}
+.svgfig .stroke-moss{stroke:var(--moss);fill:none}
+.svgfig .stroke-brick{stroke:var(--brick);fill:none}
+.svgfig text{font-family:var(--sans);font-size:13px}
+/* ---------- mock-up scaffolding ---------- */
+.mock{border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);margin:0 0 var(--s5);overflow:hidden}
+.mock-head{padding:var(--s2) var(--s3);background:var(--paper-3);
+  border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;
+  align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.mock-head h3{margin:0;font-size:1rem}
+.mock-head .tag{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:650;color:var(--ink-faint)}
+.mock-head .tag.rec{color:var(--moss)}
+.mock-body{padding:var(--s3)}
+.mock-body > :last-child{margin-bottom:0}
+.verdictline{font-family:var(--mono);font-size:.9rem;color:var(--accent);
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:.5rem .7rem;margin-top:var(--s3)}
+.pros{display:grid;gap:var(--s2);grid-template-columns:1fr;margin-top:var(--s3)}
+@media(min-width:660px){.pros{grid-template-columns:1fr 1fr}}
+.pros div{font-family:var(--sans);font-size:.84rem;line-height:1.5}
+.pros b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:.25rem}
+.pros .good b{color:var(--moss)}
+.pros .bad b{color:var(--brick)}
+
+/* ---------- PATTERN A : ticked rail ---------- */
+.rail-ctrl{display:grid;grid-template-columns:3.2rem 1fr;gap:var(--s2);align-items:start}
+.rail-ctrl > label{font-family:var(--sans);font-size:.9rem;font-weight:650;padding-top:.15rem}
+.rail-wrap{position:relative;padding-bottom:1.9rem}
+.rail-wrap input[type=range]{width:100%;margin:0;position:relative;z-index:2}
+.rail-ticks{position:absolute;left:0;right:0;top:1.45rem;height:1.6rem;pointer-events:none}
+.rail-ticks span{
+  position:absolute;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);
+  white-space:nowrap;text-align:center;
+}
+.rail-ticks span::before{
+  content:"";display:block;width:1px;height:5px;background:var(--rule-strong);
+  margin:0 auto 2px;
+}
+.rail-ticks span.on{color:var(--accent);font-weight:700}
+.rail-ticks span.on::before{background:var(--accent);height:8px;width:2px}
+.rail-ticks span.bare::before{height:4px;opacity:.7}
+
+/* ---------- PATTERN B : stepper ---------- */
+.stepper{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.step-btn{
+  font-family:var(--sans);font-size:1.05rem;font-weight:700;line-height:1;
+  min-width:44px;min-height:44px;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--accent);cursor:pointer;
+}
+.step-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.step-btn[disabled]{opacity:.35;cursor:default;color:var(--ink-faint)}
+.step-val{
+  font-family:var(--mono);font-size:1.05rem;font-weight:600;color:var(--ink);
+  min-width:6.5rem;text-align:center;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper-2);padding:.5rem .6rem;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-pos{font-family:var(--sans);font-size:.75rem;color:var(--ink-faint)}
+
+/* ---------- PATTERN C : value chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.vchip{
+  font-family:var(--mono);font-size:.88rem;
+  min-height:40px;padding:.35rem .7rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.vchip:hover{border-color:var(--accent);background:var(--accent-soft)}
+.vchip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);
+  color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){ .vchip[aria-pressed=true]{color:#10171A} }
+
+/* ---------- PATTERN D : segmented ---------- */
+.seg{display:inline-flex;border:1px solid var(--rule-strong);border-radius:var(--radius);
+  overflow:hidden;background:var(--paper)}
+.seg button{
+  font-family:var(--sans);font-size:.9rem;font-weight:650;
+  min-width:56px;min-height:44px;padding:.4rem .9rem;
+  border:0;border-right:1px solid var(--rule);
+  background:transparent;color:var(--ink);cursor:pointer;
+}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--accent-soft);color:var(--accent)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){ .seg button[aria-pressed=true]{color:#10171A} }
+.seg-label{font-family:var(--sans);font-size:.9rem;font-weight:650;margin-right:.6rem}
+</style>
+</head>
+<body data-section="mock">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="course-line">Math 153 &#183; design review</p>
+    <h1>Discrete controls: four candidate patterns</h1>
+    <p class="standfirst">The k and B controls in the Solution Family Explorer look like continuous sliders but move between fixed stops. Worse, k&#8217;s stops are <em>not evenly spaced in value</em> &#8212; the thumb moves in equal steps while the number jumps unevenly. These are working mock-ups; try each one.</p>
+  </div>
+</header>
+
+<div class="shell" style="grid-template-columns:1fr">
+<main id="main">
+
+<div class="warn">
+  <span class="card-label">The specific problem</span>
+  <p>k takes nine exact values: &#8722;1, &#8722;&#8730;3/2, &#8722;&#8730;2/2, &#8722;1/2, 0, 1/2, &#8730;2/2, &#8730;3/2, 1. Spaced evenly on the track, they are <strong>not</strong> evenly spaced in magnitude &#8212; the gap from &#8722;1 to &#8722;&#8730;3/2 is 0.134, while &#8722;1/2 to 0 is 0.5. A slider implies proportional travel, so it is telling the student something false.</p>
+  <p style="margin-bottom:0">B is a different problem: three options presented as a continuum. Sliding to &ldquo;2&rdquo; is really picking one of three cases.</p>
+</div>
+
+<!-- ============ PATTERN A ============ -->
+<div class="mock">
+  <div class="mock-head">
+    <h3>Pattern A &#183; Ticked rail</h3>
+    <span class="tag rec">recommended for k</span>
+  </div>
+  <div class="mock-body">
+    <p>Keeps the native slider &#8212; so keyboard, screen readers, and touch all work unchanged &#8212; but draws a tick and a label at every stop, and highlights the current one. The discreteness becomes visible instead of implied.</p>
+    <div class="rail-ctrl">
+      <label for="aK">k =</label>
+      <div class="rail-wrap">
+        <input type="range" id="aK" min="0" max="8" step="1" value="5"
+               aria-describedby="aKdesc">
+        <div class="rail-ticks" id="aKticks" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p id="aKdesc" class="sr-only">Nine exact values from negative one to one.</p>
+    <div class="toggles" style="margin-top:var(--s4);margin-bottom:0">
+      <label class="toggle"><input type="radio" name="aFn" value="sin" checked> sin / cos &#8212; 9 stops</label>
+      <label class="toggle"><input type="radio" name="aFn" value="tan"> tan &#8212; 7 stops</label>
+    </div>
+    <div class="verdictline" id="aOut">k = 1/2</div>
+    <div class="pros">
+      <div class="good"><b>For</b> Native input keeps full accessibility. Every stop is visible at once, which doubles as the exact-value table. Switching to tan visibly rebuilds the rail. Dragging still feels exploratory.</div>
+      <div class="bad"><b>Against</b> Labels get tight below about 420px; radicals need small type. Still implies proportional spacing to anyone not reading the ticks.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PATTERN B ============ -->
+<div class="mock">
+  <div class="mock-head">
+    <h3>Pattern B &#183; Stepper</h3>
+    <span class="tag">alternative</span>
+  </div>
+  <div class="mock-body">
+    <p>Drops the spatial metaphor entirely. Previous and next buttons walk through an ordered list, with the value shown large and the position given as &ldquo;4 of 9&rdquo;.</p>
+    <div class="stepper" role="group" aria-labelledby="bLabel">
+      <span id="bLabel" class="seg-label">k =</span>
+      <button type="button" class="step-btn" id="bPrev" aria-label="Previous value">&#8592;</button>
+      <span class="step-val" id="bVal" aria-live="polite">1/2</span>
+      <button type="button" class="step-btn" id="bNext" aria-label="Next value">&#8594;</button>
+      <span class="step-pos" id="bPos">6 of 9</span>
+    </div>
+    <div class="verdictline" id="bOut">k = 1/2</div>
+    <div class="pros">
+      <div class="good"><b>For</b> Completely honest &#8212; no continuum implied. Large tap targets. Reads well at any width. Trivial to announce for screen readers.</div>
+      <div class="bad"><b>Against</b> Nine clicks to cross the range; sweeping k to watch the line move is lost. You cannot see the whole set of values at once.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PATTERN C ============ -->
+<div class="mock">
+  <div class="mock-head">
+    <h3>Pattern C &#183; Value chips</h3>
+    <span class="tag">alternative</span>
+  </div>
+  <div class="mock-body">
+    <p>Every value is a button. One click gets anywhere, and the full set of special values is on display permanently.</p>
+    <div class="chips" id="cChips" role="group" aria-label="Choose the value of k"></div>
+    <div class="toggles" style="margin-top:var(--s3);margin-bottom:0">
+      <label class="toggle"><input type="radio" name="cFn" value="sin" checked> sin / cos</label>
+      <label class="toggle"><input type="radio" name="cFn" value="tan"> tan</label>
+    </div>
+    <div class="verdictline" id="cOut">k = 1/2</div>
+    <div class="pros">
+      <div class="good"><b>For</b> Direct: one click to any value, no dragging. The row <em>is</em> the exact-value list, which is worth seeing. Wraps gracefully on a phone.</div>
+      <div class="bad"><b>Against</b> Loses the ordered-sweep feel completely. Nine buttons is visually busy next to the graph. Arrow-key traversal has to be hand-built.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PATTERN D ============ -->
+<div class="mock">
+  <div class="mock-head">
+    <h3>Pattern D &#183; Segmented control</h3>
+    <span class="tag rec">recommended for B</span>
+  </div>
+  <div class="mock-body">
+    <p>For a set of three, a slider is the wrong instrument. This is a choice among cases, and it should look like one &#8212; matching the sin / cos / tan pills already directly above it.</p>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <span class="seg-label" id="dLabel">B =</span>
+      <div class="seg" role="group" aria-labelledby="dLabel" id="dSeg"></div>
+    </div>
+    <div class="verdictline" id="dOut">B = 1 &#183; expect 2 solutions on [0, 2&#960;)</div>
+    <div class="pros">
+      <div class="good"><b>For</b> Honest about being three cases. One click, no dragging. Visually consistent with the function pills. Reinforces the 2B counting rule, since the choice is discrete.</div>
+      <div class="bad"><b>Against</b> Does not scale past about six options. Needs its own arrow-key handling.</div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <span class="card-label">My recommendation</span>
+  <p><strong>Pattern A for k, Pattern D for B.</strong> The ticked rail keeps the exploratory sweep that makes the explorer worth having, keeps the native input&#8217;s accessibility for free, and makes the nine stops explicit &#8212; the labels double as a reminder of which values are &ldquo;special&rdquo;. The segmented control for B stops pretending three cases are a continuum and matches the pills already sitting above it.</p>
+  <p style="margin-bottom:0">Pattern C is a reasonable second choice for k if you would rather students click a value than drag to it. Pattern B I would keep in reserve &#8212; it is the most honest, but losing the sweep costs more than the honesty gains here.</p>
+</div>
+
+</main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0"><strong>Math 153</strong> &#8212; interface mock-ups, not student-facing. Version 1.0.</p>
+    <p style="margin:0">Built for <span class="program">Math 153</span> &#183; Brookdale Community College &#183; <span class="year">2026</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var R2='\u221A2/2', R3='\u221A3/2', T3='\u221A3/3';
+var SETS={
+  sin:['\u22121','\u2212'+R3,'\u2212'+R2,'\u22121/2','0','1/2',R2,R3,'1'],
+  tan:['\u2212\u221A3','\u22121','\u2212'+T3,'0',T3,'1','\u221A3']
+};
+
+/* ---- A: ticked rail ---- */
+(function(){
+  var slider=document.getElementById('aK'), ticks=document.getElementById('aKticks'),
+      out=document.getElementById('aOut'), set='sin';
+  function paint(){
+    var vals=SETS[set], i=+slider.value, n=vals.length;
+    /* thin the labels when the rail is too narrow to hold them all,
+       but always keep the ends, the middle, and the current value */
+    var w=ticks.clientWidth || 320;
+    var room=Math.max(2,Math.floor(w/46));
+    var keep={};
+    if(n<=room){ for(var q=0;q<n;q++) keep[q]=1; }
+    else { keep[0]=1; keep[n-1]=1; keep[(n-1)>>1]=1; }
+    keep[i]=1;
+    ticks.innerHTML=vals.map(function(v,k){
+      var p=(n===1?0:k/(n-1));
+      return '<span class="'+(k===i?'on':'')+(keep[k]?'':' bare')+
+             '" style="left:calc('+p+' * (100% - 18px) + 9px)">'+(keep[k]?v:'')+'</span>';
+    }).join('');
+    out.textContent='k = '+vals[i];
+  }
+  window.addEventListener('resize',function(){ clearTimeout(paint._t); paint._t=setTimeout(paint,120); });
+  slider.addEventListener('input',paint);
+  [].forEach.call(document.querySelectorAll('input[name=aFn]'),function(r){
+    r.addEventListener('change',function(){
+      set=this.value;
+      var max=SETS[set].length-1;
+      slider.max=max;
+      if(+slider.value>max) slider.value=Math.floor(max/2);
+      paint();
+    });
+  });
+  paint();
+})();
+
+/* ---- B: stepper ---- */
+(function(){
+  var vals=SETS.sin, i=5;
+  var prev=document.getElementById('bPrev'), next=document.getElementById('bNext'),
+      val=document.getElementById('bVal'), pos=document.getElementById('bPos'),
+      out=document.getElementById('bOut');
+  function paint(){
+    val.textContent=vals[i];
+    pos.textContent=(i+1)+' of '+vals.length;
+    out.textContent='k = '+vals[i];
+    prev.disabled=(i===0); next.disabled=(i===vals.length-1);
+  }
+  prev.addEventListener('click',function(){ if(i>0){i--;paint();} });
+  next.addEventListener('click',function(){ if(i<vals.length-1){i++;paint();} });
+  paint();
+})();
+
+/* ---- C: value chips ---- */
+(function(){
+  var host=document.getElementById('cChips'), out=document.getElementById('cOut'),
+      set='sin', i=5;
+  function paint(){
+    var vals=SETS[set];
+    if(i>=vals.length) i=Math.floor(vals.length/2);
+    host.innerHTML=vals.map(function(v,k){
+      return '<button type="button" class="vchip" data-i="'+k+'" aria-pressed="'+(k===i)+'">'+v+'</button>';
+    }).join('');
+    out.textContent='k = '+vals[i];
+  }
+  host.addEventListener('click',function(ev){
+    var b=ev.target.closest('.vchip'); if(!b) return;
+    i=+b.getAttribute('data-i'); paint();
+  });
+  host.addEventListener('keydown',function(ev){
+    var vals=SETS[set];
+    if(ev.key==='ArrowRight'&&i<vals.length-1){ i++; paint(); host.querySelectorAll('.vchip')[i].focus(); ev.preventDefault(); }
+    if(ev.key==='ArrowLeft'&&i>0){ i--; paint(); host.querySelectorAll('.vchip')[i].focus(); ev.preventDefault(); }
+  });
+  [].forEach.call(document.querySelectorAll('input[name=cFn]'),function(r){
+    r.addEventListener('change',function(){ set=this.value; paint(); });
+  });
+  paint();
+})();
+
+/* ---- D: segmented ---- */
+(function(){
+  var host=document.getElementById('dSeg'), out=document.getElementById('dOut'), b=1;
+  function paint(){
+    host.innerHTML=[1,2,3].map(function(v){
+      return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===b)+'">'+v+'</button>';
+    }).join('');
+    out.textContent='B = '+b+' \u00B7 expect '+(2*b)+' solutions on [0, 2\u03C0)';
+  }
+  host.addEventListener('click',function(ev){
+    var t=ev.target.closest('button'); if(!t) return;
+    b=+t.getAttribute('data-v'); paint();
+  });
+  host.addEventListener('keydown',function(ev){
+    if(ev.key==='ArrowRight'&&b<3){ b++; paint(); host.querySelectorAll('button')[b-1].focus(); ev.preventDefault(); }
+    if(ev.key==='ArrowLeft'&&b>1){ b--; paint(); host.querySelectorAll('button')[b-1].focus(); ev.preventDefault(); }
+  });
+  paint();
+})();
+})();
+</script>
+</body>
+</html>

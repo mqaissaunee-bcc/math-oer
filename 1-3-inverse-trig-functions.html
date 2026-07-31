@@ -741,6 +741,49 @@ details.railgroup > summary:hover{color:var(--ink)}
 .svgfig text{font-family:var(--sans);font-size:13px}
 
 /* ============================================================
+   DISCRETE CONTROLS: ticked rails and segmented choices
+   ============================================================ */
+.ctrl.has-rail{align-items:start}
+.ctrl.has-rail > label{padding-top:.2rem}
+.ctrl.has-rail > output{padding-top:.2rem}
+
+.rail-wrap{position:relative;padding-bottom:1.75rem}
+.rail-wrap input[type=range]{width:100%;margin:0;display:block;position:relative;z-index:2}
+.rail-ticks{
+  position:absolute;left:0;right:0;top:1.4rem;height:1.5rem;pointer-events:none;
+}
+.rail-ticks span{
+  position:absolute;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.7rem;line-height:1.1;color:var(--ink-faint);
+  white-space:nowrap;text-align:center;
+}
+.rail-ticks span::before{
+  content:"";display:block;width:1px;height:5px;background:var(--rule-strong);
+  margin:0 auto 2px;
+}
+.rail-ticks span.bare::before{height:4px;opacity:.65}
+.rail-ticks span.on{color:var(--accent);font-weight:700}
+.rail-ticks span.on::before{background:var(--accent);height:8px;width:2px}
+
+.seg{
+  display:inline-flex;flex-wrap:wrap;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  overflow:hidden;background:var(--paper);
+}
+.seg button{
+  font-family:var(--sans);font-size:.9rem;font-weight:650;
+  min-width:52px;min-height:44px;padding:.4rem .9rem;
+  border:0;border-right:1px solid var(--rule);
+  background:transparent;color:var(--ink);cursor:pointer;
+}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--accent-soft);color:var(--accent)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){ .seg button[aria-pressed=true]{color:#10171A} }
+.seg button:focus-visible{outline:2.5px solid var(--focus);outline-offset:-3px}
+.seg-lab{font-family:var(--sans);font-size:.85rem;font-weight:650}
+
+/* ============================================================
    CHAPTER NAVIGATION (shared across all section files)
    ============================================================ */
 .chapnav{margin:0 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule)}
@@ -2017,6 +2060,107 @@ var ACC=(function(){
   else if(mq.addListener) mq.addListener(sync);
 })();
 
+/* ============================================================
+   DISCRETE CONTROL HELPERS (shared)
+
+   __rail(slider, cfg)  adds a visible tick rail under a stepped
+   range input, so its discreteness is shown rather than implied.
+     cfg.labels    array indexed by step  -> a tick at every stop
+     cfg.landmarks [{v: value, l: label}] -> ticks only at these
+   Returns {refresh} for sliders whose value set can change.
+
+   __segmented(host, values, initial, onChange)  replaces a slider
+   with a set of buttons when the choice is a small enumeration.
+   ============================================================ */
+function __rail(slider, cfg){
+  var cell = slider.parentNode;
+  var wrap = document.createElement('div');
+  wrap.className = 'rail-wrap';
+  cell.insertBefore(wrap, slider);
+  wrap.appendChild(slider);
+  if(cell.classList) cell.classList.add('has-rail');
+  var host = document.createElement('div');
+  host.className = 'rail-ticks';
+  host.setAttribute('aria-hidden','true');
+  wrap.appendChild(host);
+
+  function frac(v){
+    var lo = +slider.min, hi = +slider.max;
+    return (hi === lo) ? 0 : (v - lo) / (hi - lo);
+  }
+  function place(f){ return 'calc(' + f + ' * (100% - 18px) + 9px)'; }
+
+  function paint(){
+    var cur = +slider.value;
+    var stops, longest = 1;
+    if(cfg.landmarks){
+      stops = cfg.landmarks.map(function(m){ return {v:m.v, l:m.l, always:true}; });
+    } else {
+      var labels = (typeof cfg.labels === 'function') ? cfg.labels() : cfg.labels;
+      var lo = +slider.min, st = +slider.step || 1;
+      stops = labels.map(function(l,i){ return {v: lo + i*st, l: l}; });
+    }
+    stops.forEach(function(s){ if(s.l && s.l.length > longest) longest = s.l.length; });
+
+    /* how many labels fit? always keep both ends, the middle, and the current one */
+    var w = host.clientWidth || wrap.clientWidth || 300;
+    var per = longest * 7 + 14;
+    var room = Math.max(2, Math.floor(w / per));
+    var n = stops.length, keep = {};
+    if(cfg.landmarks || n <= room){ for(var q=0;q<n;q++) keep[q]=1; }
+    else { keep[0]=1; keep[n-1]=1; keep[(n-1)>>1]=1; }
+    stops.forEach(function(s,i){ if(Math.abs(s.v - cur) < 1e-9) keep[i]=1; });
+
+    host.innerHTML = stops.map(function(s,i){
+      var on = Math.abs(s.v - cur) < 1e-9;
+      return '<span class="' + (on?'on':'') + (keep[i]?'':' bare') +
+             '" style="left:' + place(frac(s.v)) + '">' +
+             (keep[i] ? s.l : '') + '</span>';
+    }).join('');
+  }
+  slider.addEventListener('input', paint);
+  slider.addEventListener('change', paint);
+  /* a rail inside a collapsed panel measures zero, so repaint whenever the
+     page repaints: on panel open, on text-size change, and on resize */
+  if(typeof register === 'function') register(paint);
+  var t=null;
+  window.addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(paint,140); });
+  paint();
+  return { refresh: paint };
+}
+
+function __segmented(host, values, initial, onChange){
+  var cur = initial;
+  function paint(){
+    host.innerHTML = values.map(function(v){
+      return '<button type="button" data-v="' + v.v + '" aria-pressed="' +
+             (v.v === cur) + '">' + v.l + '</button>';
+    }).join('');
+  }
+  function pick(v, focus){
+    cur = v; paint();
+    if(focus){
+      var idx = 0;
+      values.forEach(function(x,i){ if(x.v===v) idx=i; });
+      var b = host.querySelectorAll('button')[idx];
+      if(b) b.focus();
+    }
+    onChange(cur);
+  }
+  host.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    pick(parseFloat(b.getAttribute('data-v')), false);
+  });
+  host.addEventListener('keydown', function(ev){
+    var i = -1;
+    values.forEach(function(x,k){ if(x.v===cur) i=k; });
+    if(ev.key === 'ArrowRight' && i < values.length-1){ pick(values[i+1].v, true); ev.preventDefault(); }
+    if(ev.key === 'ArrowLeft'  && i > 0){ pick(values[i-1].v, true); ev.preventDefault(); }
+  });
+  paint();
+  return { value: function(){ return cur; }, set: function(v){ pick(v,false); } };
+}
+
 
 /* ============================================================
    SHARED QUIZ ENGINE
@@ -2226,6 +2370,10 @@ var TOOLS=[
       exact(t)+' the value is '+exact(y)+'.');
   }
   var sl=document.getElementById('foldSlider');
+  /* the slider counts twelfths of pi: mark the landmarks it maps to */
+  __rail(sl,{landmarks:[
+    {v:-24,l:'\u22122\u03C0'},{v:-12,l:'\u2212\u03C0'},{v:0,l:'0'},
+    {v:12,l:'\u03C0'},{v:24,l:'2\u03C0'}]});
   sl.addEventListener('input',function(){ t=parseFloat(this.value)*PI/12; draw(); });
   register(draw);
 })();
@@ -2271,6 +2419,11 @@ var TOOLS=[
     cv.setAttribute('aria-label','Right triangle with opposite side '+opp+', adjacent side '+adj+
       ', hypotenuse '+hyp.toFixed(2)+', and angle theta equal to '+th.toFixed(4)+' radians, or '+(th*180/PI).toFixed(2)+' degrees.');
   }
+  /* whole-number side lengths: show every stop */
+  __rail(document.getElementById('triOpp'),
+    {labels:['1','2','3','4','5','6','7','8','9','10','11','12']});
+  __rail(document.getElementById('triAdj'),
+    {labels:['1','2','3','4','5','6','7','8','9','10','11','12']});
   document.getElementById('triOpp').addEventListener('input',function(){
     opp=parseFloat(this.value); document.getElementById('triOppOut').textContent=opp; draw();
   });

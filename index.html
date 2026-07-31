@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 153 &#183; Chapter 1 &#8212; Trigonometric Functions and Equations</title>
+<meta name="description" content="Interactive open educational resource for Math 153, Chapter 1: trigonometric functions, their graphs, and the equations built from them. Eight sections with live graphs, guided examples, and self-checks.">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --paper:#FCFCFA;
+  --paper-2:#F4F4F0;
+  --paper-3:#EDEDE7;
+  --ink:#16181D;
+  --ink-soft:#4A5058;
+  --ink-faint:#787E86;
+  --rule:#DDDCD6;
+  --rule-strong:#C3C2BA;
+  --accent:#1E5F74;
+  --accent-soft:#E4EFF2;
+  --accent-line:#2E7E96;
+  --brick:#9C4A2F;
+  --brick-soft:#F6EAE5;
+  --moss:#3F6B45;
+  --moss-soft:#E7F0E8;
+  --curve-1:#1E5F74;
+  --curve-2:#9C4A2F;
+  --curve-3:#5B6472;
+  --grid:#E6E5DF;
+  --axis:#8C9099;
+
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+
+  --s1:.35rem; --s2:.6rem; --s3:1rem; --s4:1.5rem; --s5:2.25rem; --s6:3.5rem;
+  --measure:70ch;
+  --radius:3px;
+  --focus:#1E5F74;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15181B;
+    --paper-2:#1D2126;
+    --paper-3:#252A30;
+    --ink:#E9EAE6;
+    --ink-soft:#B2B7BD;
+    --ink-faint:#878D95;
+    --rule:#333940;
+    --rule-strong:#464D55;
+    --accent:#6FB4C9;
+    --accent-soft:#1B2C33;
+    --accent-line:#6FB4C9;
+    --brick:#D98A6E;
+    --brick-soft:#2E211C;
+    --moss:#8CBE93;
+    --moss-soft:#1C2A1E;
+    --curve-1:#6FB4C9;
+    --curve-2:#D98A6E;
+    --curve-3:#9AA3AF;
+    --grid:#282D33;
+    --axis:#6B727B;
+    --focus:#6FB4C9;
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(1rem,.96rem + .2vw,1.075rem);
+  line-height:1.65;
+}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:99;
+  background:var(--accent);color:#fff;padding:.75rem 1.25rem;
+  font-family:var(--sans);font-size:.9rem;text-decoration:none;
+}
+.skip-link:focus{left:0}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:2px}
+
+p{margin:0 0 var(--s3)}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin:0 0 var(--s1);
+  display:block;
+}
+h1{
+  font-size:clamp(1.85rem,1.4rem + 2vw,2.9rem);
+  line-height:1.12;
+  font-weight:400;
+  letter-spacing:-.015em;
+  margin:0 0 var(--s3);
+}
+h2{
+  font-size:clamp(1.4rem,1.2rem + .9vw,1.9rem);
+  line-height:1.2;
+  font-weight:400;
+  letter-spacing:-.01em;
+  margin:0 0 var(--s3);
+  padding-bottom:var(--s2);
+  border-bottom:1px solid var(--rule);
+}
+h3{
+  font-size:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  line-height:1.3;
+  font-weight:700;
+  margin:var(--s5) 0 var(--s2);
+}
+h4{
+  font-family:var(--sans);
+  font-size:.94rem;
+  font-weight:650;
+  letter-spacing:.005em;
+  margin:var(--s4) 0 var(--s2);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3) var(--s3);
+}
+.masthead-inner{max-width:1180px;margin:0 auto}
+.course-line{
+  font-family:var(--sans);
+  font-size:.74rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 var(--s2);
+}
+.masthead h1{margin-bottom:var(--s2);max-width:22ch}
+.masthead .standfirst{
+  color:var(--ink-soft);
+  max-width:58ch;
+  font-size:1.02rem;
+  margin-bottom:var(--s3);
+}
+.progress-wrap{
+  display:flex;align-items:center;gap:var(--s2);
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+  flex-wrap:wrap;
+}
+.progress-track{
+  flex:1 1 180px;max-width:320px;height:6px;
+  background:var(--paper-3);border:1px solid var(--rule);border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.shell{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:var(--s4);
+  padding:var(--s4) var(--s3) var(--s6);
+}
+@media (min-width:1040px){
+  .shell{grid-template-columns:230px minmax(0,1fr);gap:var(--s5)}
+}
+.rail{font-family:var(--sans);font-size:.86rem}
+@media (min-width:1040px){
+  .rail{position:sticky;top:var(--s3);align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto}
+}
+.rail h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:600;
+  border:0;padding:0;margin:0 0 var(--s2);
+}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{margin:0}
+.rail a{
+  display:block;padding:.4rem .55rem;text-decoration:none;color:var(--ink-soft);
+  border-left:2px solid var(--rule);line-height:1.35;min-height:34px;
+}
+.rail a:hover{background:var(--paper-2);color:var(--ink)}
+.rail a.current{border-left-color:var(--accent);color:var(--ink);font-weight:600;background:var(--accent-soft)}
+.rail .num{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-right:.4em}
+.rail .pending{
+  display:block;padding:.4rem .55rem;border-left:2px solid var(--rule);
+  color:var(--ink-faint);line-height:1.35;
+}
+.rail .pending .tagline{
+  display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
+}
+
+main{min-width:0}
+section[id]{scroll-margin-top:1rem}
+.block{margin:0 0 var(--s5)}
+.prose{max-width:var(--measure)}
+
+/* ============================================================
+   CARDS & CALLOUTS
+   ============================================================ */
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:var(--s3) var(--s3) calc(var(--s3) - .35rem);
+  margin:0 0 var(--s4);
+}
+.card > :last-child{margin-bottom:0}
+.card-label{
+  font-family:var(--sans);font-size:.7rem;font-weight:650;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  display:block;margin-bottom:var(--s2);
+}
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--accent-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.note > :last-child{margin-bottom:0}
+.note .card-label{color:var(--accent)}
+.warn{
+  border-left:3px solid var(--brick);
+  background:var(--brick-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.warn > :last-child{margin-bottom:0}
+.warn .card-label{color:var(--brick)}
+.win{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.win > :last-child{margin-bottom:0}
+.win .card-label{color:var(--moss)}
+
+.objectives{list-style:none;margin:0;padding:0}
+.objectives li{
+  position:relative;padding-left:1.6rem;margin-bottom:var(--s2);
+}
+.objectives li::before{
+  content:"";position:absolute;left:.15rem;top:.62em;
+  width:8px;height:8px;border:1.5px solid var(--accent);border-radius:1px;
+}
+
+/* ============================================================
+   MATH
+   ============================================================ */
+math{font-size:1.06em}
+.display-math{
+  display:block;text-align:center;
+  margin:var(--s3) 0;
+  font-size:1.12em;
+}
+.display-math math{font-size:1.1em}
+.mathline{
+  display:block;text-align:center;margin:var(--s3) 0;
+  font-family:var(--serif);font-size:1.1em;font-style:italic;
+}
+var{font-style:italic;font-family:var(--serif)}
+.fn{font-style:normal}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap{overflow-x:auto;margin:0 0 var(--s4);-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;width:100%;min-width:min(100%,340px);
+  font-size:.95rem;
+}
+caption{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);text-align:left;
+  padding-bottom:var(--s2);font-weight:600;
+}
+th,td{
+  border:1px solid var(--rule);
+  padding:.5rem .7rem;
+  text-align:left;
+  vertical-align:middle;
+}
+thead th{
+  background:var(--paper-3);
+  font-family:var(--sans);font-size:.82rem;font-weight:650;
+  letter-spacing:.01em;
+}
+tbody th{background:var(--paper-2);font-weight:650}
+tr:nth-child(even) td{background:var(--paper-2)}
+@media (prefers-color-scheme:dark){
+  tr:nth-child(even) td{background:var(--paper-2)}
+}
+td.num,th.num{font-family:var(--mono);font-size:.88rem}
+
+/* ============================================================
+   FIGURES / CANVAS
+   ============================================================ */
+figure{margin:0 0 var(--s4)}
+figcaption{
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+  margin-top:var(--s2);line-height:1.45;
+}
+figcaption b{color:var(--ink)}
+.plot-frame{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:var(--paper);
+  padding:var(--s2);
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+
+/* ============================================================
+   INTERACTIVE WIDGETS
+   ============================================================ */
+.widget{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper-2);
+  margin:0 0 var(--s4);
+  overflow:hidden;
+}
+.widget-head{
+  padding:var(--s2) var(--s3);
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-3);
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:var(--s2);flex-wrap:wrap;
+}
+.widget-head h4{margin:0;font-size:.9rem;letter-spacing:.02em}
+.widget-head .hint{font-family:var(--sans);font-size:.76rem;color:var(--ink-soft)}
+.widget-body{padding:var(--s3)}
+.widget-body > :last-child{margin-bottom:0}
+
+.split{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:680px){
+  .split.circle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+.readout{
+  font-family:var(--mono);font-size:.85rem;
+  background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s2);
+}
+.readout dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0}
+.readout dt{color:var(--ink-faint);font-family:var(--sans);font-size:.78rem}
+.readout dd{margin:0;color:var(--ink)}
+.readout dd.undef{color:var(--brick)}
+
+.controls{display:grid;gap:var(--s2)}
+.ctrl{
+  display:grid;grid-template-columns:2.6rem 1fr auto;
+  align-items:center;gap:var(--s2);
+}
+.ctrl label{font-family:var(--sans);font-size:.85rem;font-weight:650}
+.ctrl output{
+  font-family:var(--mono);font-size:.85rem;min-width:4.5rem;text-align:right;
+  color:var(--accent);
+}
+input[type=range]{
+  width:100%;accent-color:var(--accent);height:24px;background:transparent;
+}
+.btn{
+  font-family:var(--sans);font-size:.85rem;font-weight:600;
+  min-height:44px;padding:.5rem 1rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.btn:hover{background:var(--paper-3);border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-line);color:#fff}
+.btn-row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.toggles{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.toggle{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--sans);font-size:.83rem;
+  border:1px solid var(--rule-strong);border-radius:99px;
+  padding:.4rem .8rem;min-height:38px;cursor:pointer;background:var(--paper);
+}
+.toggle input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+/* answer checking */
+.tryit{display:grid;gap:var(--s2);margin-bottom:var(--s3)}
+.answer-row{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+}
+.answer-row label{font-family:var(--sans);font-size:.85rem;min-width:2rem}
+input[type=text]{
+  font-family:var(--mono);font-size:.9rem;
+  padding:.5rem .6rem;min-height:44px;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  flex:1 1 9rem;max-width:14rem;
+}
+.verdict{
+  font-family:var(--sans);font-size:.83rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.verdict.ok{color:var(--moss)}
+.verdict.no{color:var(--brick)}
+.palette{
+  display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:var(--s2);
+}
+.palette button{
+  font-family:var(--mono);font-size:.85rem;
+  min-width:38px;min-height:38px;padding:.3rem .5rem;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.palette button:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+/* step reveal */
+details.step{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);margin-bottom:var(--s2);
+}
+details.step > summary{
+  cursor:pointer;padding:.65rem var(--s3);min-height:44px;
+  font-family:var(--sans);font-size:.86rem;font-weight:600;
+  display:flex;align-items:center;gap:.5rem;list-style:none;
+}
+details.step > summary::-webkit-details-marker{display:none}
+details.step > summary::before{
+  content:"▸";color:var(--accent);font-size:.8rem;transition:transform .18s ease;
+  display:inline-block;
+}
+details.step[open] > summary::before{transform:rotate(90deg)}
+details.step > summary:hover{background:var(--paper-2)}
+.step-body{padding:0 var(--s3) var(--s3);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.step-body > :last-child{margin-bottom:0}
+.step-num{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  border:1px solid var(--rule);border-radius:2px;padding:.05rem .35rem;
+}
+
+/* quiz */
+.q{border-bottom:1px solid var(--rule);padding:var(--s3) 0}
+.q:first-of-type{padding-top:0}
+.q-stem{font-weight:400;margin-bottom:var(--s2)}
+.q-stem .qnum{font-family:var(--mono);font-size:.8rem;color:var(--ink-faint);margin-right:.5em}
+.choices{display:grid;gap:.4rem;margin-bottom:var(--s2)}
+.choice{
+  display:flex;gap:.6rem;align-items:flex-start;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  padding:.6rem .7rem;min-height:44px;cursor:pointer;background:var(--paper);
+  font-size:.96rem;
+}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.choice input{margin-top:.35rem;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.choice.correct{border-color:var(--moss);background:var(--moss-soft)}
+.choice.wrong{border-color:var(--brick);background:var(--brick-soft)}
+.feedback{
+  font-family:var(--sans);font-size:.85rem;line-height:1.5;
+  padding:.6rem .75rem;border-radius:var(--radius);margin-top:var(--s2);
+}
+.feedback.ok{background:var(--moss-soft);border-left:3px solid var(--moss)}
+.feedback.no{background:var(--brick-soft);border-left:3px solid var(--brick)}
+.score{
+  font-family:var(--sans);font-weight:650;font-size:1rem;
+  padding:var(--s3);background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  margin-top:var(--s3);
+}
+
+/* match game */
+.match-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:620px){.match-grid{grid-template-columns:1fr 1fr}}
+.match-col h5{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 var(--s2);font-weight:650;
+}
+.chip{
+  display:block;width:100%;text-align:left;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  padding:.55rem .7rem;min-height:44px;margin-bottom:.4rem;cursor:pointer;
+  font-family:var(--serif);font-size:.95rem;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:650}
+.chip.matched{background:var(--moss-soft);border-color:var(--moss);cursor:default;opacity:.85}
+.chip.miss{border-color:var(--brick);background:var(--brick-soft)}
+
+/* section complete */
+.complete-bar{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s3);
+  font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);
+}
+
+/* calculator corner */
+.keys{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center;vertical-align:middle}
+.key{
+  font-family:var(--sans);font-size:.74rem;font-weight:650;
+  border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:3px;
+  padding:.15rem .4rem;background:var(--paper);color:var(--ink);
+  white-space:nowrap;
+}
+.key.k2{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+footer{
+  border-top:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3);
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;gap:var(--s2)}
+.license{max-width:70ch}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  .rail,.widget,.skip-link,.complete-bar,.btn-row{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .shell{display:block;max-width:none}
+}
+
+/* ============================================================
+   ADDITIONS FOR 1.1 : font scaling, accordions, attribution
+   ============================================================ */
+html{font-size:100%}
+
+.reader-tools{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+}
+.fs-group{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule-strong);
+  border-radius:var(--radius);padding:.15rem;background:var(--paper)}
+.fs-btn{
+  font-family:var(--sans);font-weight:650;
+  min-width:44px;min-height:38px;padding:.25rem .5rem;
+  border:0;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;
+  line-height:1;
+}
+.fs-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.fs-btn[disabled]{opacity:.35;cursor:default}
+.fs-btn.small{font-size:.8rem}
+.fs-btn.big{font-size:1.15rem}
+.fs-readout{font-family:var(--mono);font-size:.75rem;min-width:3.2rem;text-align:center;color:var(--ink-soft)}
+
+/* ---- accordions ---- */
+.acc{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper);
+  margin:0 0 var(--s3);
+  overflow:hidden;
+}
+.acc-head{
+  width:100%;text-align:left;display:flex;align-items:center;gap:.65rem;
+  padding:.8rem 1rem;min-height:52px;
+  background:var(--paper-2);border:0;
+  font-family:var(--sans);font-weight:650;font-size:.98rem;color:var(--ink);
+  cursor:pointer;
+}
+.acc-head:hover{background:var(--paper-3)}
+.acc-head:focus-visible{outline:2.5px solid var(--focus);outline-offset:-3px}
+.acc[data-open="true"] > .acc-head{border-bottom:1px solid var(--rule)}
+.acc-chev{
+  flex:none;color:var(--accent);font-size:.78rem;transition:transform .2s ease;
+  display:inline-block;width:1em;
+}
+.acc[data-open="true"] > .acc-head .acc-chev{transform:rotate(90deg)}
+.acc-title{flex:1 1 auto}
+.acc-kicker{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  flex:none;border:1px solid var(--rule);border-radius:2px;padding:.1rem .35rem;
+}
+.acc-state{
+  flex:none;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:650;color:var(--ink-faint);
+}
+.acc[data-done="true"] .acc-state{color:var(--moss)}
+.acc[data-done="true"] > .acc-head{background:var(--moss-soft)}
+.acc-panel{padding:var(--s4) var(--s3) var(--s3)}
+.acc-panel > :last-child{margin-bottom:0}
+.acc-foot{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s4);padding-top:var(--s3);
+}
+.acc-foot .msg{font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)}
+.acc-controls{
+  display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;
+  margin:0 0 var(--s3);font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+
+/* ---- attribution ---- */
+.attribution{
+  border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  background:var(--paper-2);
+  padding:var(--s3);margin:0 0 var(--s4);
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+.attribution p{margin:0 0 .5rem}
+.attribution p:last-child{margin-bottom:0}
+.attribution .cc{
+  font-weight:700;letter-spacing:.04em;border:1px solid var(--rule-strong);
+  border-radius:2px;padding:.05rem .3rem;font-size:.78rem;
+}
+
+/* ---- analogy callout ---- */
+.analogy{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.analogy > :last-child{margin-bottom:0}
+.analogy .card-label{color:var(--moss)}
+
+/* ---- solution chips ---- */
+.solset{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin:var(--s2) 0 0;
+}
+.solchip{
+  font-family:var(--mono);font-size:.86rem;
+  border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);
+  border-radius:99px;padding:.25rem .7rem;
+}
+.solchip.none{border-color:var(--rule-strong);background:var(--paper-3);color:var(--ink-faint)}
+
+@media print{
+  .acc-panel{display:block!important}
+  .acc-head{background:none}
+  .reader-tools{display:none}
+}
+
+/* ============================================================
+   CHAPTER NAVIGATION (shared across all section files)
+   ============================================================ */
+.chapnav{margin:0 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule)}
+.chapnav h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;border:0;padding:0;margin:0 0 var(--s2);
+}
+.chapnav ol{list-style:none;margin:0;padding:0}
+.chapnav a,.chapnav .soon,.chapnav .here{
+  display:flex;gap:.45rem;align-items:baseline;
+  padding:.35rem .5rem;line-height:1.3;min-height:32px;
+  border-left:2px solid var(--rule);text-decoration:none;
+  font-size:.82rem;
+}
+.chapnav a{color:var(--ink-soft)}
+.chapnav a:hover{background:var(--paper-2);color:var(--ink);border-left-color:var(--accent-line)}
+.chapnav .here{
+  background:var(--accent-soft);border-left-color:var(--accent);
+  color:var(--ink);font-weight:650;
+}
+.chapnav .soon{color:var(--ink-faint);border-left-style:dashed}
+.chapnav .sn{font-family:var(--mono);font-size:.76rem;color:var(--ink-faint);flex:none;min-width:2rem}
+.chapnav .here .sn{color:var(--accent)}
+.chapnav .hub{
+  display:inline-block;margin-top:var(--s2);font-family:var(--sans);
+  font-size:.78rem;color:var(--accent);text-decoration:none;padding:.3rem .5rem;
+}
+.chapnav .hub:hover{text-decoration:underline}
+
+#prevNext{
+  display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s4);
+}
+.pn{
+  display:block;text-decoration:none;max-width:46%;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  padding:.6rem .85rem;min-height:44px;background:var(--paper);
+}
+.pn:hover{border-color:var(--accent);background:var(--paper-2)}
+.pn .dir{
+  display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:650;margin-bottom:.15rem;
+}
+.pn .ttl{display:block;font-family:var(--serif);font-size:.92rem;color:var(--ink);line-height:1.3}
+.pn.next{margin-left:auto;text-align:right}
+.pn.disabled{opacity:.45;pointer-events:none}
+@media (max-width:520px){ .pn{max-width:100%;flex:1 1 100%} .pn.next{text-align:left} }
+@media print{ #prevNext,.chapnav{display:none} }
+/* hub-specific */
+.hub-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:760px){ .hub-grid{grid-template-columns:1fr 1fr} }
+.seccard{
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);padding:var(--s3);
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.seccard.ready:hover{border-color:var(--accent);background:var(--paper-2)}
+.seccard.pending{opacity:.72;border-style:dashed;background:var(--paper-2)}
+.seccard .sechead{display:flex;align-items:baseline;gap:.6rem}
+.seccard .secnum{
+  font-family:var(--mono);font-size:.82rem;color:var(--accent);
+  border:1px solid var(--accent);border-radius:2px;padding:.05rem .35rem;flex:none;
+}
+.seccard.pending .secnum{color:var(--ink-faint);border-color:var(--rule-strong)}
+.seccard h3{margin:0;font-size:1.06rem;font-weight:700;line-height:1.25}
+.seccard h3 a{color:var(--ink);text-decoration:none}
+.seccard h3 a:hover{color:var(--accent);text-decoration:underline}
+.seccard ul{margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--ink-soft)}
+.seccard li{margin-bottom:.2rem}
+.seccard .status{
+  margin-top:auto;padding-top:.5rem;border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+}
+.pill{
+  font-family:var(--sans);font-size:.72rem;font-weight:650;letter-spacing:.04em;
+  border-radius:99px;padding:.15rem .55rem;border:1px solid var(--rule-strong);
+}
+.pill.done{background:var(--moss-soft);border-color:var(--moss);color:var(--moss)}
+.pill.part{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pill.new{background:var(--paper-3);color:var(--ink-faint)}
+.minibar{flex:1 1 90px;max-width:140px;height:5px;background:var(--paper-3);
+  border:1px solid var(--rule);border-radius:99px;overflow:hidden}
+.minibar > span{display:block;height:100%;background:var(--accent)}
+</style>
+</head>
+<body data-section="hub">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="course-line">Math 153 &#183; Brookdale Community College</p>
+    <h1>Chapter 1 &#183; Trigonometric Functions and Equations</h1>
+    <p class="standfirst">Eight sections that move from reviewing the six trigonometric functions to solving the equations built out of them. Every graph is live, every example unfolds one step at a time, and your progress is remembered.</p>
+    <div class="progress-wrap">
+      <span id="progressLabel">Chapter progress</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progressLabel"></div></div>
+      <button type="button" class="btn" id="clearAll">Clear all progress</button>
+    </div>
+    <div class="reader-tools" style="margin-top:var(--s3)">
+      <span id="fsLabel">Text size</span>
+      <div class="fs-group" role="group" aria-labelledby="fsLabel">
+        <button type="button" class="fs-btn small" id="fsDown" aria-label="Decrease text size">A&#8722;</button>
+        <span class="fs-readout" id="fsOut" aria-live="polite">100%</span>
+        <button type="button" class="fs-btn big" id="fsUp" aria-label="Increase text size">A+</button>
+      </div>
+      <button type="button" class="btn" id="fsReset">Reset size</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell" style="grid-template-columns:1fr">
+<main id="main">
+
+  <div class="note">
+    <span class="card-label">How to use this text</span>
+    <p>Each section is divided into parts that open one at a time. Finish a part, press <em>Mark complete and continue</em>, and the next one opens while the finished one folds away &#8212; so the page stays short as you work down it. Nothing is ever locked: click any heading to reopen it, or use <em>Expand all</em> in the sidebar to read straight through or print.</p>
+    <p style="margin-bottom:0">Your place is saved in this browser. Use the text-size buttons above if the default is too small; the setting follows you across every section.</p>
+  </div>
+
+  <h2 style="margin-top:var(--s5)">Sections</h2>
+  <div class="hub-grid" id="hubGrid"></div>
+
+  <h2 style="margin-top:var(--s6)">About this text</h2>
+  <div class="attribution">
+    <p><strong>Attribution.</strong> Sections 1.1 through 1.7 are adapted from <em>Precalculus 2e</em> by Jay Abramson et&#160;al., published by OpenStax and licensed <span class="cc">CC BY 4.0</span>. The original is free at <span style="font-family:var(--mono);font-size:.8rem">openstax.org/books/precalculus-2e</span>. Section 1.0 is original course material written for Math 153.</p>
+    <p><strong>Changes made.</strong> Reorganized into collapsible parts for on-screen reading; static figures replaced with graphs generated live in the browser; worked examples rebuilt with step-by-step disclosure; real-world analogies, applications, interactive explorers, self-check questions, and calculator notes added.</p>
+    <p>This adaptation is released under <span class="cc">CC BY 4.0</span>. You may share and adapt it, including commercially, with credit to both the original and this adaptation and an indication of what changed.</p>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Accessibility</span>
+    <p style="margin-bottom:0">Built to WCAG 2.1 AA. Every interactive is keyboard-operable, every graph has a text alternative, color is never the only signal, text size is adjustable, dark mode follows your system setting, and reduced-motion preferences are honored. If you hit a barrier, tell your instructor &#8212; it will be fixed.</p>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Tools</span>
+    <p style="margin-bottom:0">A TI-84 simulator and a keystroke tutorial accompany this text. Each section's <em>Calculator corner</em> points to the specific keys for that topic.</p>
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0"><strong>Math 153 &#183; Chapter 1</strong> &#8212; Interactive open educational resource. Version 1.0.</p>
+    <p class="license" style="margin:0">Adapted from OpenStax <em>Precalculus 2e</em>, <strong>CC BY 4.0</strong>. This adaptation likewise <strong>CC BY 4.0</strong>.</p>
+    <p style="margin:0">Built for <span class="program">Math 153</span> &#183; Brookdale Community College &#183; <span class="year">2026</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+function redrawAll(){}
+
+/* ============================================================
+   CHAPTER NAVIGATION
+   Edit this one array when a new section is published.
+   ============================================================ */
+var NAV=[
+ {n:'1.0', t:'Review of Trigonometric Functions and Their Graphs', f:'1-0-review-of-trig-functions.html', ready:true, parts:6},
+ {n:'1.1', t:'Solving Basic Trigonometric Equations',              f:'1-1-solving-basic-trig-equations.html', ready:true, parts:5},
+ {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:false},
+ {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:false},
+ {n:'1.4', t:'Solving Trig Equations Using Inverse Functions',     f:'1-4-solving-with-inverses.html', ready:false},
+ {n:'1.5', t:'Trigonometric Identities',                           f:'1-5-trigonometric-identities.html', ready:false},
+ {n:'1.6', t:'Addition and Subtraction Identities',                f:'1-6-addition-subtraction-identities.html', ready:false},
+ {n:'1.7', t:'Solving Trigonometric Equations',                    f:'1-7-solving-trig-equations.html', ready:false}
+];
+var HUB='index.html';
+
+(function(){
+  var here=document.body.getAttribute('data-section');
+  var host=document.getElementById('chapterNav');
+  if(host){
+    var html='<h2>Chapter 1</h2><ol>';
+    NAV.forEach(function(s){
+      if(s.n===here){
+        html+='<li><span class="here"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></span></li>';
+      } else if(s.ready){
+        html+='<li><a href="'+s.f+'"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></a></li>';
+      } else {
+        html+='<li><span class="soon"><span class="sn">'+s.n+'</span><span>'+s.t+' \u2014 not yet published</span></span></li>';
+      }
+    });
+    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a>';
+    host.innerHTML=html;
+  }
+  var pn=document.getElementById('prevNext');
+  if(pn){
+    var i=-1;
+    NAV.forEach(function(s,k){ if(s.n===here) i=k; });
+    var out='';
+    var prev=null,next=null,j;
+    for(j=i-1;j>=0;j--){ if(NAV[j].ready){ prev=NAV[j]; break; } }
+    for(j=i+1;j<NAV.length;j++){ if(NAV[j].ready){ next=NAV[j]; break; } }
+    if(prev) out+='<a class="pn prev" href="'+prev.f+'"><span class="dir">&#8592; Previous</span><span class="ttl">'+prev.n+' '+prev.t+'</span></a>';
+    else out+='<a class="pn prev" href="'+HUB+'"><span class="dir">&#8592; Back</span><span class="ttl">Chapter contents</span></a>';
+    if(next) out+='<a class="pn next" href="'+next.f+'"><span class="dir">Next &#8594;</span><span class="ttl">'+next.n+' '+next.t+'</span></a>';
+    else out+='<span class="pn next disabled"><span class="dir">Next</span><span class="ttl">Not yet published</span></span>';
+    pn.innerHTML=out;
+  }
+})();
+
+/* text size, shared behaviour */
+(function(){
+  var STEPS=[0.9,1,1.1,1.25,1.4,1.6];
+  var KEY='math153-fontscale-v1';
+  var i=1;
+  var up=document.getElementById('fsUp'), down=document.getElementById('fsDown'),
+      out=document.getElementById('fsOut'), reset=document.getElementById('fsReset');
+  try{ var st=parseInt(localStorage.getItem(KEY),10); if(!isNaN(st)&&st>=0&&st<STEPS.length) i=st; }catch(e){}
+  function apply(){
+    document.documentElement.style.fontSize=Math.round(STEPS[i]*100)+'%';
+    out.textContent=Math.round(STEPS[i]*100)+'%';
+    down.disabled=(i===0); up.disabled=(i===STEPS.length-1);
+    try{ localStorage.setItem(KEY,String(i)); }catch(e){}
+  }
+  up.addEventListener('click',function(){ if(i<STEPS.length-1){i++;apply();} });
+  down.addEventListener('click',function(){ if(i>0){i--;apply();} });
+  reset.addEventListener('click',function(){ i=1; apply(); });
+  apply();
+})();
+
+/* objectives shown on each card */
+var OBJ={
+ '1.0':['Review the six trigonometric functions','Evaluate using the unit circle and reference angles','Analyze graphs of sine, cosine, and tangent','Find amplitude, period, phase shift, and vertical shift'],
+ '1.1':['Solve linear trigonometric equations in sine and cosine','Solve equations involving a single trigonometric function'],
+ '1.2':['Find the inverse of a polynomial function','Verify that two functions are inverses','Restrict a domain so an inverse exists'],
+ '1.3':['Understand the inverse sine, cosine, and tangent functions','Find exact values of inverse expressions','Evaluate composite functions with inverses'],
+ '1.4':['Solve trigonometric equations using a calculator','Solve right-triangle problems'],
+ '1.5':['Verify the fundamental trigonometric identities','Simplify expressions using algebra and identities'],
+ '1.6':['Use sum and difference formulas for cosine, sine, and tangent','Use cofunction identities','Verify identities with sum and difference formulas'],
+ '1.7':['Solve equations that are quadratic in form','Solve equations using fundamental identities']
+};
+
+/* read each section's saved progress */
+function progressFor(sec){
+  if(!sec.ready || !sec.parts) return null;
+  try{
+    var raw=localStorage.getItem('math153-'+sec.n.replace('.','_')+'-progress-v1');
+    if(!raw) return {done:0,total:sec.parts};
+    var st=JSON.parse(raw)||{};
+    var d=st.done||{};
+    var n=0;
+    Object.keys(d).forEach(function(k){ if(d[k]) n++; });
+    if(n>sec.parts) n=sec.parts;
+    return {done:n,total:sec.parts};
+  }catch(e){ return {done:0,total:sec.parts}; }
+}
+
+function render(){
+  var grid=document.getElementById('hubGrid');
+  var totalParts=0, doneParts=0;
+  grid.innerHTML=NAV.map(function(sec){
+    var objs=(OBJ[sec.n]||[]).map(function(o){ return '<li>'+o+'</li>'; }).join('');
+    var p=progressFor(sec);
+    var status;
+    if(!sec.ready){
+      status='<span class="pill new">Not yet published</span>';
+    } else {
+      totalParts+=p.total; doneParts+=p.done;
+      var pct=Math.round(p.done/p.total*100);
+      var pill = p.done===0 ? '<span class="pill new">Not started</span>'
+        : p.done===p.total ? '<span class="pill done">Complete</span>'
+        : '<span class="pill part">'+p.done+' of '+p.total+' parts</span>';
+      status=pill+'<span class="minibar" role="img" aria-label="'+pct+' percent complete"><span style="width:'+pct+'%"></span></span>';
+    }
+    var title = sec.ready
+      ? '<a href="'+sec.f+'">'+sec.t+'</a>'
+      : sec.t;
+    return '<article class="seccard '+(sec.ready?'ready':'pending')+'">'+
+      '<div class="sechead"><span class="secnum">'+sec.n+'</span><h3>'+title+'</h3></div>'+
+      (objs?'<ul>'+objs+'</ul>':'')+
+      '<div class="status">'+status+'</div></article>';
+  }).join('');
+
+  var fill=document.getElementById('progressFill');
+  var label=document.getElementById('progressLabel');
+  var pct = totalParts ? Math.round(doneParts/totalParts*100) : 0;
+  fill.style.width=pct+'%';
+  fill.setAttribute('aria-valuenow',pct);
+  label.textContent='Chapter progress: '+doneParts+' of '+totalParts+' parts in the published sections';
+}
+render();
+
+document.getElementById('clearAll').addEventListener('click',function(){
+  try{
+    NAV.forEach(function(s){ localStorage.removeItem('math153-'+s.n.replace('.','_')+'-progress-v1'); });
+  }catch(e){}
+  render();
+});
+})();
+</script>
+</body>
+</html>

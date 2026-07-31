@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1.1 &#183; Solving Basic Trigonometric Equations &#8212; Interactive Text</title>
+<meta name="description" content="Interactive open educational resource for Math 153, Section 1.1: solving linear trigonometric equations in sine and cosine, equations involving a single trigonometric function, and equations with multiple angles.">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --paper:#FCFCFA;
+  --paper-2:#F4F4F0;
+  --paper-3:#EDEDE7;
+  --ink:#16181D;
+  --ink-soft:#4A5058;
+  --ink-faint:#787E86;
+  --rule:#DDDCD6;
+  --rule-strong:#C3C2BA;
+  --accent:#1E5F74;
+  --accent-soft:#E4EFF2;
+  --accent-line:#2E7E96;
+  --brick:#9C4A2F;
+  --brick-soft:#F6EAE5;
+  --moss:#3F6B45;
+  --moss-soft:#E7F0E8;
+  --curve-1:#1E5F74;
+  --curve-2:#9C4A2F;
+  --curve-3:#5B6472;
+  --grid:#E6E5DF;
+  --axis:#8C9099;
+
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+
+  --s1:.35rem; --s2:.6rem; --s3:1rem; --s4:1.5rem; --s5:2.25rem; --s6:3.5rem;
+  --measure:70ch;
+  --radius:3px;
+  --focus:#1E5F74;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15181B;
+    --paper-2:#1D2126;
+    --paper-3:#252A30;
+    --ink:#E9EAE6;
+    --ink-soft:#B2B7BD;
+    --ink-faint:#878D95;
+    --rule:#333940;
+    --rule-strong:#464D55;
+    --accent:#6FB4C9;
+    --accent-soft:#1B2C33;
+    --accent-line:#6FB4C9;
+    --brick:#D98A6E;
+    --brick-soft:#2E211C;
+    --moss:#8CBE93;
+    --moss-soft:#1C2A1E;
+    --curve-1:#6FB4C9;
+    --curve-2:#D98A6E;
+    --curve-3:#9AA3AF;
+    --grid:#282D33;
+    --axis:#6B727B;
+    --focus:#6FB4C9;
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(1rem,.96rem + .2vw,1.075rem);
+  line-height:1.65;
+}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:99;
+  background:var(--accent);color:#fff;padding:.75rem 1.25rem;
+  font-family:var(--sans);font-size:.9rem;text-decoration:none;
+}
+.skip-link:focus{left:0}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:2px}
+
+p{margin:0 0 var(--s3)}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin:0 0 var(--s1);
+  display:block;
+}
+h1{
+  font-size:clamp(1.85rem,1.4rem + 2vw,2.9rem);
+  line-height:1.12;
+  font-weight:400;
+  letter-spacing:-.015em;
+  margin:0 0 var(--s3);
+}
+h2{
+  font-size:clamp(1.4rem,1.2rem + .9vw,1.9rem);
+  line-height:1.2;
+  font-weight:400;
+  letter-spacing:-.01em;
+  margin:0 0 var(--s3);
+  padding-bottom:var(--s2);
+  border-bottom:1px solid var(--rule);
+}
+h3{
+  font-size:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  line-height:1.3;
+  font-weight:700;
+  margin:var(--s5) 0 var(--s2);
+}
+h4{
+  font-family:var(--sans);
+  font-size:.94rem;
+  font-weight:650;
+  letter-spacing:.005em;
+  margin:var(--s4) 0 var(--s2);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3) var(--s3);
+}
+.masthead-inner{max-width:1180px;margin:0 auto}
+.course-line{
+  font-family:var(--sans);
+  font-size:.74rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 var(--s2);
+}
+.masthead h1{margin-bottom:var(--s2);max-width:22ch}
+.masthead .standfirst{
+  color:var(--ink-soft);
+  max-width:58ch;
+  font-size:1.02rem;
+  margin-bottom:var(--s3);
+}
+.progress-wrap{
+  display:flex;align-items:center;gap:var(--s2);
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+  flex-wrap:wrap;
+}
+.progress-track{
+  flex:1 1 180px;max-width:320px;height:6px;
+  background:var(--paper-3);border:1px solid var(--rule);border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.shell{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:var(--s4);
+  padding:var(--s4) var(--s3) var(--s6);
+}
+@media (min-width:1040px){
+  .shell{grid-template-columns:230px minmax(0,1fr);gap:var(--s5)}
+}
+.rail{font-family:var(--sans);font-size:.86rem}
+@media (min-width:1040px){
+  .rail{position:sticky;top:var(--s3);align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto}
+}
+.rail h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:600;
+  border:0;padding:0;margin:0 0 var(--s2);
+}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{margin:0}
+.rail a{
+  display:block;padding:.4rem .55rem;text-decoration:none;color:var(--ink-soft);
+  border-left:2px solid var(--rule);line-height:1.35;min-height:34px;
+}
+.rail a:hover{background:var(--paper-2);color:var(--ink)}
+.rail a.current{border-left-color:var(--accent);color:var(--ink);font-weight:600;background:var(--accent-soft)}
+.rail .num{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-right:.4em}
+.rail .pending{
+  display:block;padding:.4rem .55rem;border-left:2px solid var(--rule);
+  color:var(--ink-faint);line-height:1.35;
+}
+.rail .pending .tagline{
+  display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
+}
+
+main{min-width:0}
+section[id]{scroll-margin-top:1rem}
+.block{margin:0 0 var(--s5)}
+.prose{max-width:var(--measure)}
+
+/* ============================================================
+   CARDS & CALLOUTS
+   ============================================================ */
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:var(--s3) var(--s3) calc(var(--s3) - .35rem);
+  margin:0 0 var(--s4);
+}
+.card > :last-child{margin-bottom:0}
+.card-label{
+  font-family:var(--sans);font-size:.7rem;font-weight:650;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  display:block;margin-bottom:var(--s2);
+}
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--accent-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.note > :last-child{margin-bottom:0}
+.note .card-label{color:var(--accent)}
+.warn{
+  border-left:3px solid var(--brick);
+  background:var(--brick-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.warn > :last-child{margin-bottom:0}
+.warn .card-label{color:var(--brick)}
+.win{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.win > :last-child{margin-bottom:0}
+.win .card-label{color:var(--moss)}
+
+.objectives{list-style:none;margin:0;padding:0}
+.objectives li{
+  position:relative;padding-left:1.6rem;margin-bottom:var(--s2);
+}
+.objectives li::before{
+  content:"";position:absolute;left:.15rem;top:.62em;
+  width:8px;height:8px;border:1.5px solid var(--accent);border-radius:1px;
+}
+
+/* ============================================================
+   MATH
+   ============================================================ */
+math{font-size:1.06em}
+.display-math{
+  display:block;text-align:center;
+  margin:var(--s3) 0;
+  font-size:1.12em;
+}
+.display-math math{font-size:1.1em}
+.mathline{
+  display:block;text-align:center;margin:var(--s3) 0;
+  font-family:var(--serif);font-size:1.1em;font-style:italic;
+}
+var{font-style:italic;font-family:var(--serif)}
+.fn{font-style:normal}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap{overflow-x:auto;margin:0 0 var(--s4);-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;width:100%;min-width:min(100%,340px);
+  font-size:.95rem;
+}
+caption{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);text-align:left;
+  padding-bottom:var(--s2);font-weight:600;
+}
+th,td{
+  border:1px solid var(--rule);
+  padding:.5rem .7rem;
+  text-align:left;
+  vertical-align:middle;
+}
+thead th{
+  background:var(--paper-3);
+  font-family:var(--sans);font-size:.82rem;font-weight:650;
+  letter-spacing:.01em;
+}
+tbody th{background:var(--paper-2);font-weight:650}
+tr:nth-child(even) td{background:var(--paper-2)}
+@media (prefers-color-scheme:dark){
+  tr:nth-child(even) td{background:var(--paper-2)}
+}
+td.num,th.num{font-family:var(--mono);font-size:.88rem}
+
+/* ============================================================
+   FIGURES / CANVAS
+   ============================================================ */
+figure{margin:0 0 var(--s4)}
+figcaption{
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+  margin-top:var(--s2);line-height:1.45;
+}
+figcaption b{color:var(--ink)}
+.plot-frame{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:var(--paper);
+  padding:var(--s2);
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+
+/* ============================================================
+   INTERACTIVE WIDGETS
+   ============================================================ */
+.widget{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper-2);
+  margin:0 0 var(--s4);
+  overflow:hidden;
+}
+.widget-head{
+  padding:var(--s2) var(--s3);
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-3);
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:var(--s2);flex-wrap:wrap;
+}
+.widget-head h4{margin:0;font-size:.9rem;letter-spacing:.02em}
+.widget-head .hint{font-family:var(--sans);font-size:.76rem;color:var(--ink-soft)}
+.widget-body{padding:var(--s3)}
+.widget-body > :last-child{margin-bottom:0}
+
+.split{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:680px){
+  .split.circle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+.readout{
+  font-family:var(--mono);font-size:.85rem;
+  background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s2);
+}
+.readout dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0}
+.readout dt{color:var(--ink-faint);font-family:var(--sans);font-size:.78rem}
+.readout dd{margin:0;color:var(--ink)}
+.readout dd.undef{color:var(--brick)}
+
+.controls{display:grid;gap:var(--s2)}
+.ctrl{
+  display:grid;grid-template-columns:2.6rem 1fr auto;
+  align-items:center;gap:var(--s2);
+}
+.ctrl label{font-family:var(--sans);font-size:.85rem;font-weight:650}
+.ctrl output{
+  font-family:var(--mono);font-size:.85rem;min-width:4.5rem;text-align:right;
+  color:var(--accent);
+}
+input[type=range]{
+  width:100%;accent-color:var(--accent);height:24px;background:transparent;
+}
+.btn{
+  font-family:var(--sans);font-size:.85rem;font-weight:600;
+  min-height:44px;padding:.5rem 1rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.btn:hover{background:var(--paper-3);border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-line);color:#fff}
+.btn-row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.toggles{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.toggle{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--sans);font-size:.83rem;
+  border:1px solid var(--rule-strong);border-radius:99px;
+  padding:.4rem .8rem;min-height:38px;cursor:pointer;background:var(--paper);
+}
+.toggle input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+/* answer checking */
+.tryit{display:grid;gap:var(--s2);margin-bottom:var(--s3)}
+.answer-row{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+}
+.answer-row label{font-family:var(--sans);font-size:.85rem;min-width:2rem}
+input[type=text]{
+  font-family:var(--mono);font-size:.9rem;
+  padding:.5rem .6rem;min-height:44px;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  flex:1 1 9rem;max-width:14rem;
+}
+.verdict{
+  font-family:var(--sans);font-size:.83rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.verdict.ok{color:var(--moss)}
+.verdict.no{color:var(--brick)}
+.palette{
+  display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:var(--s2);
+}
+.palette button{
+  font-family:var(--mono);font-size:.85rem;
+  min-width:38px;min-height:38px;padding:.3rem .5rem;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.palette button:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+/* step reveal */
+details.step{
+  border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper);margin-bottom:var(--s2);
+}
+details.step > summary{
+  cursor:pointer;padding:.65rem var(--s3);min-height:44px;
+  font-family:var(--sans);font-size:.86rem;font-weight:600;
+  display:flex;align-items:center;gap:.5rem;list-style:none;
+}
+details.step > summary::-webkit-details-marker{display:none}
+details.step > summary::before{
+  content:"▸";color:var(--accent);font-size:.8rem;transition:transform .18s ease;
+  display:inline-block;
+}
+details.step[open] > summary::before{transform:rotate(90deg)}
+details.step > summary:hover{background:var(--paper-2)}
+.step-body{padding:0 var(--s3) var(--s3);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.step-body > :last-child{margin-bottom:0}
+.step-num{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  border:1px solid var(--rule);border-radius:2px;padding:.05rem .35rem;
+}
+
+/* quiz */
+.q{border-bottom:1px solid var(--rule);padding:var(--s3) 0}
+.q:first-of-type{padding-top:0}
+.q-stem{font-weight:400;margin-bottom:var(--s2)}
+.q-stem .qnum{font-family:var(--mono);font-size:.8rem;color:var(--ink-faint);margin-right:.5em}
+.choices{display:grid;gap:.4rem;margin-bottom:var(--s2)}
+.choice{
+  display:flex;gap:.6rem;align-items:flex-start;
+  border:1px solid var(--rule);border-radius:var(--radius);
+  padding:.6rem .7rem;min-height:44px;cursor:pointer;background:var(--paper);
+  font-size:.96rem;
+}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.choice input{margin-top:.35rem;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.choice.correct{border-color:var(--moss);background:var(--moss-soft)}
+.choice.wrong{border-color:var(--brick);background:var(--brick-soft)}
+.feedback{
+  font-family:var(--sans);font-size:.85rem;line-height:1.5;
+  padding:.6rem .75rem;border-radius:var(--radius);margin-top:var(--s2);
+}
+.feedback.ok{background:var(--moss-soft);border-left:3px solid var(--moss)}
+.feedback.no{background:var(--brick-soft);border-left:3px solid var(--brick)}
+.score{
+  font-family:var(--sans);font-weight:650;font-size:1rem;
+  padding:var(--s3);background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  margin-top:var(--s3);
+}
+
+/* match game */
+.match-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:620px){.match-grid{grid-template-columns:1fr 1fr}}
+.match-col h5{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 var(--s2);font-weight:650;
+}
+.chip{
+  display:block;width:100%;text-align:left;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  background:var(--paper);color:var(--ink);
+  padding:.55rem .7rem;min-height:44px;margin-bottom:.4rem;cursor:pointer;
+  font-family:var(--serif);font-size:.95rem;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:650}
+.chip.matched{background:var(--moss-soft);border-color:var(--moss);cursor:default;opacity:.85}
+.chip.miss{border-color:var(--brick);background:var(--brick-soft)}
+
+/* section complete */
+.complete-bar{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s3);
+  font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);
+}
+
+/* calculator corner */
+.keys{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center;vertical-align:middle}
+.key{
+  font-family:var(--sans);font-size:.74rem;font-weight:650;
+  border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:3px;
+  padding:.15rem .4rem;background:var(--paper);color:var(--ink);
+  white-space:nowrap;
+}
+.key.k2{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+footer{
+  border-top:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:var(--s4) var(--s3);
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;gap:var(--s2)}
+.license{max-width:70ch}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  .rail,.widget,.skip-link,.complete-bar,.btn-row{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .shell{display:block;max-width:none}
+}
+
+/* ============================================================
+   ADDITIONS FOR 1.1 : font scaling, accordions, attribution
+   ============================================================ */
+html{font-size:100%}
+
+.reader-tools{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);
+}
+.fs-group{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule-strong);
+  border-radius:var(--radius);padding:.15rem;background:var(--paper)}
+.fs-btn{
+  font-family:var(--sans);font-weight:650;
+  min-width:44px;min-height:38px;padding:.25rem .5rem;
+  border:0;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;
+  line-height:1;
+}
+.fs-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.fs-btn[disabled]{opacity:.35;cursor:default}
+.fs-btn.small{font-size:.8rem}
+.fs-btn.big{font-size:1.15rem}
+.fs-readout{font-family:var(--mono);font-size:.75rem;min-width:3.2rem;text-align:center;color:var(--ink-soft)}
+
+/* ---- accordions ---- */
+.acc{
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  background:var(--paper);
+  margin:0 0 var(--s3);
+  overflow:hidden;
+}
+.acc-head{
+  width:100%;text-align:left;display:flex;align-items:center;gap:.65rem;
+  padding:.8rem 1rem;min-height:52px;
+  background:var(--paper-2);border:0;
+  font-family:var(--sans);font-weight:650;font-size:.98rem;color:var(--ink);
+  cursor:pointer;
+}
+.acc-head:hover{background:var(--paper-3)}
+.acc-head:focus-visible{outline:2.5px solid var(--focus);outline-offset:-3px}
+.acc[data-open="true"] > .acc-head{border-bottom:1px solid var(--rule)}
+.acc-chev{
+  flex:none;color:var(--accent);font-size:.78rem;transition:transform .2s ease;
+  display:inline-block;width:1em;
+}
+.acc[data-open="true"] > .acc-head .acc-chev{transform:rotate(90deg)}
+.acc-title{flex:1 1 auto}
+.acc-kicker{
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);
+  flex:none;border:1px solid var(--rule);border-radius:2px;padding:.1rem .35rem;
+}
+.acc-state{
+  flex:none;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:650;color:var(--ink-faint);
+}
+.acc[data-done="true"] .acc-state{color:var(--moss)}
+.acc[data-done="true"] > .acc-head{background:var(--moss-soft)}
+.acc-panel{padding:var(--s4) var(--s3) var(--s3)}
+.acc-panel > :last-child{margin-bottom:0}
+.acc-foot{
+  display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s4);padding-top:var(--s3);
+}
+.acc-foot .msg{font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)}
+.acc-controls{
+  display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;
+  margin:0 0 var(--s3);font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);
+}
+
+/* ---- attribution ---- */
+.attribution{
+  border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  background:var(--paper-2);
+  padding:var(--s3);margin:0 0 var(--s4);
+  font-family:var(--sans);font-size:.84rem;line-height:1.55;
+}
+.attribution p{margin:0 0 .5rem}
+.attribution p:last-child{margin-bottom:0}
+.attribution .cc{
+  font-weight:700;letter-spacing:.04em;border:1px solid var(--rule-strong);
+  border-radius:2px;padding:.05rem .3rem;font-size:.78rem;
+}
+
+/* ---- analogy callout ---- */
+.analogy{
+  border-left:3px solid var(--moss);
+  background:var(--moss-soft);
+  padding:var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:0 0 var(--s4);
+}
+.analogy > :last-child{margin-bottom:0}
+.analogy .card-label{color:var(--moss)}
+
+/* ---- solution chips ---- */
+.solset{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin:var(--s2) 0 0;
+}
+.solchip{
+  font-family:var(--mono);font-size:.86rem;
+  border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);
+  border-radius:99px;padding:.25rem .7rem;
+}
+.solchip.none{border-color:var(--rule-strong);background:var(--paper-3);color:var(--ink-faint)}
+
+@media print{
+  .acc-panel{display:block!important}
+  .acc-head{background:none}
+  .reader-tools{display:none}
+}
+
+/* ============================================================
+   CHAPTER NAVIGATION (shared across all section files)
+   ============================================================ */
+.chapnav{margin:0 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule)}
+.chapnav h2{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;border:0;padding:0;margin:0 0 var(--s2);
+}
+.chapnav ol{list-style:none;margin:0;padding:0}
+.chapnav a,.chapnav .soon,.chapnav .here{
+  display:flex;gap:.45rem;align-items:baseline;
+  padding:.35rem .5rem;line-height:1.3;min-height:32px;
+  border-left:2px solid var(--rule);text-decoration:none;
+  font-size:.82rem;
+}
+.chapnav a{color:var(--ink-soft)}
+.chapnav a:hover{background:var(--paper-2);color:var(--ink);border-left-color:var(--accent-line)}
+.chapnav .here{
+  background:var(--accent-soft);border-left-color:var(--accent);
+  color:var(--ink);font-weight:650;
+}
+.chapnav .soon{color:var(--ink-faint);border-left-style:dashed}
+.chapnav .sn{font-family:var(--mono);font-size:.76rem;color:var(--ink-faint);flex:none;min-width:2rem}
+.chapnav .here .sn{color:var(--accent)}
+.chapnav .hub{
+  display:inline-block;margin-top:var(--s2);font-family:var(--sans);
+  font-size:.78rem;color:var(--accent);text-decoration:none;padding:.3rem .5rem;
+}
+.chapnav .hub:hover{text-decoration:underline}
+
+#prevNext{
+  display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;
+  border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s4);
+}
+.pn{
+  display:block;text-decoration:none;max-width:46%;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);
+  padding:.6rem .85rem;min-height:44px;background:var(--paper);
+}
+.pn:hover{border-color:var(--accent);background:var(--paper-2)}
+.pn .dir{
+  display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:650;margin-bottom:.15rem;
+}
+.pn .ttl{display:block;font-family:var(--serif);font-size:.92rem;color:var(--ink);line-height:1.3}
+.pn.next{margin-left:auto;text-align:right}
+.pn.disabled{opacity:.45;pointer-events:none}
+@media (max-width:520px){ .pn{max-width:100%;flex:1 1 100%} .pn.next{text-align:left} }
+@media print{ #prevNext,.chapnav{display:none} }
+
+</style>
+</head>
+<body data-section="1.1">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="course-line">Math 153 &#183; Chapter 1 &#183; Section 1.1</p>
+    <h1>Solving Basic Trigonometric Equations</h1>
+    <p class="standfirst">An algebraic equation has a handful of answers. A trigonometric equation usually has infinitely many &#8212; and the skill is not finding one, it is describing all of them without writing forever.</p>
+    <div class="progress-wrap">
+      <span id="progressLabel">0 of 5 parts complete</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progressLabel"></div></div>
+      <button type="button" class="btn" id="resetProgress">Reset progress</button>
+    </div>
+    <div class="reader-tools" style="margin-top:var(--s3)">
+      <span id="fsLabel">Text size</span>
+      <div class="fs-group" role="group" aria-labelledby="fsLabel">
+        <button type="button" class="fs-btn small" id="fsDown" aria-label="Decrease text size">A&#8722;</button>
+        <span class="fs-readout" id="fsOut" aria-live="polite">100%</span>
+        <button type="button" class="fs-btn big" id="fsUp" aria-label="Increase text size">A+</button>
+      </div>
+      <button type="button" class="btn" id="fsReset">Reset size</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="rail" aria-label="Contents">
+  <div class="chapnav" id="chapterNav"></div>
+  <h2>In this section</h2>
+  <ol id="railList">
+    <li><a href="#p-open" data-acc="open"><span class="num">&#9679;</span>Why the pyramids</a></li>
+    <li><a href="#p-linear" data-acc="linear"><span class="num">1</span>Linear equations</a></li>
+    <li><a href="#p-single" data-acc="single"><span class="num">2</span>A single function</a></li>
+    <li><a href="#p-multiple" data-acc="multiple"><span class="num">3</span>Multiple angles</a></li>
+    <li><a href="#p-apply" data-acc="apply"><span class="num">4</span>Real-world models</a></li>
+    <li><a href="#p-practice" data-acc="practice"><span class="num">5</span>Practice &amp; exercises</a></li>
+  </ol>
+  <div class="acc-controls" style="margin-top:var(--s3);display:block">
+    <button type="button" class="btn" id="expandAll" style="width:100%;margin-bottom:.35rem">Expand all</button>
+    <button type="button" class="btn" id="collapseAll" style="width:100%">Collapse all</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<div class="attribution">
+  <p><strong>Attribution.</strong> This section is adapted from <em>Precalculus 2e</em> by Jay Abramson et&#160;al., published by OpenStax and licensed <span class="cc">CC BY 4.0</span>. The original is free at <span style="font-family:var(--mono);font-size:.8rem">openstax.org/books/precalculus-2e</span>. Chapter-opener photograph of the Egyptian pyramids: credit Oisin Mulvihill, from the same source.</p>
+  <p><strong>Changes made.</strong> Reorganized into collapsible parts for on-screen reading; static figures replaced with interactive graphs generated in the browser; worked examples rebuilt with step-by-step disclosure; real-world analogies, additional commentary on common errors, a solution-family explorer, self-check questions, and calculator notes added.</p>
+  <p>This adaptation is likewise released under <span class="cc">CC BY 4.0</span>. Math 153, Brookdale Community College.</p>
+</div>
+
+<!-- ============ OPENER ============ -->
+<section class="acc" id="p-open" data-acc="open" data-open="true">
+  <button type="button" class="acc-head" aria-expanded="true" aria-controls="pan-open" id="head-open">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Start</span>
+    <span class="acc-title">Why a shadow could measure a pyramid</span>
+    <span class="acc-state" data-state>Open</span>
+  </button>
+  <div class="acc-panel" id="pan-open" role="region" aria-labelledby="head-open">
+
+    <div class="prose">
+      <p>Thales of Miletus (circa 625&#8211;547 BC) is remembered as the founder of geometry. The legend is that he measured the height of the Great Pyramid of Giza without climbing it. He waited until his own shadow was exactly as long as he was tall, then measured the pyramid's shadow &#8212; at that moment, the pyramid's height had to equal the length of its shadow too. The reasoning is <em>similar triangles</em>, and it still underwrites surveying, engineering, and architecture. Angles of elevation and depression are found the same way.</p>
+
+      <p>What Thales did with a stick, this section does with an equation. If the angle of elevation &#952; satisfies tan&#8201;&#952;&#8201;=&#8201;1, what is &#952;? Answering that is a <strong>trigonometric equation</strong>, and unlike the equations you have solved before, it will usually have infinitely many answers.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-label">Learning objectives</span>
+      <p style="margin-bottom:var(--s2)">In this section, you will:</p>
+      <ul class="objectives">
+        <li>Solve linear trigonometric equations in sine and cosine.</li>
+        <li>Solve equations involving a single trigonometric function.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <span class="card-label">The one idea that separates 1.1 from everything before it</span>
+      <p>Identities, which you meet later in this chapter, are true for <em>every</em> value in the domain. Equations are true only for <em>particular</em> values. The work in this section is finding those particular values &#8212; and then describing the infinitely many others that come with them for free.</p>
+    </div>
+
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="linear">Start Part 1</button>
+      <span class="msg">Each part collapses when you finish it and opens the next.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 1 : LINEAR ============ -->
+<section class="acc" id="p-linear" data-acc="linear" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-linear" id="head-linear">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 1</span>
+    <span class="acc-title">Linear equations in sine and cosine</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-linear" role="region" aria-labelledby="head-linear" hidden>
+
+    <div class="prose">
+      <p>Trigonometric equations are equations containing trigonometric functions. In many ways they behave like polynomial or rational equations: only particular values of the variable are solutions, if there are any at all. Two things make them different.</p>
+      <p>First, we are often asked for solutions on a specified interval &#8212; but just as often for <em>all</em> solutions. Because trigonometric functions are periodic, solutions repeat in every period, so there are usually infinitely many. Second, as with rational equations, the domain must be checked before any solution is accepted.</p>
+      <p>Sine and cosine both have period 2&#960;, meaning the y-values repeat every 2&#960; units. So once you find one solution, you get an entire family by adding whole revolutions:</p>
+      <div class="display-math">
+        <math display="block"><mrow><mi>sin</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mi>sin</mi><mo>&#8289;</mo><mrow><mo>(</mo><mi>&#952;</mi><mo>&#177;</mo><mn>2</mn><mi>k</mi><mi>&#960;</mi><mo>)</mo></mrow></mrow></math>
+      </div>
+      <p>where <var>k</var> is any integer. The other five functions have similar rules.</p>
+    </div>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; the clock face</span>
+      <p>Ask someone &ldquo;when is the hour hand pointing straight at the 3?&rdquo; The answer is not a time. It is 3:00, and 3:00 again twelve hours later, and twelve hours after that, forever in both directions &#8212; <em>3 o'clock plus any whole number of half-days.</em></p>
+      <p style="margin-bottom:0">That is exactly what &#952; = &#960;/3 + 2k&#960; means. The clock hand does not distinguish between today at 3 and tomorrow at 3, and the unit circle does not distinguish between &#960;/3 and &#960;/3 after another full revolution. Writing &ldquo;+ 2k&#960;&rdquo; is how you say <em>and every trip around after that</em> in one line.</p>
+    </div>
+
+    <div class="widget">
+      <div class="widget-head">
+        <h4>Solution Family Explorer</h4>
+        <span class="hint">The workhorse tool for this section</span>
+      </div>
+      <div class="widget-body">
+        <p style="font-family:var(--sans);font-size:.86rem;color:var(--ink-soft);margin-bottom:var(--s3)">
+          Solving <span style="font-family:var(--mono)">f(Bx) = k</span> means finding where the curve crosses the horizontal line <span style="font-family:var(--mono)">y = k</span>. Every crossing is a solution. Set the value of k and read them off.
+        </p>
+        <figure class="plot-frame" style="margin:0 0 var(--s3)">
+          <canvas id="sfeCanvas" width="900" height="420" role="img" aria-label="Graph showing a trigonometric curve crossed by a horizontal line, with every intersection marked as a solution."></canvas>
+        </figure>
+
+        <div class="toggles">
+          <label class="toggle"><input type="radio" name="sfeFn" value="sin" checked> sin</label>
+          <label class="toggle"><input type="radio" name="sfeFn" value="cos"> cos</label>
+          <label class="toggle"><input type="radio" name="sfeFn" value="tan"> tan</label>
+          <label class="toggle"><input type="checkbox" id="sfeExtend"> Extend beyond [0,&#8201;2&#960;)</label>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl">
+            <label for="sfeK">k =</label>
+            <input type="range" id="sfeK" min="0" max="8" step="1" value="5">
+            <output for="sfeK" id="sfeKOut">1/2</output>
+          </div>
+          <div class="ctrl">
+            <label for="sfeB">B =</label>
+            <input type="range" id="sfeB" min="1" max="3" step="1" value="1">
+            <output for="sfeB" id="sfeBOut">1</output>
+          </div>
+        </div>
+
+        <div class="readout" style="margin-top:var(--s3)">
+          <dl>
+            <dt>Equation</dt><dd id="sfeEq">sin x = 1/2</dd>
+            <dt>Period</dt><dd id="sfePer">2&#960;</dd>
+            <dt>Solutions in [0,&#8201;2&#960;)</dt><dd id="sfeCount">2</dd>
+          </dl>
+        </div>
+        <div class="solset" id="sfeChips"></div>
+        <p style="font-family:var(--sans);font-size:.85rem;margin-top:var(--s3);margin-bottom:0" id="sfeGeneral"></p>
+        <p style="font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);margin-top:var(--s2);margin-bottom:0">
+          <strong>Predict before you slide:</strong> raise B to 2 and guess how many solutions appear in [0,&#8201;2&#960;) before you look. Squeezing two periods into the same interval doubles the crossings.
+        </p>
+      </div>
+    </div>
+
+    <h3>Example 1 &#183; A linear equation in cosine</h3>
+    <p class="prose">Find all possible exact solutions for
+      <math><mrow><mi>cos</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>.</p>
+
+    <details class="step"><summary><span class="step-num">1</span> Find the solutions in one revolution</summary>
+      <div class="step-body">
+        <p>Cosine is the x-coordinate, and it is positive in Quadrants I and IV. The reference angle whose cosine is 1/2 is &#960;/3, so</p>
+        <div class="display-math"><math display="block"><mrow><mi>&#952;</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>3</mn></mfrac><mtext>&#160;&#160;or&#160;&#160;</mtext><mi>&#952;</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>3</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">These are the two solutions in [0,&#8201;2&#960;).</p>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Extend to all solutions</summary>
+      <div class="step-body">
+        <p>Cosine repeats every 2&#960;, so add any whole number of revolutions to each:</p>
+        <div class="display-math"><math display="block"><mrow><mfrac><mi>&#960;</mi><mn>3</mn></mfrac><mo>&#177;</mo><mn>2</mn><mi>k</mi><mi>&#960;</mi><mtext>&#160;&#160;and&#160;&#160;</mtext><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>3</mn></mfrac><mo>&#177;</mo><mn>2</mn><mi>k</mi><mi>&#960;</mi></mrow></math></div>
+        <p style="margin-bottom:0">where <var>k</var> is an integer. Set the explorer above to <strong>cos</strong> with k = 1/2 and switch on <em>Extend</em> to watch the family march off in both directions.</p>
+      </div>
+    </details>
+
+    <figure>
+      <div class="plot-frame"><canvas id="ex1Canvas" width="900" height="380" role="img"
+        aria-label="Graph of y equals cosine x crossed by the horizontal line y equals one half, with intersections marked at pi over three and five pi over three and repeating every two pi."></canvas></div>
+      <figcaption><b>Figure 1.1.</b> Graphical representation of the solutions to cos&#8201;x = 1/2. Every marked crossing is a solution, and the pattern continues forever in both directions.</figcaption>
+    </figure>
+
+    <h3>Example 2 &#183; A linear equation in sine</h3>
+    <p class="prose">Find all possible exact solutions for
+      <math><mrow><mi>sin</mi><mo>&#8289;</mo><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>.</p>
+
+    <details class="step"><summary>Show the solution</summary>
+      <div class="step-body">
+        <p>Sine is the y-coordinate and is positive in Quadrants I and II. The reference angle is &#960;/6, so the solutions in one revolution are &#960;/6 and 5&#960;/6.</p>
+        <p>Because the problem asks for all possible values,</p>
+        <div class="display-math"><math display="block"><mrow><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mo>&#177;</mo><mn>2</mn><mi>&#960;</mi><mi>k</mi><mtext>&#160;&#160;and&#160;&#160;</mtext><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mo>&#177;</mo><mn>2</mn><mi>&#960;</mi><mi>k</mi></mrow></math></div>
+        <p style="margin-bottom:0">where <var>k</var> is an integer.</p>
+      </div>
+    </details>
+
+    <figure>
+      <div class="plot-frame"><canvas id="ex2Canvas" width="900" height="380" role="img"
+        aria-label="Graph of y equals sine t crossed by the horizontal line y equals one half, with intersections marked at pi over six and five pi over six and repeating every two pi."></canvas></div>
+      <figcaption><b>Figure 1.2.</b> Graphical representation of the solutions to sin&#8201;t = 1/2.</figcaption>
+    </figure>
+
+    <div class="warn">
+      <span class="card-label">Common error</span>
+      <p>Stopping at one solution. A calculator's <span style="font-family:var(--mono)">sin&#8315;&#185;(0.5)</span> returns only &#960;/6 &#8212; it is built to return a single number, so it hands back one value from a restricted range and stays silent about the rest. The second solution in the interval, and the infinite family beyond it, are yours to supply. Section 1.4 is entirely about this trap.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-label">How to &#183; solve a trigonometric equation using algebra</span>
+      <ol style="margin:0;padding-left:1.3rem">
+        <li style="margin-bottom:.35rem">Look for a pattern that suggests an algebraic property, such as a difference of squares or a factoring opportunity.</li>
+        <li style="margin-bottom:.35rem">Substitute the trigonometric expression with a single variable, such as <var>x</var> or <var>u</var>.</li>
+        <li style="margin-bottom:.35rem">Solve the equation the way you would solve any algebraic equation.</li>
+        <li style="margin-bottom:.35rem">Substitute the trigonometric expression back in for the variable.</li>
+        <li>Solve for the angle.</li>
+      </ol>
+    </div>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; the equation has two layers</span>
+      <p style="margin-bottom:0">Treat <span style="font-family:var(--mono)">2&#8201;cos&#952; &#8722; 3 = &#8722;5</span> like a package inside a box. The algebra is unwrapping the box &#8212; undo the &#8722;3, undo the &#215;2 &#8212; until the package <span style="font-family:var(--mono)">cos&#952;</span> is sitting alone. Only then do you open the package itself and ask which angles produce that cosine. Students who try to do both at once are the ones who get lost.</p>
+    </div>
+
+    <h3>Example 3 &#183; Isolate, then solve for the angle</h3>
+    <p class="prose">Solve exactly:
+      <math><mrow><mn>2</mn><mi>cos</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>&#8722;</mo><mn>3</mn><mo>=</mo><mo>&#8722;</mo><mn>5</mn></mrow></math>,
+      &#160;0 &#8804; &#952; &lt; 2&#960;.</p>
+
+    <details class="step"><summary><span class="step-num">1</span> Unwrap the box</summary>
+      <div class="step-body">
+        <div class="display-math"><math display="block"><mrow><mn>2</mn><mi>cos</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>&#8722;</mo><mn>3</mn><mo>=</mo><mo>&#8722;</mo><mn>5</mn></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mn>2</mn><mi>cos</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mo>&#8722;</mo><mn>2</mn></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mi>cos</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mo>&#8722;</mo><mn>1</mn></mrow></math></div>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Open the package</summary>
+      <div class="step-body">
+        <p>Where on the unit circle is the x-coordinate equal to &#8722;1? Only at the far left point, (&#8722;1,&#8201;0). So</p>
+        <div class="display-math"><math display="block"><mrow><mi>&#952;</mi><mo>=</mo><mi>&#960;</mi></mrow></math></div>
+        <p style="margin-bottom:0">This is the rare case with a <em>single</em> solution in the interval, because &#8722;1 is an extreme value that the cosine curve touches only once per period. Set the explorer to cos with k = &#8722;1 and count the dots.</p>
+      </div>
+    </details>
+
+    <div class="widget">
+      <div class="widget-head"><h4>Try It #1</h4><span class="hint">Enter solutions separated by commas</span></div>
+      <div class="widget-body">
+        <p>Solve exactly on the interval [0,&#8201;2&#960;):
+          <math><mrow><mn>2</mn><mi>sin</mi><mo>&#8289;</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math></p>
+        <div class="palette" id="t1Palette">
+          <button type="button" data-ins="pi">&#960;</button>
+          <button type="button" data-ins="/">/</button>
+          <button type="button" data-ins=",">,</button>
+          <button type="button" data-ins="7pi/6">7&#960;/6</button>
+          <button type="button" data-ins="11pi/6">11&#960;/6</button>
+        </div>
+        <div class="answer-row">
+          <label for="t1Input">x =</label>
+          <input type="text" id="t1Input" autocomplete="off" spellcheck="false" style="max-width:18rem">
+          <button type="button" class="btn btn-primary" id="t1Check">Check</button>
+        </div>
+        <p class="verdict" id="t1Verdict" aria-live="polite" style="min-height:1.4em;margin-top:var(--s2)"></p>
+        <details class="step"><summary>Show the worked solution</summary>
+          <div class="step-body">
+            <p>Isolate the sine: 2&#8201;sin&#8201;x = &#8722;1, so sin&#8201;x = &#8722;1/2.</p>
+            <p>Sine is negative in Quadrants III and IV. The reference angle whose sine is 1/2 is &#960;/6, so</p>
+            <div class="display-math"><math display="block"><mrow><mi>x</mi><mo>=</mo><mi>&#960;</mi><mo>+</mo><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mo>=</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mtext>&#160;&#160;and&#160;&#160;</mtext><mi>x</mi><mo>=</mo><mn>2</mn><mi>&#960;</mi><mo>&#8722;</mo><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mo>=</mo><mfrac><mrow><mn>11</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac></mrow></math></div>
+            <p style="margin-bottom:0">Because the interval was specified as [0,&#8201;2&#960;), no &#8220;+ 2k&#960;&#8221; is attached.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="single">Mark complete and continue</button>
+      <span class="msg">Next: equations built on one function at a time.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 2 : SINGLE FUNCTION ============ -->
+<section class="acc" id="p-single" data-acc="single" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-single" id="head-single">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 2</span>
+    <span class="acc-title">Equations involving a single trigonometric function</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-single" role="region" aria-labelledby="head-single" hidden>
+
+    <div class="prose">
+      <p>When an equation involves only one of the six functions, the solution combines algebra with the unit circle. Two situations need extra care.</p>
+      <p><strong>Reciprocal functions.</strong> Equations in cosecant, secant, or cotangent are best rewritten in terms of sine, cosine, or tangent first. Take the reciprocal of both sides and you are back on familiar ground.</p>
+      <p><strong>Tangent and cotangent.</strong> Their period is &#960;, not 2&#960; &#8212; so a solution repeats twice as often. And the domain of tangent excludes odd integer multiples of &#960;/2, so those values can never be solutions no matter what the algebra says.</p>
+    </div>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; a reciprocal equation is an upside-down one</span>
+      <p style="margin-bottom:0">If someone tells you &ldquo;one over my number is &#8722;2,&rdquo; you do not hunt for a new technique &#8212; you flip both sides and learn the number is &#8722;1/2. <span style="font-family:var(--mono)">csc&#952; = &#8722;2</span> is that same sentence: it says <span style="font-family:var(--mono)">1/sin&#952; = &#8722;2</span>, therefore <span style="font-family:var(--mono)">sin&#952; = &#8722;1/2</span>. Cosecant equations are sine equations wearing a disguise.</p>
+    </div>
+
+    <h3>Example 4 &#183; Using the square root property</h3>
+    <p class="prose">Solve exactly:
+      <math><mrow><mn>2</mn><msup><mi>sin</mi><mn>2</mn></msup><mi>&#952;</mi><mo>&#8722;</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>, &#160;0 &#8804; &#952; &lt; 2&#960;.</p>
+
+    <details class="step"><summary><span class="step-num">1</span> Isolate sin&#178;&#952;, then take roots</summary>
+      <div class="step-body">
+        <p>This does not factor easily, so use the square root property. Isolate first:</p>
+        <div class="display-math"><math display="block"><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>&#952;</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mi>sin</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mo>&#177;</mo><msqrt><mfrac><mn>1</mn><mn>2</mn></mfrac></msqrt><mo>=</mo><mo>&#177;</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">The &#177; is not optional. Dropping it is the single most common way to lose half the solutions here.</p>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Solve each case around the circle</summary>
+      <div class="step-body">
+        <p>The reference angle for sine = &#8730;2/2 is &#960;/4. Sine is positive in Quadrants I and II, negative in III and IV, so all four quadrants contribute one solution each:</p>
+        <div class="display-math"><math display="block"><mrow><mi>&#952;</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>4</mn></mfrac><mo>,</mo><mfrac><mrow><mn>3</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac><mo>,</mo><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac><mo>,</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">Four solutions, evenly spaced by &#960;/2 &#8212; the symmetry is a useful check that you have not missed one.</p>
+      </div>
+    </details>
+
+    <h3>Example 5 &#183; An equation involving cosecant</h3>
+    <p class="prose">Solve exactly:
+      <math><mrow><mi>csc</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mo>&#8722;</mo><mn>2</mn></mrow></math>, &#160;0 &#8804; &#952; &lt; 4&#960;.</p>
+
+    <details class="step"><summary><span class="step-num">1</span> Flip to sine</summary>
+      <div class="step-body">
+        <div class="display-math"><math display="block"><mrow><mfrac><mn>1</mn><mrow><mi>sin</mi><mo>&#8289;</mo><mi>&#952;</mi></mrow></mfrac><mo>=</mo><mo>&#8722;</mo><mn>2</mn><mspace width="1.5em"/><mo>&#8658;</mo><mspace width="1.5em"/><mi>sin</mi><mo>&#8289;</mo><mi>&#952;</mi><mo>=</mo><mo>&#8722;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Mind the interval &#8212; it is two revolutions</summary>
+      <div class="step-body">
+        <p>Sine is negative in Quadrants III and IV, giving 7&#960;/6 and 11&#960;/6 in the first revolution. But the interval runs to 4&#960;, so add 2&#960; to each for the second revolution:</p>
+        <div class="display-math"><math display="block"><mrow><mi>&#952;</mi><mo>=</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>11</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>19</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>23</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0"><strong>Analysis.</strong> Since sin&#8201;&#952; = &#8722;1/2, notice that all four solutions land in the third and fourth quadrants &#8212; two on the first trip around, two on the second.</p>
+      </div>
+    </details>
+
+    <div class="warn">
+      <span class="card-label">Read the interval before you start</span>
+      <p>An interval of [0,&#8201;4&#960;) is not a typo. Doubling the interval doubles the count for sine and cosine. If your answer has two solutions when the interval spans two periods, you stopped early.</p>
+    </div>
+
+    <h3>Example 6 &#183; An equation involving tangent</h3>
+    <p class="prose">Solve exactly:
+      <math><mrow><mi>tan</mi><mo>&#8289;</mo><mrow><mo>(</mo><mi>&#952;</mi><mo>&#8722;</mo><mfrac><mi>&#960;</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>, &#160;0 &#8804; &#952; &lt; 2&#960;.</p>
+
+    <details class="step"><summary>Show the solution</summary>
+      <div class="step-body">
+        <p>Tangent has period &#960;. On [0,&#8201;&#960;) the tangent equals 1 at &#960;/4. But the angle inside the function is (&#952; &#8722; &#960;/2), not &#952;, so set the <em>inside</em> equal to &#960;/4:</p>
+        <div class="display-math"><math display="block"><mrow><mi>&#952;</mi><mo>&#8722;</mo><mfrac><mi>&#960;</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mi>&#960;</mi><mn>4</mn></mfrac><mspace width="1.5em"/><mo>&#8658;</mo><mspace width="1.5em"/><mi>&#952;</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac></mrow></math></div>
+        <p>Because the period is &#960;, the next solution is one period later:</p>
+        <div class="display-math"><math display="block"><mrow><mfrac><mrow><mn>3</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac><mtext>&#160;&#160;and&#160;&#160;</mtext><mfrac><mrow><mn>3</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac><mo>+</mo><mi>&#960;</mi><mo>=</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">Both lie in [0,&#8201;2&#960;), so both count.</p>
+      </div>
+    </details>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; why tangent repeats twice as fast</span>
+      <p style="margin-bottom:0">Tangent measures the <em>slope</em> of the terminal side, and a line does not know which way you are facing along it. Turn a see-saw a full half-turn and it is tilted exactly as before. That is why tangent solutions repeat every &#960; rather than every 2&#960; &#8212; and why a tangent equation on [0,&#8201;2&#960;) typically has two solutions, not one.</p>
+    </div>
+
+    <div class="widget">
+      <div class="widget-head"><h4>Try It #2</h4><span class="hint">This one asks for <em>all</em> solutions</span></div>
+      <div class="widget-body">
+        <p>Find all solutions for
+          <math><mrow><mi>tan</mi><mo>&#8289;</mo><mi>x</mi><mo>=</mo><msqrt><mn>3</mn></msqrt></mrow></math></p>
+        <div class="answer-row">
+          <label for="t2Input">x =</label>
+          <input type="text" id="t2Input" autocomplete="off" spellcheck="false" placeholder="pi/3 + pi k" style="max-width:18rem">
+          <button type="button" class="btn btn-primary" id="t2Check">Check</button>
+        </div>
+        <p class="verdict" id="t2Verdict" aria-live="polite" style="min-height:1.4em;margin-top:var(--s2)"></p>
+        <details class="step"><summary>Show the worked solution</summary>
+          <div class="step-body">
+            <p>Tangent equals &#8730;3 at the reference angle &#960;/3, and tangent is positive in Quadrants I and III &#8212; but those two angles, &#960;/3 and 4&#960;/3, differ by exactly &#960;, the period. So one expression captures both:</p>
+            <div class="display-math"><math display="block"><mrow><mi>x</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>3</mn></mfrac><mo>+</mo><mi>&#960;</mi><mi>k</mi></mrow></math></div>
+            <p style="margin-bottom:0">where <var>k</var> is an integer. This is why tangent answers look shorter than sine answers: one family instead of two.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <h3>Example 7 &#183; Algebra first, unit circle second</h3>
+    <p class="prose">Identify all exact solutions to
+      <math><mrow><mn>2</mn><mrow><mo>(</mo><mi>tan</mi><mo>&#8289;</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>5</mn><mo>+</mo><mi>tan</mi><mo>&#8289;</mo><mi>x</mi></mrow></math>, &#160;0 &#8804; x &lt; 2&#960;.</p>
+
+    <details class="step"><summary>Show the solution</summary>
+      <div class="step-body">
+        <p>This is pure algebra until the last step. Collect the tangent terms on one side:</p>
+        <div class="display-math"><math display="block"><mrow><mn>2</mn><mi>tan</mi><mo>&#8289;</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>5</mn><mo>+</mo><mi>tan</mi><mo>&#8289;</mo><mi>x</mi></mrow></math></div>
+        <div class="display-math"><math display="block"><mrow><mi>tan</mi><mo>&#8289;</mo><mi>x</mi><mo>=</mo><mo>&#8722;</mo><mn>1</mn></mrow></math></div>
+        <p>Two angles on the unit circle have a tangent value of &#8722;1:</p>
+        <div class="display-math"><math display="block"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac><mtext>&#160;&#160;and&#160;&#160;</mtext><mi>x</mi><mo>=</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>4</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">Tangent is negative in Quadrants II and IV, which is exactly where these two live.</p>
+      </div>
+    </details>
+
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="multiple">Mark complete and continue</button>
+      <span class="msg">Next: what happens when the angle itself is multiplied.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 3 : MULTIPLE ANGLES ============ -->
+<section class="acc" id="p-multiple" data-acc="multiple" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-multiple" id="head-multiple">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 3</span>
+    <span class="acc-title">Equations with multiple angles</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-multiple" role="region" aria-labelledby="head-multiple" hidden>
+
+    <div class="prose">
+      <p>Sometimes the angle inside the function is not <var>x</var> but 2<var>x</var>, or 3<var>x</var>. Recall from Section 1.0 that y = sin(2x) is a horizontal compression of y = sin&#8201;x by a factor of 2: on an interval of length 2&#960; you get <em>two</em> complete periods instead of one.</p>
+      <p>That compression is the whole story. Twice as many cycles in the same window means twice as many crossings &#8212; so twice as many solutions.</p>
+    </div>
+
+    <div class="analogy">
+      <span class="card-label">Analogy &#183; gear ratios</span>
+      <p style="margin-bottom:0">On a bicycle, one turn of the pedals sends the rear wheel around several times. If the valve stem passes the chainstay once per wheel revolution, then in a single pedal stroke you count several passes, not one. Solving cos(3x) = 1/2 on [0,&#8201;2&#960;) is the same bookkeeping: the inside angle 3x sweeps three full revolutions while x makes only one, so you collect three times as many solutions.</p>
+    </div>
+
+    <h3>Example 8 &#183; A multiple-angle equation</h3>
+    <p class="prose">Solve exactly:
+      <math><mrow><mi>cos</mi><mo>&#8289;</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>
+      &#160;on [0,&#8201;2&#960;).</p>
+
+    <details class="step"><summary><span class="step-num">1</span> Solve for the inside angle first</summary>
+      <div class="step-body">
+        <p>Let the inside angle be &#945; = 2x. Cosine equals 1/2 in Quadrants I and IV, so</p>
+        <div class="display-math"><math display="block"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>3</mn></mfrac><mtext>&#160;&#160;or&#160;&#160;</mtext><mn>2</mn><mi>x</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>3</mn></mfrac></mrow></math></div>
+        <p>Dividing by 2 gives x = &#960;/6 and x = 5&#960;/6. Check one: cos(2 &#183; &#960;/6) = cos(&#960;/3) = 1/2. Correct.</p>
+        <p style="margin-bottom:0">But are there others?</p>
+      </div>
+    </details>
+
+    <details class="step"><summary><span class="step-num">2</span> Keep going around the circle</summary>
+      <div class="step-body">
+        <p>In Quadrant I we had 2x = &#960;/3. Revolve once more before dividing:</p>
+        <div class="display-math"><math display="block"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>3</mn></mfrac><mo>+</mo><mn>2</mn><mi>&#960;</mi><mo>=</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>3</mn></mfrac><mspace width="1.5em"/><mo>&#8658;</mo><mspace width="1.5em"/><mi>x</mi><mo>=</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac></mrow></math></div>
+        <p>One more rotation gives 2x = 13&#960;/3, so x = 13&#960;/6, which exceeds 2&#960; &#8212; outside the interval, so we stop.</p>
+        <p>In Quadrant IV we had 2x = 5&#960;/3. Revolving once more:</p>
+        <div class="display-math"><math display="block"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>3</mn></mfrac><mo>+</mo><mn>2</mn><mi>&#960;</mi><mo>=</mo><mfrac><mrow><mn>11</mn><mi>&#960;</mi></mrow><mn>3</mn></mfrac><mspace width="1.5em"/><mo>&#8658;</mo><mspace width="1.5em"/><mi>x</mi><mo>=</mo><mfrac><mrow><mn>11</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac></mrow></math></div>
+        <p>And one more gives x = 17&#960;/6 &gt; 2&#960;, again outside.</p>
+        <p style="margin-bottom:0">So the complete solution set is</p>
+        <div class="display-math"><math display="block"><mrow><mi>x</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>7</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>11</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac></mrow></math></div>
+        <p style="margin-bottom:0">Four solutions &#8212; exactly double the two we would get from cos&#8201;x = 1/2, as the compression predicted.</p>
+      </div>
+    </details>
+
+    <figure>
+      <div class="plot-frame"><canvas id="ex8Canvas" width="900" height="380" role="img"
+        aria-label="Graph of y equals cosine of 2x crossed by the line y equals one half, showing four intersections in the interval from 0 to 2 pi at pi over 6, 5 pi over 6, 7 pi over 6, and 11 pi over 6."></canvas></div>
+      <figcaption><b>Figure 1.3.</b> cos(2x) = 1/2 on [0,&#8201;2&#960;). Two compressed periods produce four crossings where cos&#8201;x = 1/2 produced two.</figcaption>
+    </figure>
+
+    <div class="win">
+      <span class="card-label">A counting shortcut</span>
+      <p>For sin(Bx) = k or cos(Bx) = k with &#8722;1 &lt; k &lt; 1, expect <strong>2B</strong> solutions on [0,&#8201;2&#960;). For tan(Bx) = k, expect <strong>2B</strong> as well, since tangent contributes one per period of &#960;. Count your answers against that number before you hand the problem in. Use the Solution Family Explorer in Part 1 with B set to 2 or 3 to confirm.</p>
+    </div>
+
+    <div class="warn">
+      <span class="card-label">Common error</span>
+      <p>Dividing by B too early. If you write 2x = &#960;/3, immediately divide to get x = &#960;/6, and only <em>then</em> start adding 2&#960;, you will be adding whole revolutions to x instead of to 2x &#8212; and you will land outside the interval after one step, missing half the solutions. Add the revolutions to the <strong>inside angle</strong>, then divide.</p>
+    </div>
+
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="apply">Mark complete and continue</button>
+      <span class="msg">Next: where these equations actually come from.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 4 : APPLICATIONS ============ -->
+<section class="acc" id="p-apply" data-acc="apply" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-apply" id="head-apply">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 4</span>
+    <span class="acc-title">Where these equations come from</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-apply" role="region" aria-labelledby="head-apply" hidden>
+
+    <div class="prose">
+      <p>Every worked example so far has been an equation handed to you. In practice, the equation is the <em>second</em> step &#8212; something periodic is being modeled, and a question about it turns into a trigonometric equation. Three cases you are likely to meet.</p>
+    </div>
+
+    <h3>Tides in a harbor</h3>
+    <p class="prose">The depth of water at a harbor varies periodically with the tide. Suppose it is modeled by</p>
+    <div class="display-math">
+      <math display="block"><mrow><mi>d</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>sin</mi><mo>&#8289;</mo><mrow><mo>(</mo><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mi>t</mi><mo>)</mo></mrow></mrow></math>
+    </div>
+    <p class="prose">where <var>d</var> is in meters and <var>t</var> is in hours. A ship needs 5 meters of clearance. When in the first 12 hours can it enter?</p>
+
+    <figure>
+      <div class="plot-frame"><canvas id="tideCanvas" width="900" height="380" role="img"
+        aria-label="Graph of harbor depth over twelve hours, oscillating between 2 and 6 meters about a midline of 4 meters, crossing the 5 meter line at t equals 1 hour and t equals 5 hours."></canvas></div>
+      <figcaption><b>Figure 1.4.</b> Harbor depth over the first 12 hours. The horizontal line marks the 5-metre requirement; the shaded band is when the ship has clearance.</figcaption>
+    </figure>
+
+    <details class="step"><summary><span class="step-num">1</span> Turn the question into an equation</summary>
+      <div class="step-body">
+        <p>&ldquo;When is the depth 5 metres?&rdquo; means d(t) = 5:</p>
+        <div class="display-math"><math display="block"><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>sin</mi><mo>&#8289;</mo><mrow><mo>(</mo><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>5</mn></mrow></math></div>
+        <p style="margin-bottom:0">Isolate the sine exactly as in Example 3: subtract 4, divide by 2, and you have sin(&#960;t/6) = 1/2.</p>
+      </div>
+    </details>
+    <details class="step"><summary><span class="step-num">2</span> Solve the inside angle, then convert to hours</summary>
+      <div class="step-body">
+        <p>Sine equals 1/2 at &#960;/6 and 5&#960;/6. Setting the inside angle equal to each:</p>
+        <div class="display-math"><math display="block"><mrow><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mi>t</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mspace width="1.2em"/><mo>&#8658;</mo><mspace width="1.2em"/><mi>t</mi><mo>=</mo><mn>1</mn><mspace width="2.5em"/><mfrac><mi>&#960;</mi><mn>6</mn></mfrac><mi>t</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>&#960;</mi></mrow><mn>6</mn></mfrac><mspace width="1.2em"/><mo>&#8658;</mo><mspace width="1.2em"/><mi>t</mi><mo>=</mo><mn>5</mn></mrow></math></div>
+        <p>The next solutions come one period later. The period here is 2&#960; &#247; (&#960;/6) = 12 hours, so the following crossings are at t = 13 and t = 17 &#8212; both outside the first 12 hours.</p>
+        <p style="margin-bottom:0">The depth is exactly 5 metres at <strong>t = 1 hour and t = 5 hours</strong>. Between them the water is deeper than 5 metres, so the ship's window is roughly the four hours in between &#8212; which is the answer the harbourmaster actually wants.</p>
+      </div>
+    </details>
+
+    <h3>Household voltage</h3>
+    <p class="prose">Wall current in North America is not a steady 120 volts &#8212; it oscillates 60 times a second, and 120 is a kind of average. The instantaneous voltage is close to</p>
+    <div class="display-math">
+      <math display="block"><mrow><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>170</mn><mi>sin</mi><mo>&#8289;</mo><mrow><mo>(</mo><mn>120</mn><mi>&#960;</mi><mi>t</mi><mo>)</mo></mrow></mrow></math>
+    </div>
+    <p class="prose">Asking when the voltage first reaches 85 volts is the equation 170&#8201;sin(120&#960;t) = 85, or sin(120&#960;t) = 1/2 &#8212; the same equation as Example 2, wearing an electrical costume. The inside angle is &#960;/6, so t = 1/720 second. The multiple-angle factor of 120&#960; is what makes the answer tiny, and it is why this happens 120 times every second.</p>
+
+    <h3>Thales and the building</h3>
+    <p class="prose">A surveyor stands 50 metres from a building. The angle of elevation &#952; to the top satisfies tan&#8201;&#952; = h/50. If tan&#8201;&#952; = 1, find &#952; and the height.</p>
+
+    <details class="step"><summary>Show the solution &#8212; and the domain check that matters</summary>
+      <div class="step-body">
+        <p>Algebraically, tan&#8201;&#952; = 1 has solutions &#952; = &#960;/4 + &#960;k: that is &#960;/4, 5&#960;/4, and so on.</p>
+        <p><strong>But the context restricts the domain.</strong> An angle of elevation from the ground to the top of a building must lie strictly between 0 and &#960;/2. The solution 5&#960;/4 would point the surveyor's line of sight down and behind them. So only</p>
+        <div class="display-math"><math display="block"><mrow><mi>&#952;</mi><mo>=</mo><mfrac><mi>&#960;</mi><mn>4</mn></mfrac><mspace width="0.6em"/><mo>(</mo><mn>45</mn><mo>&#176;</mo><mo>)</mo></mrow></math></div>
+        <p>survives. Then h = 50&#8201;tan(&#960;/4) = 50 &#183; 1 = <strong>50 metres</strong>.</p>
+        <p style="margin-bottom:0">This is Thales' observation in modern notation: when the angle of elevation is 45&#176;, the height equals the distance. His shadow was as long as he was tall for exactly this reason.</p>
+      </div>
+    </details>
+
+    <div class="note">
+      <span class="card-label">The habit worth building</span>
+      <p>Mathematics will hand you every solution the algebra permits. The situation decides which ones are real. A negative length, an elevation angle past vertical, a time before the experiment started &#8212; all are valid solutions to the equation and invalid answers to the question. Always ask what the variable means before you report the set.</p>
+    </div>
+
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="practice">Mark complete and continue</button>
+      <span class="msg">Last part: practice and the section exercises.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 5 : PRACTICE ============ -->
+<section class="acc" id="p-practice" data-acc="practice" data-open="false">
+  <button type="button" class="acc-head" aria-expanded="false" aria-controls="pan-practice" id="head-practice">
+    <span class="acc-chev" aria-hidden="true">&#9656;</span>
+    <span class="acc-kicker">Part 5</span>
+    <span class="acc-title">Practice, exercises, and summary</span>
+    <span class="acc-state" data-state>Not started</span>
+  </button>
+  <div class="acc-panel" id="pan-practice" role="region" aria-labelledby="head-practice" hidden>
+
+    <div class="widget">
+      <div class="widget-head">
+        <h4>Section self-check</h4>
+        <span class="hint">Six questions, shuffled each attempt</span>
+      </div>
+      <div class="widget-body">
+        <div id="quiz"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="quizGrade">Check my answers</button>
+          <button type="button" class="btn" id="quizReset">New attempt</button>
+        </div>
+        <div id="quizScore" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <h3>Section exercises</h3>
+
+    <h4>1. Find the exact solutions in the interval [0,&#8201;2&#960;).</h4>
+    <details class="step"><summary><span class="step-num">a</span> cos&#8201;x = &#8730;3&#8201;/&#8201;2</summary>
+      <div class="step-body"><p style="margin-bottom:0">Cosine is positive in QI and QIV; reference angle &#960;/6. &#160;<strong>x = &#960;/6, 11&#960;/6</strong></p></div></details>
+    <details class="step"><summary><span class="step-num">b</span> tan&#8201;x + 1 = 0</summary>
+      <div class="step-body"><p style="margin-bottom:0">tan&#8201;x = &#8722;1, negative in QII and QIV; reference angle &#960;/4. &#160;<strong>x = 3&#960;/4, 7&#960;/4</strong></p></div></details>
+    <details class="step"><summary><span class="step-num">c</span> sin&#8201;&#952; = &#8722;&#8730;2&#8201;/&#8201;2</summary>
+      <div class="step-body"><p style="margin-bottom:0">Sine is negative in QIII and QIV; reference angle &#960;/4. &#160;<strong>&#952; = 5&#960;/4, 7&#960;/4</strong></p></div></details>
+    <details class="step"><summary><span class="step-num">d</span> csc&#8201;x = &#8722;2</summary>
+      <div class="step-body"><p style="margin-bottom:0">Flip first: sin&#8201;x = &#8722;1/2, negative in QIII and QIV; reference angle &#960;/6. &#160;<strong>x = 7&#960;/6, 11&#960;/6</strong></p></div></details>
+
+    <h4>2. Find all solutions.</h4>
+    <details class="step"><summary><span class="step-num">a</span> tan&#8201;x = &#8722;&#8730;3</summary>
+      <div class="step-body"><p style="margin-bottom:0">Reference angle &#960;/3, tangent negative in QII. Period &#960;, so one family suffices: &#160;<strong>x = 2&#960;/3 + &#960;k</strong></p></div></details>
+    <details class="step"><summary><span class="step-num">b</span> &#8730;2&#8201;cos&#8201;&#952; &#8722; 1 = 0</summary>
+      <div class="step-body"><p>Isolate: cos&#8201;&#952; = 1/&#8730;2 = &#8730;2/2, positive in QI and QIV.</p>
+      <p style="margin-bottom:0"><strong>&#952; = &#960;/4 + 2&#960;k &#160;and&#160; &#952; = 7&#960;/4 + 2&#960;k</strong></p></div></details>
+    <details class="step"><summary><span class="step-num">c</span> 4&#8201;sin&#178;&#952; &#8722; 3 = 0</summary>
+      <div class="step-body"><p>sin&#178;&#952; = 3/4, so sin&#8201;&#952; = &#177;&#8730;3/2 &#8212; keep both signs. Reference angle &#960;/3, and all four quadrants contribute.</p>
+      <p style="margin-bottom:0"><strong>&#952; = &#960;/3 + &#960;k &#160;and&#160; &#952; = 2&#960;/3 + &#960;k</strong> &#160;(that is &#960;/3, 2&#960;/3, 4&#960;/3, 5&#960;/3 in one revolution)</p></div></details>
+    <details class="step"><summary><span class="step-num">d</span> sec&#178;x &#8722; 2 = 0</summary>
+      <div class="step-body"><p>sec&#178;x = 2, so sec&#8201;x = &#177;&#8730;2, so cos&#8201;x = &#177;&#8730;2/2. All four quadrants, evenly spaced by &#960;/2.</p>
+      <p style="margin-bottom:0"><strong>x = &#960;/4 + (&#960;/2)k</strong></p></div></details>
+
+    <h4>3. Solve exactly on [0,&#8201;2&#960;).</h4>
+    <details class="step"><summary><span class="step-num">a</span> sin&#8201;2x = 1/2</summary>
+      <div class="step-body"><p>Inside angle: 2x = &#960;/6, 5&#960;/6, and one revolution later 13&#960;/6, 17&#960;/6. Divide each by 2.</p>
+      <p style="margin-bottom:0"><strong>x = &#960;/12, 5&#960;/12, 13&#960;/12, 17&#960;/12</strong> &#160;&#8212; four solutions, as 2B = 4 predicts.</p></div></details>
+    <details class="step"><summary><span class="step-num">b</span> tan&#8201;2x = &#8730;3</summary>
+      <div class="step-body"><p>2x = &#960;/3 + &#960;k, so x = &#960;/6 + (&#960;/2)k.</p>
+      <p style="margin-bottom:0"><strong>x = &#960;/6, 2&#960;/3, 7&#960;/6, 5&#960;/3</strong></p></div></details>
+    <details class="step"><summary><span class="step-num">c</span> &#8730;3&#8201;tan&#8201;3t = 1</summary>
+      <div class="step-body"><p>tan&#8201;3t = 1/&#8730;3 = &#8730;3/3, so 3t = &#960;/6 + &#960;k and t = &#960;/18 + (&#960;/3)k.</p>
+      <p style="margin-bottom:0"><strong>t = &#960;/18, 7&#960;/18, 13&#960;/18, 19&#960;/18, 25&#960;/18, 31&#960;/18</strong> &#160;&#8212; six solutions, as 2B = 6 predicts.</p></div></details>
+    <details class="step"><summary><span class="step-num">d</span> 2&#8201;sin&#8201;3t + 1 = 0</summary>
+      <div class="step-body"><p>sin&#8201;3t = &#8722;1/2, so 3t = 7&#960;/6 + 2&#960;k or 11&#960;/6 + 2&#960;k. Divide by 3: t = 7&#960;/18 + (2&#960;/3)k or 11&#960;/18 + (2&#960;/3)k.</p>
+      <p style="margin-bottom:0"><strong>t = 7&#960;/18, 11&#960;/18, 19&#960;/18, 23&#960;/18, 31&#960;/18, 35&#960;/18</strong></p></div></details>
+
+    <h4>4. Applications</h4>
+    <p class="prose">The harbour-depth problem and the surveyor problem are worked in full in Part 4 above.</p>
+
+    <h3>Calculator corner</h3>
+    <div class="card">
+      <span class="card-label">TI-84 &#183; checking a solution set</span>
+      <p><strong>Radian mode, every time.</strong> Press <span class="keys"><span class="key">MODE</span></span> and select <em>Radian</em>. A degree-mode answer to these problems is not slightly off &#8212; it is unrelated.</p>
+      <p><strong>Graph both sides and count.</strong> To check cos(2x) = 1/2, enter <span class="keys"><span class="key">Y=</span></span> with Y&#8321; = <span style="font-family:var(--mono)">cos(2X)</span> and Y&#8322; = <span style="font-family:var(--mono)">.5</span>, set <span class="keys"><span class="key">WINDOW</span></span> to x from 0 to 2&#960;, then use <span class="keys"><span class="key k2">2nd</span><span class="key">TRACE</span></span> &#8594; <em>intersect</em>. Do it once per crossing. If you find four, your algebra found four too &#8212; a fast, independent check.</p>
+      <p style="margin-bottom:0"><strong>What the calculator will not do.</strong> <span class="keys"><span class="key k2">2nd</span><span class="key">SIN</span></span> gives one angle, never the family. It is a starting point, not an answer. Section 1.4 makes this precise.</p>
+    </div>
+
+    <h3>Summary</h3>
+    <div class="card">
+      <span class="card-label">Formula card &#183; printable</span>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <tbody>
+            <tr><th scope="row">Sine and cosine</th><td>Period 2&#960;. Two solutions per revolution for &#8722;1 &lt; k &lt; 1; add <math><mrow><mn>2</mn><mi>&#960;</mi><mi>k</mi></mrow></math> for all solutions.</td></tr>
+            <tr><th scope="row">Tangent and cotangent</th><td>Period &#960;. One family only; add <math><mrow><mi>&#960;</mi><mi>k</mi></mrow></math>.</td></tr>
+            <tr><th scope="row">Reciprocal equations</th><td>Flip both sides first: csc&#8201;&#952; = a becomes sin&#8201;&#952; = 1/a.</td></tr>
+            <tr><th scope="row">Multiple angles</th><td>Solve for the inside angle, add revolutions <em>there</em>, then divide by B. Expect 2B solutions on [0,&#8201;2&#960;).</td></tr>
+            <tr><th scope="row">Extreme values</th><td>sin&#8201;&#952; = &#177;1 or cos&#8201;&#952; = &#177;1 gives only one solution per revolution.</td></tr>
+            <tr><th scope="row">Always check</th><td>The interval given, the domain of the function, and whether the context rules solutions out.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h4>Glossary</h4>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">trigonometric equation</th><td>An equation containing one or more trigonometric functions, true only for particular values of the variable.</td></tr>
+          <tr><th scope="row">general solution</th><td>An expression describing every solution at once, typically by adding an integer multiple of the period.</td></tr>
+          <tr><th scope="row">multiple angle</th><td>An expression such as 2x or 3t appearing inside a trigonometric function, compressing the graph and multiplying the number of solutions.</td></tr>
+          <tr><th scope="row">angle of elevation</th><td>The angle from the horizontal up to an observer's line of sight.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="acc-foot">
+      <button type="button" class="btn btn-primary" data-next="done">Mark section complete</button>
+      <span class="msg">Next up: Section 1.2, inverse functions.</span>
+    </div>
+  </div>
+</section>
+
+
+<div id="prevNext"></div>
+
+</main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0"><strong>Math 153 &#183; Chapter 1 &#183; Section 1.1</strong> &#8212; Interactive open educational resource. Version 1.0.</p>
+    <p class="license" style="margin:0">Adapted from <em>Precalculus 2e</em> by Jay Abramson et&#160;al. (OpenStax), <strong>CC BY 4.0</strong>. This adaptation is released under <strong>CC BY 4.0</strong>: share and adapt freely, including commercially, with credit to both the original and this adaptation, and an indication of changes.</p>
+    <p class="license" style="margin:0">Built to WCAG 2.1 AA: keyboard-operable interactives, text alternatives for every graph, adjustable text size, no color-only signaling, reduced motion honored.</p>
+    <p style="margin:0">Built for <span class="program">Math 153</span> &#183; Brookdale Community College &#183; <span class="year">2026</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+var PI = Math.PI;
+var redraws = [];
+function register(fn){ redraws.push(fn); }
+function redrawAll(){ for(var i=0;i<redraws.length;i++){ try{ redraws[i](); }catch(e){} } }
+
+function css(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/* Fit a canvas to its container at device pixel ratio.
+   Returns {ctx, W, H} in CSS pixels. Aspect comes from the markup attributes. */
+function fit(canvas){
+  var parent = canvas.parentNode;
+  var cssW = parent.clientWidth - 2;
+  if(cssW < 40) cssW = 40;
+  var aspect = (canvas.getAttribute('height')|0) / (canvas.getAttribute('width')|0);
+  var cssH = Math.round(cssW * aspect);
+  var dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.height = cssH + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  return {ctx:ctx, W:cssW, H:cssH};
+}
+
+/* Format a multiple of pi for display */
+function piLabel(k, den){
+  /* value is k*pi/den in lowest terms */
+  var g = gcd(Math.abs(k), den); if(g===0) g=1;
+  k/=g; den/=g;
+  if(k===0) return '0';
+  var sign = k<0 ? '\u2212' : '';
+  k = Math.abs(k);
+  var num = (k===1?'':k) + '\u03C0';
+  return sign + (den===1 ? num : num + '/' + den);
+}
+function gcd(a,b){ while(b){ var t=b; b=a%b; a=t; } return a; }
+
+function fmt(v, places){
+  if(!isFinite(v)) return 'undefined';
+  var s = v.toFixed(places===undefined?2:places);
+  if(s === '-0.00' || s === '-0.0' || s === '-0') s = s.replace('-','');
+  return s.replace('-','\u2212');
+}
+
+/* ============================================================
+   PLOT ENGINE
+   ============================================================ */
+function Axes(ctx, W, H, opt){
+  var pad = opt.pad || {l:38,r:14,t:14,b:28};
+  this.ctx=ctx; this.W=W; this.H=H; this.pad=pad;
+  this.xmin=opt.xmin; this.xmax=opt.xmax; this.ymin=opt.ymin; this.ymax=opt.ymax;
+  this.left=pad.l; this.right=W-pad.r; this.top=pad.t; this.bottom=H-pad.b;
+  this.iw=this.right-this.left; this.ih=this.bottom-this.top;
+}
+Axes.prototype.X = function(x){ return this.left + (x-this.xmin)/(this.xmax-this.xmin)*this.iw; };
+Axes.prototype.Y = function(y){ return this.bottom - (y-this.ymin)/(this.ymax-this.ymin)*this.ih; };
+Axes.prototype.invX = function(px){ return this.xmin + (px-this.left)/this.iw*(this.xmax-this.xmin); };
+
+Axes.prototype.grid = function(opt){
+  var c=this.ctx, i;
+  opt = opt || {};
+  var step = opt.xstep || PI/2;   /* in radians */
+  var ystep = opt.ystep || 1;
+  c.save();
+  c.strokeStyle = css('--grid'); c.lineWidth = 1;
+  /* vertical grid at multiples of step */
+  var k0 = Math.ceil(this.xmin/step), k1 = Math.floor(this.xmax/step);
+  for(i=k0;i<=k1;i++){
+    var gx = Math.round(this.X(i*step))+0.5;
+    c.beginPath(); c.moveTo(gx,this.top); c.lineTo(gx,this.bottom); c.stroke();
+  }
+  var j0 = Math.ceil(this.ymin/ystep), j1 = Math.floor(this.ymax/ystep);
+  for(i=j0;i<=j1;i++){
+    var gy = Math.round(this.Y(i*ystep))+0.5;
+    c.beginPath(); c.moveTo(this.left,gy); c.lineTo(this.right,gy); c.stroke();
+  }
+  /* axes */
+  c.strokeStyle = css('--axis'); c.lineWidth = 1.4;
+  if(this.ymin<0 && this.ymax>0){
+    var ay = Math.round(this.Y(0))+0.5;
+    c.beginPath(); c.moveTo(this.left,ay); c.lineTo(this.right,ay); c.stroke();
+  }
+  if(this.xmin<0 && this.xmax>0){
+    var ax = Math.round(this.X(0))+0.5;
+    c.beginPath(); c.moveTo(ax,this.top); c.lineTo(ax,this.bottom); c.stroke();
+  }
+  /* x labels in pi units */
+  c.fillStyle = css('--ink-faint');
+  c.font = '11px ' + css('--sans').split(',')[0] + ', sans-serif';
+  c.textAlign='center'; c.textBaseline='top';
+  var den = Math.round(PI/step);
+  for(i=k0;i<=k1;i++){
+    if(i===0 && !(opt.showZero)) continue;
+    var lbl = piLabel(i, den);
+    c.fillText(lbl, this.X(i*step), this.bottom+5);
+  }
+  /* y labels */
+  c.textAlign='right'; c.textBaseline='middle';
+  var ylab = opt.ylabelStep || ystep;
+  var m0 = Math.ceil(this.ymin/ylab), m1 = Math.floor(this.ymax/ylab);
+  for(i=m0;i<=m1;i++){
+    if(i===0) continue;
+    c.fillText(String(i*ylab).replace('-','\u2212'), this.left-6, this.Y(i*ylab));
+  }
+  c.restore();
+};
+
+/* Plot y=f(x) with breaks at discontinuities. */
+Axes.prototype.curve = function(f, opt){
+  var c=this.ctx;
+  opt = opt||{};
+  c.save();
+  c.beginPath(); c.rect(this.left,this.top,this.iw,this.ih); c.clip();
+  c.strokeStyle = opt.color || css('--curve-1');
+  c.lineWidth = opt.width || 2.2;
+  c.lineJoin='round'; c.lineCap='round';
+  if(opt.dash) c.setLineDash(opt.dash);
+  var N = opt.samples || Math.max(400, Math.round(this.iw*2));
+  var span = this.ymax-this.ymin;
+  var started=false, prevY=null;
+  c.beginPath();
+  for(var i=0;i<=N;i++){
+    var x = this.xmin + (this.xmax-this.xmin)*i/N;
+    var y = f(x);
+    var bad = !isFinite(y) || Math.abs(y) > Math.abs(span)*40;
+    var jump = (prevY!==null) && (Math.abs(y-prevY) > span*0.9) &&
+               (Math.abs(y) > span*0.5 || Math.abs(prevY) > span*0.5);
+    if(bad || jump){ started=false; prevY = bad?null:y; continue; }
+    var px=this.X(x), py=this.Y(y);
+    if(!started){ c.moveTo(px,py); started=true; } else { c.lineTo(px,py); }
+    prevY=y;
+  }
+  c.stroke();
+  c.restore();
+};
+
+Axes.prototype.vline = function(x, opt){
+  var c=this.ctx; opt=opt||{};
+  if(x<this.xmin||x>this.xmax) return;
+  c.save();
+  c.strokeStyle = opt.color || css('--rule-strong');
+  c.lineWidth = opt.width||1.4;
+  c.setLineDash(opt.dash||[5,4]);
+  var px=Math.round(this.X(x))+0.5;
+  c.beginPath(); c.moveTo(px,this.top); c.lineTo(px,this.bottom); c.stroke();
+  c.restore();
+};
+Axes.prototype.hline = function(y, opt){
+  var c=this.ctx; opt=opt||{};
+  if(y<this.ymin||y>this.ymax) return;
+  c.save();
+  c.strokeStyle = opt.color || css('--rule-strong');
+  c.lineWidth = opt.width||1.4;
+  c.setLineDash(opt.dash||[5,4]);
+  var py=Math.round(this.Y(y))+0.5;
+  c.beginPath(); c.moveTo(this.left,py); c.lineTo(this.right,py); c.stroke();
+  c.restore();
+};
+Axes.prototype.dot = function(x,y,opt){
+  var c=this.ctx; opt=opt||{};
+  c.save();
+  c.fillStyle = opt.color||css('--curve-1');
+  c.beginPath(); c.arc(this.X(x),this.Y(y),opt.r||4,0,2*PI); c.fill();
+  if(opt.ring){ c.strokeStyle=css('--paper'); c.lineWidth=2; c.stroke(); }
+  c.restore();
+};
+Axes.prototype.label = function(x,y,text,opt){
+  var c=this.ctx; opt=opt||{};
+  c.save();
+  c.fillStyle = opt.color||css('--ink-soft');
+  c.font = (opt.size||11)+'px ' + css('--sans').split(',')[0] + ', sans-serif';
+  c.textAlign = opt.align||'left'; c.textBaseline = opt.baseline||'bottom';
+  if(opt.box){
+    var w=c.measureText(text).width;
+    c.fillStyle=css('--paper');
+    c.globalAlpha=.85;
+    c.fillRect(this.X(x)-3,this.Y(y)-12,w+6,14);
+    c.globalAlpha=1;
+    c.fillStyle=opt.color||css('--ink-soft');
+  }
+  c.fillText(text, this.X(x), this.Y(y));
+  c.restore();
+};
+
+/* ============================================================
+   UNIT CIRCLE DATA
+   ============================================================ */
+var UC = [
+ {lab:'0',        deg:0,   q:'on the positive x-axis', ref:'0',
+  cos:'1', sin:'0', tan:'0', sec:'1', csc:'undefined', cot:'undefined'},
+ {lab:'\u03C0/6', deg:30,  q:'I',  ref:'\u03C0/6',
+  cos:'\u221A3/2', sin:'1/2', tan:'\u221A3/3', sec:'2\u221A3/3', csc:'2', cot:'\u221A3'},
+ {lab:'\u03C0/4', deg:45,  q:'I',  ref:'\u03C0/4',
+  cos:'\u221A2/2', sin:'\u221A2/2', tan:'1', sec:'\u221A2', csc:'\u221A2', cot:'1'},
+ {lab:'\u03C0/3', deg:60,  q:'I',  ref:'\u03C0/3',
+  cos:'1/2', sin:'\u221A3/2', tan:'\u221A3', sec:'2', csc:'2\u221A3/3', cot:'\u221A3/3'},
+ {lab:'\u03C0/2', deg:90,  q:'on the positive y-axis', ref:'\u03C0/2',
+  cos:'0', sin:'1', tan:'undefined', sec:'undefined', csc:'1', cot:'0'},
+ {lab:'2\u03C0/3',deg:120, q:'II', ref:'\u03C0/3',
+  cos:'\u22121/2', sin:'\u221A3/2', tan:'\u2212\u221A3', sec:'\u22122', csc:'2\u221A3/3', cot:'\u2212\u221A3/3'},
+ {lab:'3\u03C0/4',deg:135, q:'II', ref:'\u03C0/4',
+  cos:'\u2212\u221A2/2', sin:'\u221A2/2', tan:'\u22121', sec:'\u2212\u221A2', csc:'\u221A2', cot:'\u22121'},
+ {lab:'5\u03C0/6',deg:150, q:'II', ref:'\u03C0/6',
+  cos:'\u2212\u221A3/2', sin:'1/2', tan:'\u2212\u221A3/3', sec:'\u22122\u221A3/3', csc:'2', cot:'\u2212\u221A3'},
+ {lab:'\u03C0',   deg:180, q:'on the negative x-axis', ref:'0',
+  cos:'\u22121', sin:'0', tan:'0', sec:'\u22121', csc:'undefined', cot:'undefined'},
+ {lab:'7\u03C0/6',deg:210, q:'III',ref:'\u03C0/6',
+  cos:'\u2212\u221A3/2', sin:'\u22121/2', tan:'\u221A3/3', sec:'\u22122\u221A3/3', csc:'\u22122', cot:'\u221A3'},
+ {lab:'5\u03C0/4',deg:225, q:'III',ref:'\u03C0/4',
+  cos:'\u2212\u221A2/2', sin:'\u2212\u221A2/2', tan:'1', sec:'\u2212\u221A2', csc:'\u2212\u221A2', cot:'1'},
+ {lab:'4\u03C0/3',deg:240, q:'III',ref:'\u03C0/3',
+  cos:'\u22121/2', sin:'\u2212\u221A3/2', tan:'\u221A3', sec:'\u22122', csc:'\u22122\u221A3/3', cot:'\u221A3/3'},
+ {lab:'3\u03C0/2',deg:270, q:'on the negative y-axis', ref:'\u03C0/2',
+  cos:'0', sin:'\u22121', tan:'undefined', sec:'undefined', csc:'\u22121', cot:'0'},
+ {lab:'5\u03C0/3',deg:300, q:'IV', ref:'\u03C0/3',
+  cos:'1/2', sin:'\u2212\u221A3/2', tan:'\u2212\u221A3', sec:'2', csc:'\u22122\u221A3/3', cot:'\u2212\u221A3/3'},
+ {lab:'7\u03C0/4',deg:315, q:'IV', ref:'\u03C0/4',
+  cos:'\u221A2/2', sin:'\u2212\u221A2/2', tan:'\u22121', sec:'\u221A2', csc:'\u2212\u221A2', cot:'\u22121'},
+ {lab:'11\u03C0/6',deg:330,q:'IV', ref:'\u03C0/6',
+  cos:'\u221A3/2', sin:'\u22121/2', tan:'\u2212\u221A3/3', sec:'2\u221A3/3', csc:'\u22122', cot:'\u2212\u221A3'}
+];
+
+/* ============================================================
+   7. ANSWER NORMALIZATION
+   ============================================================ */
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/\u2212/g,'-').replace(/\u2013/g,'-')
+    .replace(/\u221A/g,'sqrt').replace(/\u03C0/g,'pi')
+    .replace(/square\s*root\s*of\s*/g,'sqrt')
+    .replace(/[()\s{}\[\]]/g,'')
+    .replace(/^y=/,'')
+    .replace(/undef(ined)?|dne|nonexistent/,'undefined')
+    .replace(/^\+/,'');
+}
+function matches(input, accepted){
+  var n=norm(input);
+  if(n==='') return false;
+  for(var i=0;i<accepted.length;i++){ if(n===norm(accepted[i])) return true; }
+  return false;
+}
+
+
+/* ============================================================
+   TEXT SIZE CONTROL (shared)
+   ============================================================ */
+(function(){
+  var STEPS=[0.9,1,1.1,1.25,1.4,1.6];
+  var KEY='math153-fontscale-v1';
+  var i=1;
+  var up=document.getElementById('fsUp'), down=document.getElementById('fsDown'),
+      out=document.getElementById('fsOut'), reset=document.getElementById('fsReset');
+  if(!up) return;
+  try{ var st=parseInt(localStorage.getItem(KEY),10); if(!isNaN(st)&&st>=0&&st<STEPS.length) i=st; }catch(e){}
+  function apply(){
+    document.documentElement.style.fontSize=Math.round(STEPS[i]*100)+'%';
+    out.textContent=Math.round(STEPS[i]*100)+'%';
+    down.disabled=(i===0); up.disabled=(i===STEPS.length-1);
+    try{ localStorage.setItem(KEY,String(i)); }catch(e){}
+    setTimeout(redrawAll,60);
+  }
+  up.addEventListener('click',function(){ if(i<STEPS.length-1){i++;apply();} });
+  down.addEventListener('click',function(){ if(i>0){i--;apply();} });
+  reset.addEventListener('click',function(){ i=1; apply(); });
+  apply();
+})();
+
+/* ============================================================
+   ACCORDIONS WITH PROGRESSIVE DISCLOSURE (shared)
+   Reads its structure from the DOM: every section.acc element
+   in document order, the first being the opener.
+   ============================================================ */
+var ACC=(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.acc'));
+  if(!secs.length) return {};
+  var KEY='math153-'+(document.body.getAttribute('data-section')||'x').replace('.','_')+'-progress-v1';
+  var ORDER=secs.map(function(s){ return s.getAttribute('data-acc'); });
+  var PARTS=ORDER.slice(1);
+  var map={};
+  var fill=document.getElementById('progressFill');
+  var label=document.getElementById('progressLabel');
+
+  secs.forEach(function(sec){
+    map[sec.getAttribute('data-acc')]={
+      sec:sec, head:sec.querySelector('.acc-head'),
+      panel:sec.querySelector('.acc-panel'), state:sec.querySelector('[data-state]')
+    };
+  });
+
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{done:{}}; }catch(e){ return {done:{}}; } }
+  function save(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
+  var state=load(); if(!state.done) state.done={};
+
+  function labelState(key){
+    var a=map[key]; if(!a||!a.state) return;
+    var done=!!state.done[key];
+    a.sec.setAttribute('data-done',done?'true':'false');
+    var open=a.sec.getAttribute('data-open')==='true';
+    a.state.textContent = done?'Complete':(open?'Open':'Not started');
+  }
+  function setOpen(key,open,focus){
+    var a=map[key]; if(!a) return;
+    a.sec.setAttribute('data-open',open?'true':'false');
+    a.head.setAttribute('aria-expanded',open?'true':'false');
+    if(open) a.panel.removeAttribute('hidden'); else a.panel.setAttribute('hidden','');
+    labelState(key);
+    if(open){ setTimeout(redrawAll,30); if(focus) a.head.focus(); }
+  }
+  function refresh(){
+    var n=0; PARTS.forEach(function(k){ if(state.done[k]) n++; });
+    if(fill){
+      fill.style.width=(n/PARTS.length*100)+'%';
+      fill.setAttribute('aria-valuenow',n);
+      fill.setAttribute('aria-valuemax',PARTS.length);
+    }
+    if(label) label.textContent=n+' of '+PARTS.length+' parts complete';
+    ORDER.forEach(labelState);
+  }
+  function smooth(){
+    return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';
+  }
+  function advance(from,next){
+    state.done[from]=true; save(state); refresh();
+    setOpen(from,false);
+    if(next==='done'){ refresh(); return; }
+    setOpen(next,true,true);
+    var el=document.getElementById('p-'+next);
+    if(el && el.scrollIntoView) el.scrollIntoView({behavior:smooth(),block:'start'});
+  }
+
+  ORDER.forEach(function(k,i){ if(i>0 && state.done[k]) setOpen(k,false); });
+  var started=PARTS.some(function(k){ return state.done[k]; });
+  if(started){
+    var nextUp=PARTS.filter(function(k){ return !state.done[k]; })[0];
+    setOpen(ORDER[0],false);
+    if(nextUp) setOpen(nextUp,true);
+  }
+  refresh();
+
+  ORDER.forEach(function(k){
+    map[k].head.addEventListener('click',function(){
+      setOpen(k, map[k].sec.getAttribute('data-open')!=='true');
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-next]'),function(btn){
+    btn.addEventListener('click',function(){
+      var sec=btn.closest('.acc');
+      advance(sec.getAttribute('data-acc'), btn.getAttribute('data-next'));
+    });
+  });
+  var ea=document.getElementById('expandAll'), ca=document.getElementById('collapseAll'),
+      rp=document.getElementById('resetProgress');
+  if(ea) ea.addEventListener('click',function(){ ORDER.forEach(function(k){ setOpen(k,true); }); });
+  if(ca) ca.addEventListener('click',function(){ ORDER.forEach(function(k){ setOpen(k,false); }); });
+  if(rp) rp.addEventListener('click',function(){
+    state={done:{}}; save(state);
+    ORDER.forEach(function(k,i){ setOpen(k, i===0); });
+    refresh();
+  });
+  [].forEach.call(document.querySelectorAll('#railList a[data-acc]'),function(a){
+    a.addEventListener('click',function(){ setOpen(a.getAttribute('data-acc'),true); });
+  });
+
+  /* deep links: 1-1-....html#p-multiple opens that part on arrival */
+  function fromHash(){
+    var h=location.hash.replace('#','');
+    if(!h) return;
+    var k=h.indexOf('p-')===0 ? h.slice(2) : null;
+    if(k && map[k]){
+      setOpen(k,true);
+      var el=document.getElementById('p-'+k);
+      if(el && el.scrollIntoView) el.scrollIntoView({behavior:'auto',block:'start'});
+    } else {
+      /* an id inside a collapsed panel: open whichever panel contains it */
+      var target=document.getElementById(h);
+      if(target){
+        var sec=target.closest && target.closest('section.acc');
+        if(sec){ setOpen(sec.getAttribute('data-acc'),true);
+          setTimeout(function(){ target.scrollIntoView({behavior:'auto',block:'start'}); },40); }
+      }
+    }
+  }
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
+
+  return {open:function(k){ setOpen(k,true); }};
+})();
+/* ============================================================
+   CHAPTER NAVIGATION
+   Edit this one array when a new section is published.
+   ============================================================ */
+var NAV=[
+ {n:'1.0', t:'Review of Trigonometric Functions and Their Graphs', f:'1-0-review-of-trig-functions.html', ready:true, parts:6},
+ {n:'1.1', t:'Solving Basic Trigonometric Equations',              f:'1-1-solving-basic-trig-equations.html', ready:true, parts:5},
+ {n:'1.2', t:'Review of Inverse Functions',                        f:'1-2-review-of-inverse-functions.html', ready:false},
+ {n:'1.3', t:'Inverse Trigonometric Functions and Their Graphs',   f:'1-3-inverse-trig-functions.html', ready:false},
+ {n:'1.4', t:'Solving Trig Equations Using Inverse Functions',     f:'1-4-solving-with-inverses.html', ready:false},
+ {n:'1.5', t:'Trigonometric Identities',                           f:'1-5-trigonometric-identities.html', ready:false},
+ {n:'1.6', t:'Addition and Subtraction Identities',                f:'1-6-addition-subtraction-identities.html', ready:false},
+ {n:'1.7', t:'Solving Trigonometric Equations',                    f:'1-7-solving-trig-equations.html', ready:false}
+];
+var HUB='index.html';
+
+(function(){
+  var here=document.body.getAttribute('data-section');
+  var host=document.getElementById('chapterNav');
+  if(host){
+    var html='<h2>Chapter 1</h2><ol>';
+    NAV.forEach(function(s){
+      if(s.n===here){
+        html+='<li><span class="here"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></span></li>';
+      } else if(s.ready){
+        html+='<li><a href="'+s.f+'"><span class="sn">'+s.n+'</span><span>'+s.t+'</span></a></li>';
+      } else {
+        html+='<li><span class="soon"><span class="sn">'+s.n+'</span><span>'+s.t+' \u2014 not yet published</span></span></li>';
+      }
+    });
+    html+='</ol><a class="hub" href="'+HUB+'">&#8592; Chapter contents</a>';
+    host.innerHTML=html;
+  }
+  var pn=document.getElementById('prevNext');
+  if(pn){
+    var i=-1;
+    NAV.forEach(function(s,k){ if(s.n===here) i=k; });
+    var out='';
+    var prev=null,next=null,j;
+    for(j=i-1;j>=0;j--){ if(NAV[j].ready){ prev=NAV[j]; break; } }
+    for(j=i+1;j<NAV.length;j++){ if(NAV[j].ready){ next=NAV[j]; break; } }
+    if(prev) out+='<a class="pn prev" href="'+prev.f+'"><span class="dir">&#8592; Previous</span><span class="ttl">'+prev.n+' '+prev.t+'</span></a>';
+    else out+='<a class="pn prev" href="'+HUB+'"><span class="dir">&#8592; Back</span><span class="ttl">Chapter contents</span></a>';
+    if(next) out+='<a class="pn next" href="'+next.f+'"><span class="dir">Next &#8594;</span><span class="ttl">'+next.n+' '+next.t+'</span></a>';
+    else out+='<span class="pn next disabled"><span class="dir">Next</span><span class="ttl">Not yet published</span></span>';
+    pn.innerHTML=out;
+  }
+})();
+
+/* ============================================================
+   SOLUTION FAMILY EXPLORER
+   ============================================================ */
+(function(){
+  var cv=document.getElementById('sfeCanvas'); if(!cv) return;
+  var R2=Math.sqrt(2)/2, R3=Math.sqrt(3)/2, T3=Math.sqrt(3)/3;
+  var KS={
+    sin:[{v:-1,l:'\u22121'},{v:-R3,l:'\u2212\u221A3/2'},{v:-R2,l:'\u2212\u221A2/2'},{v:-0.5,l:'\u22121/2'},
+         {v:0,l:'0'},{v:0.5,l:'1/2'},{v:R2,l:'\u221A2/2'},{v:R3,l:'\u221A3/2'},{v:1,l:'1'}],
+    tan:[{v:-Math.sqrt(3),l:'\u2212\u221A3'},{v:-1,l:'\u22121'},{v:-T3,l:'\u2212\u221A3/3'},{v:0,l:'0'},
+         {v:T3,l:'\u221A3/3'},{v:1,l:'1'},{v:Math.sqrt(3),l:'\u221A3'}]
+  };
+  KS.cos=KS.sin;
+  var fnName='sin', ki=5, B=1;
+  var kEl=document.getElementById('sfeK'), bEl=document.getElementById('sfeB');
+  var extend=document.getElementById('sfeExtend');
+
+  function ks(){ return KS[fnName]; }
+  function K(){ var a=ks(); return a[Math.min(ki,a.length-1)]; }
+  function f(x){ return fnName==='sin'?Math.sin(B*x):fnName==='cos'?Math.cos(B*x):Math.tan(B*x); }
+  function period(){ return (fnName==='tan'? PI : 2*PI)/B; }
+
+  function exact(x){
+    var m=Math.round(x/(PI/36));
+    if(Math.abs(x-m*PI/36)<1e-7) return piLabel(m,36);
+    return x.toFixed(3);
+  }
+  function solutionsIn(lo,hi){
+    var k=K().v, out=[], base=[], n;
+    if(fnName==='sin'){ var a=Math.asin(k); base=[a, PI-a]; }
+    else if(fnName==='cos'){ var c=Math.acos(k); base=[c, 2*PI-c]; }
+    else { var t=Math.atan(k); if(t<0) t+=PI; base=[t]; }
+    var step = (fnName==='tan'? PI : 2*PI);
+    for(var b=0;b<base.length;b++){
+      for(n=-4;n<=6;n++){
+        var x=(base[b]+n*step)/B;
+        if(x>=lo-1e-9 && x<hi-1e-9) out.push(x);
+      }
+    }
+    out.sort(function(p,q){return p-q;});
+    var ded=[];
+    for(var i=0;i<out.length;i++){
+      if(i===0 || Math.abs(out[i]-out[i-1])>1e-7) ded.push(out[i]);
+    }
+    return ded;
+  }
+
+  function draw(){
+    var ext=extend.checked;
+    var lo= ext? -2*PI : 0, hi= ext? 4*PI : 2*PI;
+    var f2=fit(cv), c=f2.ctx;
+    var yr = (fnName==='tan')?4:1.7;
+    var ax=new Axes(c,f2.W,f2.H,{xmin:lo,xmax:hi,ymin:-yr,ymax:yr});
+    ax.grid({xstep:PI/2,ystep:1,ylabelStep:1,showZero:true});
+    /* shade the base interval when extended */
+    if(ext){
+      c.save(); c.fillStyle=css('--accent-soft'); c.globalAlpha=.45;
+      c.fillRect(ax.X(0),ax.top,ax.X(2*PI)-ax.X(0),ax.ih); c.restore();
+      ax.label(PI,yr*0.86,'[0, 2\u03C0)',{align:'center',color:css('--accent'),size:11});
+    }
+    if(fnName==='tan'){
+      for(var a=-8;a<=12;a++){ ax.vline((PI/2+a*PI)/B,{color:css('--rule-strong'),dash:[3,4],width:1}); }
+    }
+    ax.hline(K().v,{color:css('--curve-2'),dash:[6,4],width:2});
+    ax.label(hi-0.15,K().v+0.12,'y = '+K().l,{align:'right',color:css('--curve-2'),size:11,box:true});
+    ax.curve(f,{color:css('--curve-1'),width:2.4,samples:2000});
+
+    var sols=solutionsIn(lo,hi);
+    for(var i=0;i<sols.length;i++){
+      ax.dot(sols[i],K().v,{r:5,color:css('--accent'),ring:true});
+    }
+
+    /* readouts */
+    var inSet=solutionsIn(0,2*PI);
+    document.getElementById('sfeKOut').textContent=K().l;
+    document.getElementById('sfeBOut').textContent=B;
+    var inside = (B===1?'x':B+'x');
+    document.getElementById('sfeEq').textContent=fnName+' '+inside+' = '+K().l;
+    document.getElementById('sfePer').textContent=exact(period());
+    document.getElementById('sfeCount').textContent=inSet.length;
+    var chips=document.getElementById('sfeChips');
+    if(inSet.length===0){
+      chips.innerHTML='<span class="solchip none">no solutions</span>';
+    } else {
+      chips.innerHTML=inSet.map(function(s){return '<span class="solchip">'+exact(s)+'</span>';}).join('');
+    }
+    /* general solution */
+    var P=period();
+    var basePart=inSet.filter(function(s){ return s<P-1e-9; });
+    var gen=document.getElementById('sfeGeneral');
+    if(inSet.length===0){
+      gen.textContent='No solutions: the value of k lies outside the range of this function.';
+    } else {
+      gen.innerHTML='<strong>All solutions:</strong> '+
+        basePart.map(function(s){ return 'x = '+exact(s)+' + '+exact(P)+'k'; }).join('&nbsp;&nbsp;and&nbsp;&nbsp;')+
+        ' , where k is any integer.';
+    }
+    cv.setAttribute('aria-label','Graph of y = '+fnName+' '+inside+
+      ' crossed by the horizontal line y = '+K().l+'. There are '+inSet.length+
+      ' solutions in the interval from 0 to 2 pi'+(inSet.length?': '+inSet.map(exact).join(', '):'')+'.');
+  }
+
+  document.querySelectorAll('input[name=sfeFn]').forEach(function(r){
+    r.addEventListener('change',function(){
+      fnName=this.value;
+      var max=ks().length-1;
+      kEl.max=max;
+      if(ki>max) ki=Math.floor(max/2);
+      kEl.value=ki;
+      draw();
+    });
+  });
+  kEl.addEventListener('input',function(){ ki=parseInt(kEl.value,10); draw(); });
+  bEl.addEventListener('input',function(){ B=parseInt(bEl.value,10); draw(); });
+  extend.addEventListener('change',draw);
+  register(draw);
+})();
+
+/* ============================================================
+   FIGURES
+   ============================================================ */
+function crossFig(id, fn, k, marks, opt){
+  var cv=document.getElementById(id); if(!cv) return;
+  opt=opt||{};
+  register(function(){
+    if(!cv.offsetParent) return;
+    var f=fit(cv), c=f.ctx;
+    var lo=opt.xmin===undefined?-2*PI:opt.xmin, hi=opt.xmax===undefined?4*PI:opt.xmax;
+    var ax=new Axes(c,f.W,f.H,{xmin:lo,xmax:hi,ymin:opt.ymin===undefined?-1.6:opt.ymin,
+      ymax:opt.ymax===undefined?1.6:opt.ymax});
+    ax.grid({xstep:opt.xstep||PI/2,ystep:opt.ystep||1,ylabelStep:opt.ylabelStep||1,showZero:true});
+    if(opt.shade){
+      c.save(); c.fillStyle=css('--accent-soft'); c.globalAlpha=.45;
+      c.fillRect(ax.X(opt.shade[0]),ax.top,ax.X(opt.shade[1])-ax.X(opt.shade[0]),ax.ih); c.restore();
+    }
+    ax.hline(k,{color:css('--curve-2'),dash:[6,4],width:2});
+    ax.label(hi-0.1,k+0.08,opt.klabel||('y = '+k),{align:'right',color:css('--curve-2'),size:11,box:true});
+    ax.curve(fn,{color:css('--curve-1'),width:2.4,samples:1600});
+    marks.forEach(function(m){
+      ax.dot(m[0],k,{r:5,color:css('--accent'),ring:true});
+      if(m[1]) ax.label(m[0],k+(opt.labelUp===false?-0.42:0.30),m[1],
+        {align:'center',color:css('--accent'),size:11,box:true});
+    });
+  });
+}
+crossFig('ex1Canvas',Math.cos,0.5,
+  [[PI/3,'\u03C0/3'],[5*PI/3,'5\u03C0/3'],[PI/3+2*PI,''],[5*PI/3-2*PI,''],[PI/3-2*PI,''],[5*PI/3+2*PI,'']],
+  {klabel:'y = 1/2'});
+crossFig('ex2Canvas',Math.sin,0.5,
+  [[PI/6,'\u03C0/6'],[5*PI/6,'5\u03C0/6'],[PI/6+2*PI,''],[5*PI/6+2*PI,''],[PI/6-2*PI,''],[5*PI/6-2*PI,'']],
+  {klabel:'y = 1/2'});
+crossFig('ex8Canvas',function(x){return Math.cos(2*x);},0.5,
+  [[PI/6,'\u03C0/6'],[5*PI/6,'5\u03C0/6'],[7*PI/6,'7\u03C0/6'],[11*PI/6,'11\u03C0/6']],
+  {xmin:0,xmax:2*PI,klabel:'y = 1/2'});
+
+/* tide figure */
+(function(){
+  var cv=document.getElementById('tideCanvas'); if(!cv) return;
+  function d(t){ return 4+2*Math.sin(PI/6*t); }
+  register(function(){
+    if(!cv.offsetParent) return;
+    var f=fit(cv), c=f.ctx;
+    var ax=new Axes(c,f.W,f.H,{xmin:0,xmax:12,ymin:0,ymax:7,pad:{l:42,r:16,t:16,b:34}});
+    /* custom grid in hours */
+    c.save(); c.strokeStyle=css('--grid'); c.lineWidth=1;
+    for(var t=0;t<=12;t+=1){ var gx=Math.round(ax.X(t))+0.5;
+      c.beginPath(); c.moveTo(gx,ax.top); c.lineTo(gx,ax.bottom); c.stroke(); }
+    for(var y=0;y<=7;y++){ var gy=Math.round(ax.Y(y))+0.5;
+      c.beginPath(); c.moveTo(ax.left,gy); c.lineTo(ax.right,gy); c.stroke(); }
+    c.strokeStyle=css('--axis'); c.lineWidth=1.4;
+    c.beginPath(); c.moveTo(ax.left,ax.Y(0)+0.5); c.lineTo(ax.right,ax.Y(0)+0.5); c.stroke();
+    c.fillStyle=css('--ink-faint');
+    c.font='11px '+css('--sans').split(',')[0]+', sans-serif';
+    c.textAlign='center'; c.textBaseline='top';
+    for(var t2=0;t2<=12;t2+=2) c.fillText(t2+'h',ax.X(t2),ax.bottom+5);
+    c.textAlign='right'; c.textBaseline='middle';
+    for(var y2=1;y2<=6;y2++) c.fillText(y2+'m',ax.left-6,ax.Y(y2));
+    c.restore();
+    /* clearance band */
+    c.save(); c.fillStyle=css('--moss-soft');
+    c.fillRect(ax.X(1),ax.top,ax.X(5)-ax.X(1),ax.ih); c.restore();
+    ax.hline(4,{color:css('--rule-strong'),dash:[3,4],width:1});
+    ax.label(11.8,4.08,'midline 4 m',{align:'right',color:css('--ink-faint'),size:10});
+    ax.hline(5,{color:css('--curve-2'),dash:[6,4],width:2});
+    ax.label(11.8,5.1,'5 m required',{align:'right',color:css('--curve-2'),size:11,box:true});
+    ax.curve(d,{color:css('--curve-1'),width:2.6});
+    ax.dot(1,5,{r:5,color:css('--accent'),ring:true});
+    ax.dot(5,5,{r:5,color:css('--accent'),ring:true});
+    ax.label(1,5.35,'t = 1',{align:'center',color:css('--accent'),size:11,box:true});
+    ax.label(5,5.35,'t = 5',{align:'center',color:css('--accent'),size:11,box:true});
+    ax.label(3,2.2,'clearance',{align:'center',color:css('--moss'),size:11});
+  });
+})();
+
+/* ============================================================
+   TRY IT CHECKS
+   ============================================================ */
+function setList(s){
+  return norm(s).split(',').map(function(t){return t.trim();}).filter(Boolean).sort().join('|');
+}
+(function(){
+  var inp=document.getElementById('t1Input'); if(!inp) return;
+  var v=document.getElementById('t1Verdict');
+  var want=setList('7pi/6,11pi/6');
+  document.getElementById('t1Palette').addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    inp.value+=b.getAttribute('data-ins'); inp.focus();
+  });
+  function check(){
+    var got=setList(inp.value);
+    if(got===want){ v.textContent='\u2713 Correct \u2014 both solutions, and no extras.'; v.className='verdict ok'; }
+    else if(got==='7pi/6'||got==='11pi/6'){
+      v.textContent='\u2717 That is one of them. Sine is negative in two quadrants \u2014 find the other.'; v.className='verdict no';
+    } else {
+      v.textContent='\u2717 Not yet. Isolate sin x first, then use the reference angle \u03C0/6.'; v.className='verdict no';
+    }
+  }
+  document.getElementById('t1Check').addEventListener('click',check);
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
+})();
+(function(){
+  var inp=document.getElementById('t2Input'); if(!inp) return;
+  var v=document.getElementById('t2Verdict');
+  var ok=['pi/3+pik','pi/3+kpi','pi/3+k pi','pi/3+pi k','x=pi/3+pik','x=pi/3+kpi'];
+  function check(){
+    var g=norm(inp.value).replace(/^x=/,'');
+    var hit=ok.some(function(a){ return norm(a).replace(/^x=/,'')===g; });
+    if(hit){ v.textContent='\u2713 Correct \u2014 one family, because the period is \u03C0.'; v.className='verdict ok'; }
+    else if(/2pik|2kpi/.test(g)){
+      v.textContent='\u2717 Close, but 2\u03C0k is the sine and cosine period. Tangent repeats every \u03C0.'; v.className='verdict no';
+    } else if(g==='pi/3'){
+      v.textContent='\u2717 That is one solution. The question asks for all of them \u2014 add the period.'; v.className='verdict no';
+    } else {
+      v.textContent='\u2717 Not yet. Try the form  pi/3 + pi k.'; v.className='verdict no';
+    }
+  }
+  document.getElementById('t2Check').addEventListener('click',check);
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
+})();
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+(function(){
+  var host=document.getElementById('quiz'); if(!host) return;
+  var BANK=[
+   {s:'How many solutions does sin\u2009x = 1/2 have on [0,\u20092\u03C0)?',
+    c:[['2',1],['1',0],['4',0],['Infinitely many',0]],
+    fb:'A horizontal line strictly between \u22121 and 1 cuts one period of the sine curve exactly twice. Over all real numbers there are infinitely many, but the interval was restricted to one revolution.'},
+   {s:'How many solutions does cos\u2009x = 1 have on [0,\u20092\u03C0)?',
+    c:[['1',1],['2',0],['0',0],['4',0]],
+    fb:'At an extreme value the line is tangent to the curve rather than crossing it, so it touches once per period. Only x = 0 works on this interval.'},
+   {s:'What are all solutions of tan\u2009x = 1?',
+    c:[['x = \u03C0/4 + \u03C0k',1],['x = \u03C0/4 + 2\u03C0k',0],['x = \u03C0/4 and 5\u03C0/4 only',0],['x = \u03C0/4 + \u03C0k/2',0]],
+    fb:'Tangent has period \u03C0, not 2\u03C0, so one family covers everything. Writing 2\u03C0k would miss half the solutions, including 5\u03C0/4.'},
+   {s:'The equation csc\u2009\u03B8 = \u22122 is equivalent to which of these?',
+    c:[['sin\u2009\u03B8 = \u22121/2',1],['sin\u2009\u03B8 = \u22122',0],['sin\u2009\u03B8 = 2',0],['cos\u2009\u03B8 = \u22121/2',0]],
+    fb:'Cosecant is 1/sin\u2009\u03B8, so flipping both sides gives sin\u2009\u03B8 = \u22121/2. Note that sin\u2009\u03B8 = \u22122 would have no solutions at all, since sine never leaves [\u22121,\u20091].'},
+   {s:'How many solutions does cos(3x) = 1/2 have on [0,\u20092\u03C0)?',
+    c:[['6',1],['2',0],['3',0],['4',0]],
+    fb:'The inside angle 3x sweeps three full revolutions while x makes one, and each revolution contributes two crossings: 2B = 6.'},
+   {s:'While solving cos(2x) = 1/2, at which point do you add 2\u03C0 to generate more solutions?',
+    c:[['To the inside angle 2x, before dividing by 2',1],
+       ['To x, after dividing by 2',0],
+       ['To both sides of the original equation',0],
+       ['Only at the very end, to the final answer',0]],
+    fb:'Revolutions belong to the angle the function actually sees. Add 2\u03C0 to 2x and then divide, and the solutions land \u03C0 apart in x. Adding 2\u03C0 to x instead jumps a whole revolution and skips half the solution set.'}
+  ];
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var current=[];
+  function build(){
+    current=shuffle(BANK).map(function(q){ return {s:q.s,fb:q.fb,c:shuffle(q.c)}; });
+    host.innerHTML=current.map(function(q,i){
+      return '<div class="q" data-q="'+i+'"><p class="q-stem"><span class="qnum">'+(i+1)+'.</span>'+q.s+'</p>'+
+        '<div class="choices">'+q.c.map(function(ch){
+          return '<label class="choice"><input type="radio" name="q'+i+'" value="'+ch[1]+'"><span>'+ch[0]+'</span></label>';
+        }).join('')+'</div><div class="fbslot"></div></div>';
+    }).join('');
+    document.getElementById('quizScore').innerHTML='';
+  }
+  document.getElementById('quizGrade').addEventListener('click',function(){
+    var score=0;
+    current.forEach(function(q,i){
+      var box=host.querySelector('[data-q="'+i+'"]');
+      var chosen=box.querySelector('input:checked');
+      box.querySelectorAll('.choice').forEach(function(l){
+        l.classList.remove('correct','wrong');
+        if(l.querySelector('input').value==='1') l.classList.add('correct');
+      });
+      var slot=box.querySelector('.fbslot');
+      if(!chosen){ slot.innerHTML='<div class="feedback no">Not answered. '+q.fb+'</div>'; return; }
+      if(chosen.value==='1'){ score++; slot.innerHTML='<div class="feedback ok">Correct. '+q.fb+'</div>'; }
+      else { chosen.closest('.choice').classList.add('wrong');
+        slot.innerHTML='<div class="feedback no">'+q.fb+'</div>'; }
+    });
+    var pct=Math.round(score/current.length*100);
+    var msg = pct===100?'Every one. Section 1.2 is next.'
+      : pct>=67?'Solid. Re-read the feedback where you missed, then try the exercises.'
+      : 'Worth another pass. The Solution Family Explorer in Part 1 is the fastest way to rebuild the intuition.';
+    document.getElementById('quizScore').innerHTML='<div class="score">'+score+' of '+current.length+
+      ' correct ('+pct+'%). '+msg+'</div>';
+  });
+  document.getElementById('quizReset').addEventListener('click',build);
+  build();
+})();
+
+/* details panels redraw their canvases when opened */
+document.querySelectorAll('details.step').forEach(function(d){
+  d.addEventListener('toggle',function(){ if(this.open) setTimeout(redrawAll,10); });
+});
+
+/* ============================================================
+   RESIZE + THEME
+   ============================================================ */
+var rt=null;
+window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener) mq.addEventListener('change',redrawAll);
+  else if(mq.addListener) mq.addListener(redrawAll);
+}
+redrawAll();
+
+})();
+</script>
+</body>
+</html>

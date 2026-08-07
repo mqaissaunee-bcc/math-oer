@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Instructional Graphics Prompt Builder | Brookdale Community College Mathematics</title>
+<meta name="description" content="A structured workbench for composing precise, mathematically accurate prompts that produce classroom-ready figures, diagrams, and interactive explorers for Brookdale Community College mathematics courses.">
+<style>
+/* ============================================================
+   PLOTTER — a design system built from the vocabulary of a
+   well-drawn mathematical figure: graph paper, axis ticks, and
+   three plot traces used semantically (never decoratively).
+   ============================================================ */
+:root{
+  /* Palette — named values */
+  --ink-900:#0d1526;      /* plate ink   */
+  --ink-700:#1d2b47;
+  --ink-500:#44567a;
+  --paper:#f5f8fb;        /* cool graph paper, not cream */
+  --paper-2:#e9eff6;
+  --rule:#cbd8e6;         /* grid line   */
+  --trace-1:#4b34c9;      /* violet  — primary / interactive */
+  --trace-2:#c23a2e;      /* coral   — caution / misconception */
+  --trace-3:#0b7a5e;      /* green   — verified / included */
+  --trace-1-soft:#ece8ff;
+  --trace-2-soft:#fdeceb;
+  --trace-3-soft:#e4f4ef;
+
+  /* Semantic tokens */
+  --bg:var(--paper);
+  --bg-2:var(--paper-2);
+  --surface:#ffffff;
+  --fg:var(--ink-900);
+  --fg-2:var(--ink-500);
+  --border:var(--rule);
+  --accent:var(--trace-1);
+  --accent-soft:var(--trace-1-soft);
+  --warn:var(--trace-2);
+  --warn-soft:var(--trace-2-soft);
+  --ok:var(--trace-3);
+  --ok-soft:var(--trace-3-soft);
+  --code-bg:#0d1526;
+  --code-fg:#dfe7f5;
+
+  /* Type */
+  --font-display:'IBM Plex Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius:8px;
+  --shadow:0 1px 3px rgba(13,21,38,.07), 0 6px 20px rgba(13,21,38,.05);
+  --grid-size:22px;
+}
+
+/* Dark tokens — applied by system preference unless the reader forced light */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1120;
+    --bg-2:#0f172a;
+    --surface:#141d33;
+    --fg:#e8eefb;
+    --fg-2:#9db0d0;
+    --border:#28344f;
+    --accent:#9d8cff;
+    --accent-soft:#231d4d;
+    --warn:#ff8a7d;
+    --warn-soft:#3a1e1b;
+    --ok:#4fd3a8;
+    --ok-soft:#0f3329;
+    --code-bg:#060b16;
+    --code-fg:#d8e3f7;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+/* Explicit override */
+:root[data-theme="dark"]{
+  --bg:#0b1120;
+  --bg-2:#0f172a;
+  --surface:#141d33;
+  --fg:#e8eefb;
+  --fg-2:#9db0d0;
+  --border:#28344f;
+  --accent:#9d8cff;
+  --accent-soft:#231d4d;
+  --warn:#ff8a7d;
+  --warn-soft:#3a1e1b;
+  --ok:#4fd3a8;
+  --ok-soft:#0f3329;
+  --code-bg:#060b16;
+  --code-fg:#d8e3f7;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box;}
+/* A class rule with display:flex/grid outranks the UA [hidden] rule.
+   Without this, hiding a row by setting `hidden` silently does nothing. */
+[hidden]{display:none !important;}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-.012em; color:var(--fg); margin:0;}
+p{margin:0 0 .7em;}
+a{color:var(--accent);}
+.mono{font-family:var(--font-mono);}
+
+/* Skip link */
+.skip-link{
+  position:absolute; left:-9999px; top:0; z-index:100;
+  background:var(--accent); color:#fff; padding:12px 18px; border-radius:0 0 var(--radius) 0;
+  font-weight:600;
+}
+.skip-link:focus{left:0;}
+
+/* Visible focus everywhere */
+a:focus-visible, button:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:4px;
+}
+
+/* ---------- Header: the plate ---------- */
+header.masthead{
+  background:var(--ink-900);
+  color:#eef3fb;
+  padding:18px clamp(16px,3vw,32px);
+  border-bottom:2px solid var(--accent);
+  /* signature: faint graph paper ruling across the masthead */
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:var(--grid-size) var(--grid-size);
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.masthead .eyebrow{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:#a99cff;
+}
+.masthead h1{font-size:clamp(19px,2.4vw,24px); color:#f3f7fd; margin-top:3px;}
+.masthead .version{
+  font-family:var(--font-mono); font-size:11px; border:1px solid #4b34c9;
+  background:rgba(120,96,255,.18); color:#c6bcff;
+  padding:2px 8px; border-radius:20px; margin-left:9px; vertical-align:middle;
+}
+.theme-toggle{
+  background:transparent; border:1px solid #4a5878; color:#dbe4f5;
+  font-family:var(--font-mono); font-size:12.5px;
+  padding:10px 14px; border-radius:var(--radius); cursor:pointer;
+  min-height:44px;
+}
+.theme-toggle:hover{background:rgba(255,255,255,.07);}
+
+.strapline{
+  background:var(--bg-2); border-bottom:1px solid var(--border);
+  padding:12px clamp(16px,3vw,32px); font-size:14px; color:var(--fg-2);
+}
+
+/* ---------- Quick start ---------- */
+.quickstart{
+  padding:14px clamp(16px,3vw,32px);
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.quickstart .qs-label{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--fg-2); margin-right:2px;
+}
+
+/* ---------- Layout ---------- */
+.layout{display:grid; grid-template-columns:1fr; gap:0; align-items:start;}
+@media (min-width:1000px){
+  .layout{grid-template-columns:minmax(380px,1.02fr) 1fr;}
+}
+.form-col{padding:22px clamp(16px,3vw,32px) 80px; max-width:820px; width:100%;}
+.output-col{
+  background:var(--bg-2); border-top:1px solid var(--border);
+  padding:22px clamp(16px,3vw,32px) 60px; width:100%; min-width:0;
+}
+@media (min-width:1000px){
+  .output-col{
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+    border-top:none; border-left:1px solid var(--border);
+  }
+}
+
+/* ---------- Panels: numbered like axis ticks ---------- */
+section.panel{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); padding:18px 20px; margin-bottom:18px; box-shadow:var(--shadow);
+}
+.panel-head{display:flex; align-items:center; gap:11px; margin-bottom:14px;}
+.tick{
+  font-family:var(--font-mono); font-size:12px; font-weight:600;
+  min-width:28px; height:28px; border-radius:4px;
+  background:var(--accent-soft); color:var(--accent);
+  border-left:3px solid var(--accent);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+section.panel h2{font-size:17px;}
+.panel-note{font-size:12.5px; color:var(--fg-2); margin:-6px 0 14px;}
+
+.field{margin-bottom:15px;}
+.field:last-child{margin-bottom:0;}
+.field > label, .field-label{
+  display:block; font-family:var(--font-mono); font-size:11.5px; font-weight:600;
+  color:var(--fg-2); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em;
+}
+select, input[type="text"], textarea{
+  width:100%; padding:11px 12px; border-radius:var(--radius);
+  border:1px solid var(--border); background:var(--bg); color:var(--fg);
+  font-family:var(--font-body); font-size:14.5px; min-height:44px;
+}
+textarea{min-height:70px; resize:vertical; line-height:1.5;}
+.hint{font-size:12.5px; color:var(--fg-2); margin-top:5px; font-family:var(--font-body); text-transform:none; letter-spacing:0; font-weight:400;}
+
+/* Course fact strip */
+.factstrip{
+  display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 14px;
+}
+.fact{
+  font-family:var(--font-mono); font-size:11.5px;
+  border:1px solid var(--border); background:var(--bg);
+  padding:5px 9px; border-radius:20px; color:var(--fg-2);
+}
+.fact strong{color:var(--fg); font-weight:600;}
+.fact.gened{border-color:var(--ok); background:var(--ok-soft); color:var(--ok);}
+.fact.gened strong{color:var(--ok);}
+.prereq-box{
+  border-left:3px solid var(--border); padding:8px 0 8px 12px;
+  font-size:13px; color:var(--fg-2); margin-bottom:14px;
+}
+
+/* Chips (multi-select buttons) */
+.chip-group{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{
+  border:1px solid var(--border); background:var(--bg); color:var(--fg);
+  padding:9px 13px; border-radius:20px; font-size:13.5px; cursor:pointer;
+  font-family:var(--font-body); min-height:44px; display:inline-flex; align-items:center; gap:6px;
+}
+.chip:hover{border-color:var(--accent);}
+.chip[aria-pressed="true"]{
+  background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500;
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0b1120;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0b1120;}
+}
+.chip[aria-pressed="true"]::before{content:"\2713 "; font-weight:700;}
+.chip.qs{border-style:dashed;}
+
+/* Radio card grid */
+.opt-grid{display:grid; grid-template-columns:1fr; gap:8px;}
+@media (min-width:620px){.opt-grid.two{grid-template-columns:1fr 1fr;}}
+.opt{
+  display:flex; align-items:flex-start; gap:9px;
+  border:1px solid var(--border); padding:10px 12px; border-radius:var(--radius);
+  cursor:pointer; font-size:13.5px; background:var(--bg); min-height:44px;
+}
+.opt:hover{border-color:var(--accent);}
+.opt input{margin-top:3px; flex-shrink:0; accent-color:var(--accent); width:16px; height:16px;}
+.opt input:checked ~ span strong{color:var(--accent);}
+.opt .desc{display:block; color:var(--fg-2); font-size:12.3px; margin-top:2px;}
+
+/* Checkbox list (outcomes) */
+.check-list{display:flex; flex-direction:column; gap:7px;}
+.check-item{
+  display:flex; gap:9px; align-items:flex-start;
+  border:1px solid var(--border); border-radius:var(--radius);
+  padding:10px 12px; font-size:13.5px; background:var(--bg); cursor:pointer;
+}
+.check-item:hover{border-color:var(--accent);}
+.check-item input{margin-top:3px; flex-shrink:0; accent-color:var(--accent); width:16px; height:16px;}
+
+/* Toggle rows */
+.toggle-row{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:9px 0; border-bottom:1px solid var(--border); font-size:14px; min-height:44px;
+}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-row .tr-text{flex:1;}
+.toggle-row .tr-text small{display:block; color:var(--fg-2); font-size:12.2px;}
+.switch{position:relative; width:44px; height:26px; flex-shrink:0;}
+.switch input{position:absolute; opacity:0; width:44px; height:26px; margin:0; cursor:pointer;}
+.slider{position:absolute; inset:0; background:var(--border); border-radius:26px; transition:background .18s; pointer-events:none;}
+.slider::before{content:""; position:absolute; height:20px; width:20px; left:3px; top:3px; background:var(--surface); border-radius:50%; transition:transform .18s;}
+.switch input:checked + .slider{background:var(--ok);}
+.switch input:checked + .slider::before{transform:translateX(18px);}
+.switch input:focus-visible + .slider{outline:3px solid var(--accent); outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){
+  .slider, .slider::before{transition:none;}
+}
+
+/* Model cards */
+.model-grid{display:grid; grid-template-columns:1fr; gap:9px;}
+@media (min-width:520px){.model-grid{grid-template-columns:1fr 1fr;}}
+.model-card{
+  border:1px solid var(--border); border-radius:var(--radius); padding:12px;
+  background:var(--bg); text-align:left; cursor:pointer; font-family:var(--font-body);
+  color:var(--fg); min-height:44px;
+}
+.model-card strong{display:block; font-family:var(--font-display); font-size:15px; margin-bottom:2px;}
+.model-card span{color:var(--fg-2); font-size:12.3px;}
+.model-card[aria-pressed="true"]{
+  border-color:var(--accent); background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+
+/* Details / field guide */
+details.guide{
+  border:1px solid var(--border); border-radius:var(--radius);
+  background:var(--surface); margin-bottom:18px; overflow:hidden;
+}
+details.guide > summary{
+  padding:14px 18px; cursor:pointer; font-family:var(--font-display);
+  font-size:15.5px; font-weight:600; list-style:none; display:flex; align-items:center; gap:9px; min-height:44px;
+}
+details.guide > summary::-webkit-details-marker{display:none;}
+details.guide > summary::before{content:"\25B8"; color:var(--accent); transition:transform .15s;}
+details.guide[open] > summary::before{transform:rotate(90deg);}
+@media (prefers-reduced-motion: reduce){details.guide > summary::before{transition:none;}}
+.guide-body{padding:0 18px 16px; font-size:13.8px; color:var(--fg-2); border-top:1px solid var(--border); padding-top:14px;}
+.guide-body h3{font-size:14px; margin:14px 0 5px; color:var(--fg);}
+.guide-body h3:first-child{margin-top:0;}
+.guide-body ul{margin:0 0 10px; padding-left:20px;}
+.guide-body li{margin-bottom:5px;}
+.guide-body code{font-family:var(--font-mono); font-size:12.5px; background:var(--bg-2); padding:1px 5px; border-radius:4px; color:var(--fg);}
+.callout{
+  border-left:3px solid var(--warn); background:var(--warn-soft);
+  padding:11px 14px; border-radius:0 var(--radius) var(--radius) 0;
+  font-size:13.5px; margin:12px 0; color:var(--fg);
+}
+.callout strong{color:var(--warn);}
+
+/* ---------- Output column ---------- */
+.output-col h2{font-size:18px; margin-bottom:3px;}
+.meter-wrap{margin:12px 0 14px;}
+.meter-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-family:var(--font-mono); font-size:11.5px; color:var(--fg-2);
+  text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px;
+}
+.meter{
+  height:8px; background:var(--border); border-radius:6px; overflow:hidden;
+}
+.meter-fill{height:100%; background:var(--accent); width:0%; transition:width .25s ease;}
+@media (prefers-reduced-motion: reduce){.meter-fill{transition:none;}}
+
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:0;}
+.tab{
+  background:transparent; border:1px solid transparent; border-bottom:none;
+  padding:10px 14px; font-family:var(--font-mono); font-size:12.5px;
+  color:var(--fg-2); cursor:pointer; border-radius:var(--radius) var(--radius) 0 0; min-height:44px;
+}
+.tab[aria-selected="true"]{
+  background:var(--surface); border-color:var(--border); color:var(--accent);
+  font-weight:600; margin-bottom:-1px;
+}
+.tabpanel{padding-top:14px;}
+.tabpanel[hidden]{display:none;}
+
+pre.out{
+  background:var(--code-bg); color:var(--code-fg);
+  font-family:var(--font-mono); font-size:12.6px; line-height:1.62;
+  padding:18px; border-radius:var(--radius); border:1px solid var(--border);
+  white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+  min-height:300px; max-height:none; margin:0;
+}
+
+.action-row{display:flex; gap:9px; margin-top:14px; flex-wrap:wrap;}
+.btn{
+  font-family:var(--font-mono); font-size:12.5px; padding:11px 16px;
+  border-radius:var(--radius); border:1px solid var(--border);
+  background:var(--surface); color:var(--fg); cursor:pointer; min-height:44px;
+}
+.btn:hover{border-color:var(--accent); color:var(--accent);}
+.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+.btn.primary:hover{opacity:.9; color:#fff;}
+:root[data-theme="dark"] .btn.primary{color:#0b1120;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .btn.primary{color:#0b1120;}
+}
+
+.status{
+  margin-top:10px; font-family:var(--font-mono); font-size:12px;
+  color:var(--ok); min-height:18px;
+}
+
+footer.colophon{
+  padding:22px clamp(16px,3vw,32px); border-top:1px solid var(--border);
+  font-size:12.8px; color:var(--fg-2); background:var(--bg);
+}
+footer.colophon p{margin:0 0 5px;}
+
+/* Collapsible panels (steps 5–9) */
+details.panel > summary{
+  display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none;
+  min-height:44px; flex-wrap:wrap;
+}
+details.panel > summary::-webkit-details-marker{display:none;}
+details.panel > summary .chev{
+  color:var(--accent); font-size:11px; display:inline-block; transition:transform .15s;
+}
+details.panel[open] > summary .chev{transform:rotate(90deg);}
+@media (prefers-reduced-motion: reduce){details.panel > summary .chev{transition:none;}}
+details.panel > summary h2{font-size:17px;}
+details.panel > summary .sum-line{
+  font-family:var(--font-mono); font-size:11.6px; color:var(--fg-2);
+  margin-left:auto; text-align:right;
+}
+details.panel[open] > summary .sum-line{display:none;}
+details.panel .panel-body{margin-top:14px; padding-top:14px; border-top:1px solid var(--border);}
+@media (max-width:560px){
+  details.panel > summary .sum-line{margin-left:0; text-align:left; width:100%;}
+}
+
+/* Figure type: suited group + drawer */
+.group-label{
+  display:block; font-family:var(--font-mono); font-size:11.5px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.05em; color:var(--fg-2); margin-bottom:8px;
+}
+details.more-figures{margin-top:12px;}
+details.more-figures > summary{
+  display:flex; align-items:center; gap:8px; cursor:pointer; list-style:none;
+  font-family:var(--font-mono); font-size:12.5px; color:var(--accent); min-height:44px;
+}
+details.more-figures > summary::-webkit-details-marker{display:none;}
+details.more-figures > summary::before{content:"+"; font-weight:700;}
+details.more-figures[open] > summary::before{content:"\2212";}
+details.more-figures[open] > summary{margin-bottom:10px;}
+
+@media print{
+  .masthead, .quickstart, .action-row, .theme-toggle, .tabs, .meter-wrap{display:none;}
+  .layout{display:block;}
+  .output-col{position:static; height:auto; background:#fff;}
+  pre.out{background:#fff; color:#000; border:1px solid #999;}
+  body{background:#fff; color:#000;}
+}
+
+/* ---------- v2 additions ---------- */
+.controlbar{
+  padding:12px clamp(16px,3vw,32px);
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  display:flex; flex-direction:column; gap:10px;
+}
+.cb-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.cb-row .qs-label{min-width:78px;}
+
+.share-row{
+  margin-top:22px; padding-top:16px; border-top:1px solid var(--border);
+}
+
+.check-list.defects{max-height:none;}
+.check-list.defects .check-item{font-size:13.2px;}
+
+#reviseOut{min-height:220px; margin-top:16px;}
+#panel-revise .field-label{margin-top:6px;}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <div>
+    <div class="eyebrow">Brookdale Community College · Mathematics · Faculty Tooling</div>
+    <h1>Math Instructional Graphics Prompt Builder<span class="version">v2.0</span></h1>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
+</header>
+
+<p class="strapline">Compose precise, mathematically accurate prompts for AI tools that produce classroom-ready figures, worked-example cards, and interactive explorers — grounded in the published catalog outcomes for MATH 011 through MATH 299.</p>
+
+<div class="controlbar">
+  <div class="cb-row">
+    <span class="qs-label" id="modeLabel">Mode</span>
+    <div class="chip-group" role="group" aria-labelledby="modeLabel" id="modeGroup">
+      <button type="button" class="chip" aria-pressed="true" data-mode="single">Single figure</button>
+      <button type="button" class="chip" aria-pressed="false" data-mode="set">Figure set</button>
+    </div>
+  </div>
+  <div class="cb-row">
+    <span class="qs-label" id="qsLabel">Quick start</span>
+    <div class="chip-group" role="group" aria-labelledby="qsLabel" id="presetGroup"></div>
+  </div>
+</div>
+
+<main id="main" class="layout">
+
+  <div class="form-col">
+
+    <details class="guide" id="fieldGuide">
+      <summary id="guideSummary"></summary>
+      <div class="guide-body" id="guideBody"></div>
+    </details>
+
+    <!-- 1. COURSE & CONTENT -->
+    <section class="panel" aria-labelledby="h-course">
+      <div class="panel-head"><span class="tick" aria-hidden="true">1</span><h2 id="h-course">Course &amp; content</h2></div>
+
+      <div class="field">
+        <label for="course">Course</label>
+        <select id="course"></select>
+      </div>
+
+      <div class="factstrip" id="factstrip"></div>
+      <div class="prereq-box" id="prereqBox"></div>
+
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic"></select>
+        <p class="hint">Drawn from the catalog description for the selected course.</p>
+      </div>
+
+      <div class="field" id="customTopicField" hidden>
+        <label for="customTopic">Your topic</label>
+        <input type="text" id="customTopic" placeholder="e.g., Sum and difference identities">
+      </div>
+
+      <div class="field">
+        <label for="concept">Specific concept or skill <span class="hint" style="display:inline;">optional but strongly recommended</span></label>
+        <textarea id="concept" placeholder="e.g., Why sin(A + B) is not sin A + sin B"></textarea>
+        <p class="hint">The single idea the figure must land. Narrow beats broad.</p>
+      </div>
+
+      <div class="field">
+        <label for="misconception">Misconception to confront <span class="hint" style="display:inline;">optional</span></label>
+        <input type="text" id="misconception" placeholder="e.g., Students distribute the function across addition">
+      </div>
+
+      <div class="field">
+        <label for="context">Real-world context or application <span class="hint" style="display:inline;">optional</span></label>
+        <input type="text" id="context" placeholder="e.g., Tide heights at Sandy Hook over a 24-hour cycle" list="contextIdeas">
+        <datalist id="contextIdeas"></datalist>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="lbl-outcomes">Course learning outcomes addressed</span>
+        <div class="check-list" id="outcomeList" role="group" aria-labelledby="lbl-outcomes"></div>
+        <p class="hint" id="outcomeNote"></p>
+      </div>
+
+      <div class="field">
+        <label for="audience">Audience</label>
+        <select id="audience"></select>
+      </div>
+    </section>
+
+    <!-- 2. DELIVERABLE -->
+    <section class="panel" aria-labelledby="h-deliverable">
+      <div class="panel-head"><span class="tick" aria-hidden="true">2</span><h2 id="h-deliverable">What to produce</h2></div>
+      <p class="panel-note">This choice changes the prompt more than any other. Code deliverables handle notation reliably; raster images do not.</p>
+      <div class="opt-grid" id="deliverableGroup"></div>
+    </section>
+
+    <!-- 3. FIGURE TYPE -->
+    <section class="panel" aria-labelledby="h-figure">
+      <div class="panel-head"><span class="tick" aria-hidden="true">3</span><h2 id="h-figure">Figure type</h2></div>
+      <p class="panel-note" id="figureNote" hidden>Choose every figure the set should contain. They will be generated as one coherent series.</p>
+
+      <div class="field" id="seriesField" hidden>
+        <label for="seriesIntent">What holds the set together</label>
+        <input type="text" id="seriesIntent" placeholder="e.g., The four figures for Section 1.4, in the order students meet them">
+        <p class="hint">One line describing the sequence. The prompt uses it to keep the parts consistent with one another.</p>
+      </div>
+
+      <span class="group-label" id="suitedLabel">Suited to this course</span>
+      <div class="opt-grid two" id="figureGroupSuited"></div>
+      <details class="more-figures" id="moreFigures">
+        <summary id="moreFiguresSummary">Show all other figure types</summary>
+        <div class="opt-grid two" id="figureGroupOther"></div>
+      </details>
+      <p class="hint" id="setCount" hidden></p>
+    </section>
+
+    <!-- 4. DOMAIN REQUIREMENTS -->
+    <section class="panel" aria-labelledby="h-domain">
+      <div class="panel-head"><span class="tick" aria-hidden="true">4</span><h2 id="h-domain">Mathematical requirements</h2></div>
+
+      <div class="field">
+        <span class="field-label" id="lbl-reps"></span>
+        <div class="chip-group" role="group" aria-labelledby="lbl-reps" id="repGroup"></div>
+        <p class="hint" id="repHint"></p>
+      </div>
+
+      <div id="domainFields"></div>
+
+      <div class="field">
+        <span class="field-label">Accuracy rules</span>
+        <div id="accuracyRules"></div>
+      </div>
+    </section>
+
+    <!-- 5. VISUALS -->
+    <details class="panel" id="sec-visuals">
+      <summary><span class="tick" aria-hidden="true">5</span><span class="chev" aria-hidden="true">&#9656;</span><h2 id="h-visuals">Visual direction</h2><span class="sum-line" id="sum-visuals"></span></summary>
+      <div class="panel-body">
+        <div class="field"><label for="visualStyle">Style</label><select id="visualStyle"></select></div>
+        <div class="field"><label for="tone">Tone</label><select id="tone"></select></div>
+        <div class="field"><label for="palette">Color scheme</label><select id="palette"></select></div>
+        <div class="field"><label for="density">Complexity</label><select id="density"></select></div>
+        <div class="field" id="field-imagery">
+          <span class="field-label" id="lbl-imagery">Imagery preference</span>
+          <div class="chip-group" role="group" aria-labelledby="lbl-imagery" id="imageryGroup"></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 6. LAYOUT & OUTPUT -->
+    <details class="panel" id="sec-layout">
+      <summary><span class="tick" aria-hidden="true">6</span><span class="chev" aria-hidden="true">&#9656;</span><h2 id="h-layout">Layout &amp; output</h2><span class="sum-line" id="sum-layout"></span></summary>
+      <div class="panel-body">
+        <div class="field"><label for="sizePreset">Size</label><select id="sizePreset"></select></div>
+        <div class="field" id="customSizeField" hidden>
+          <label for="customSize">Custom dimensions</label>
+          <input type="text" id="customSize" placeholder="e.g., 1400 × 900 px">
+        </div>
+        <div class="field"><label for="textAmount">Amount of text</label><select id="textAmount"></select></div>
+        <div class="field"><label for="fileFormat">File format</label><select id="fileFormat"></select></div>
+        <div class="toggle-row" id="row-transparent"><span class="tr-text">Transparent background</span><label class="switch"><input type="checkbox" id="transparentBg"><span class="slider"></span></label></div>
+        <div class="toggle-row" id="row-margins"><span class="tr-text">Include safe margins for printing</span><label class="switch"><input type="checkbox" id="safeMargins" checked><span class="slider"></span></label></div>
+      </div>
+    </details>
+
+    <!-- 7. ACCESSIBILITY & PEDAGOGY -->
+    <details class="panel" id="sec-access">
+      <summary><span class="tick" aria-hidden="true">7</span><span class="chev" aria-hidden="true">&#9656;</span><h2 id="h-access">Accessibility &amp; pedagogy</h2><span class="sum-line" id="sum-access"></span></summary>
+      <div class="panel-body"><div id="accessRules"></div></div>
+    </details>
+
+    <!-- 8. HOUSE STANDARDS -->
+    <details class="panel" id="sec-oer">
+      <summary><span class="tick" aria-hidden="true">8</span><span class="chev" aria-hidden="true">&#9656;</span><h2 id="h-oer">Department OER standards</h2><span class="sum-line" id="sum-oer"></span></summary>
+      <div class="panel-body">
+        <p class="panel-note" id="houseNote"></p>
+        <div class="toggle-row"><span class="tr-text"><strong id="houseToggleLabel"></strong><small id="houseToggleSub"></small></span><label class="switch"><input type="checkbox" id="oerStandards"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="tr-text" id="ccbyText"></span><label class="switch"><input type="checkbox" id="ccby"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="tr-text" id="prereqLockText"></span><label class="switch"><input type="checkbox" id="prereqLock" checked><span class="slider"></span></label></div>
+      </div>
+    </details>
+
+    <!-- 9. TARGET TOOL -->
+    <details class="panel" id="sec-model">
+      <summary><span class="tick" aria-hidden="true">9</span><span class="chev" aria-hidden="true">&#9656;</span><h2 id="h-model">Target tool</h2><span class="sum-line" id="sum-model"></span></summary>
+      <div class="panel-body"><div class="model-grid" id="modelGrid"></div></div>
+    </details>
+
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-col">
+    <h2>Generated prompt</h2>
+
+    <div class="meter-wrap">
+      <div class="meter-head">
+        <span>Specification detail</span>
+        <span id="meterLabel">&mdash;</span>
+      </div>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Specification detail" id="meterBar">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <p class="hint" id="meterHint"></p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Output views">
+      <button class="tab" role="tab" id="tab-prompt" aria-selected="true" aria-controls="panel-prompt" tabindex="0" type="button">Prompt</button>
+      <button class="tab" role="tab" id="tab-revise" aria-selected="false" aria-controls="panel-revise" tabindex="-1" type="button">Revision</button>
+      <button class="tab" role="tab" id="tab-check" aria-selected="false" aria-controls="panel-check" tabindex="-1" type="button">Checklist</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-prompt" aria-labelledby="tab-prompt" tabindex="0">
+      <pre class="out" id="promptOut" aria-live="polite" aria-atomic="false"></pre>
+      <div class="action-row">
+        <button class="btn primary" id="copyPrompt" type="button">Copy prompt</button>
+        <button class="btn" id="downloadTxt" type="button">Download .txt</button>
+        <button class="btn" id="downloadMd" type="button">Download .md</button>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-revise" aria-labelledby="tab-revise" tabindex="0" hidden>
+      <p class="hint">The tool returned something wrong. Mark what to fix — the correction prompt carries every constraint from your specification forward, so nothing you set gets lost in the round trip.</p>
+      <div class="field" id="whichFigureField" hidden>
+        <label for="whichFigure">Which part of the set</label>
+        <input type="text" id="whichFigure" placeholder="e.g., part 2">
+      </div>
+      <span class="field-label" id="lbl-defects">What is wrong</span>
+      <div class="check-list defects" id="defectList" role="group" aria-labelledby="lbl-defects"></div>
+      <div class="field" style="margin-top:14px;">
+        <label for="defectNotes">Anything else</label>
+        <textarea id="defectNotes" placeholder="e.g., The vertex label sits on top of the curve, and the third step skips the factoring"></textarea>
+      </div>
+      <pre class="out" id="reviseOut"></pre>
+      <div class="action-row">
+        <button class="btn primary" id="copyRevise" type="button">Copy revision prompt</button>
+        <button class="btn" id="clearDefects" type="button">Clear defects</button>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-check" aria-labelledby="tab-check" tabindex="0" hidden>
+      <pre class="out" id="checkOut"></pre>
+      <div class="action-row">
+        <button class="btn primary" id="copyCheck" type="button">Copy checklist</button>
+        <button class="btn" id="printCheck" type="button">Print</button>
+      </div>
+      <p class="hint">Use this after the tool returns something. Verify before it reaches students.</p>
+    </div>
+
+    <div class="share-row">
+      <span class="qs-label">This specification</span>
+      <div class="action-row" style="margin-top:8px;">
+        <button class="btn" id="copyLink" type="button">Copy link</button>
+        <button class="btn" id="exportJson" type="button">Export .json</button>
+        <button class="btn" id="importBtn" type="button">Import .json</button>
+        <button class="btn" id="resetForm" type="button">Reset</button>
+      </div>
+      <input type="file" id="importJson" accept="application/json,.json" hidden>
+      <p class="hint">A link carries the whole specification. Paste it to a colleague and they open exactly what you see.</p>
+    </div>
+
+    <p class="status" id="status" role="status"></p>
+  </div>
+</main>
+
+<footer class="colophon">
+  <p>Built for the <strong>Mathematics</strong> &middot; Brookdale Community College &middot; 2026</p>
+  <p>Course data harvested from the Brookdale Community College catalog (catalog.brookdalecc.edu), August 2026. Verify outcomes against the current catalog and your course outline of record before publishing student-facing material.</p>
+</footer>
+
+<script>
+var PROFILE = {"groups":["Developmental","College level","Calculus & beyond","Capstone & experiential"],"audiences":["Community college students, developmental level","Community college students, gen-ed level","Community college students, STEM transfer track","Students returning to mathematics after a long gap","Faculty (professional development or department review)"],"audienceByGroup":{"Developmental":"Community college students, developmental level","College level":"Community college students, gen-ed level","Calculus & beyond":"Community college students, STEM transfer track","Capstone & experiential":"Community college students, STEM transfer track"},"courses":[{"code":"MATH011","title":"Prealgebra, Part I","credits":"4","gened":"","group":"Developmental","prereq":"None; placement is based on scores on the college placement test","topics":["Operations with whole numbers","Operations with integers","Operations with fractions","Reading and organizing data in tables and graphs","Formulas","Practical geometry","Evaluating algebraic expressions","Absolute value","Solving simple algebraic equations","Application problems"],"clos":["Demonstrate the mathematical skills appropriate to this course.","Analyze and solve application problems.","Interpret solutions in the context of the situation."]},{"code":"MATH012","title":"Prealgebra, Part II","credits":"4","gened":"","group":"Developmental","prereq":"MATH 011","topics":["Review of integers and fractions","Decimals and real numbers","Graphing in the coordinate plane","Percents","Ratios and rates","Proportions","Measurement","Topics in geometry"],"clos":["Demonstrate the mathematical skills appropriate to this course.","Analyze and solve application problems.","Interpret solutions in the context of the situation."]},{"code":"MATH015","title":"Prealgebra","credits":"4","gened":"","group":"Developmental","prereq":"None; placement is based on scores on the college placement test","topics":["Whole numbers, fractions, decimals, and integers","Organizing data in tables and graphs","Formulas","Ratio and proportion","Percent","Practical geometry","Evaluating algebraic expressions","The rectangular coordinate system","Input/output tables","Absolute value","Measurement conversion between American and metric units","Solving simple algebraic equations"],"clos":["Demonstrate the mathematical skills appropriate to this course.","Analyze and solve application problems.","Interpret solutions in the context of the situation."]},{"code":"MATH021","title":"Introductory Algebra","credits":"4","gened":"","group":"Developmental","prereq":"MATH-015 or MATH-012, or satisfactory completion of the College's foundational studies requirement in computation","topics":["Creating and translating algebraic expressions","Solving linear equations","Inequalities","Formulas","Graphing linear functions","Writing linear functions","Solving linear systems","Quadratic equations","Rational equations","Cubic equations","Radical equations","Simplifying polynomial expressions","Simplifying radical expressions","Applications"],"clos":["Demonstrate the mathematical skills appropriate to this course.","Use algebraic variables, expressions, and equations to analyze and solve application problems.","Explain how a linear function relates to a problem situation.","Interpret solutions in the context of the situation."]},{"code":"MATH025","title":"Elementary Algebra","credits":"4","gened":"","group":"Developmental","prereq":"MATH-015 or MATH-012, or satisfactory completion of the college's foundational studies requirement in computation","topics":["Linear expressions","Quadratic expressions","Polynomial expressions","Exponential expressions","Rational expressions","Radical expressions","Factoring","Linear equations","Quadratic equations","Rational equations","Radical equations","Linear inequalities","Linear systems","Graphing linear equations","Graphing quadratic equations","Problem solving across representations","Graphing calculator use"],"clos":["Demonstrate the mathematical skills appropriate to this course.","Use math skills necessary for college level algebra courses.","Use algebraic variables, expressions, and equations to analyze and solve application problems.","Interpret problem solutions in the context of the situation."]},{"code":"MATH131","title":"Statistics","credits":"4","gened":"Mathematics (M)","group":"College level","prereq":"MATH-021 or MATH-025, or satisfactory completion of the College's foundational studies requirement in algebra","topics":["Graphical representations of data","Measures of central tendency","Measures of position and variation","Basic probability concepts","The binomial distribution","The normal distribution","The Central Limit Theorem","Confidence intervals","Hypothesis testing","Chi-square tests","Linear correlation","Linear regression","Statistical software"],"clos":["Demonstrate the mathematical/statistical skills appropriate to this course. (M)","Analyze and solve real world problems using statistical concepts, theories and skills. (M)","Communicate solutions to problems using appropriate statistical language and tools. (M)","Use statistical software and calculators to explore concepts and/or solve problems. (M)"]},{"code":"MATH132","title":"Intro to Data Science & Applied Stats","credits":"4","gened":"","group":"College level","prereq":"Not listed in the catalog entry","topics":["Overview of data science and current trends","History of R and installing R","Introduction to R programming","Data visualization with numerical data","Data visualization with categorical data","Data transformation","Importing data","Variation and missing values","Covariation and patterns","Models","Linear regression with a single predictor","Linear regression with multiple predictors","Confidence intervals","Hypothesis testing","Inference for a single mean or proportion","Comparing paired means and proportions","ANOVA","Machine learning"],"clos":[]},{"code":"MATH136","title":"Mathematics for the Liberal Arts","credits":"3","gened":"","group":"College level","prereq":"MATH-021 or MATH-025, or satisfactory completion of the college's foundational studies requirement in algebra","topics":["Sets","Logic","Probability","Numeration systems","Geometry","Consumer mathematics","Graph theory"],"clos":["Demonstrate the mathematical skills appropriate to this course, based on the topics covered. (M)","Analyze and solve application problems. (M)","Explain how mathematical knowledge can be used in an applied situation and interpret solutions in the context of the situation. (M)","Examine the diverse mathematical underpinnings of various real-world situations. (M)","Use technology to solve problems. (M)"]},{"code":"MATH145","title":"Algebraic Modeling","credits":"4","gened":"Mathematics (M)","group":"College level","prereq":"MATH-021 or MATH-022 or MATH-025, or satisfactory completion of the College's foundational studies requirement in algebra","topics":["Functions and their properties","Function notation","Linear models","Exponential models","Logarithmic models","Quadratic models","Rational models","Radical models","Connecting graphical, numerical, verbal, and algebraic views","Graphing calculator use"],"clos":["Identify and distinguish among the following functions: linear, exponential, quadratic, rational, and radical by interpreting graphical, symbolic, numerical and/or verbal representations. (M)","Demonstrate the mathematical skills appropriate to this course. (M)","Use the appropriate function model to analyze and solve application problems. (M)","Use technology to understand concepts and to explore and solve problems. (M)","Explain how a function model relates to an applied situation and interpret problem solutions in the context of the situation. (M)"]},{"code":"MATH151","title":"Intermediate Algebra","credits":"4","gened":"Mathematics (M)","group":"College level","prereq":"MATH-022 or MATH-025, or satisfactory completion of the college's foundational studies requirement in algebra","topics":["Equations","Inequalities","Linear systems in two variables","Linear systems in three variables","Complex numbers","Linear functions","Exponential functions","Logarithmic functions","Quadratic functions","Polynomial functions","Rational functions","Radical functions","Right triangle trigonometry","Graphing calculator use"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)"]},{"code":"MATH152","title":"College Algebra & Trigonometry","credits":"4","gened":"Mathematics (M)","group":"College level","prereq":"A grade of “C” or higher in MATH-151 or equivalent","topics":["Functions and function notation","Rate of change","Linear functions","Quadratic functions","Power functions","Polynomial functions","Transformations of functions","Right triangle trigonometry review","Graphing trigonometric functions","Trigonometric functions through the unit circle","Basic trigonometric identities","Applications leading to sinusoidal graphs","Inverse trigonometric functions","Graphing calculator use"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)","Identify characteristics of and distinguish among the following functions: linear, quadratic, polynomial, and the six trigonometric by interpreting verbal, graphical, numerical, and symbolic representations. (M)","Use the appropriate function model to analyze and solve application problems. (M)","Interpret solutions in the context of the problem. (M)","Use a graphing calculator to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH153","title":"Pre-Calculus Mathematics","credits":"4","gened":"Mathematics (M)","group":"College level","prereq":"A grade of “C” or higher in MATH-152 or equivalent","topics":["Creating functions from a problem situation","Optimization problems","Trigonometric identities as rewriting tools","Rational functions","Exponential functions","Logarithmic functions","Regression analysis on data sets","Exponential and power regression","Parametric equations","Circles defined parametrically","Conic sections","Piecewise functions","Graphing calculator use"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)","Identify and distinguish among the following functions: linear, exponential, logarithmic, quadratic, power, polynomial, rational, piecewise, and trigonometric and their transformations and inverses by interpreting verbal, graphical, numerical, and symbolic representations. (M)","Use the appropriate function model to analyze and solve application problems. (M)","Interpret solutions in the context of the problem. (M)","Use a graphing calculator to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH156","title":"Mathematics for Management and the Social Sciences","credits":"3","gened":"Mathematics (M)","group":"College level","prereq":"A grade of C or higher in MATH-145 or MATH-151","topics":["Functions and their graphs","Polynomial functions","Rational functions","Exponential functions","Logarithmic functions","Systems of linear equations","Matrix algebra","Linear programming — graphical solution","Linear programming — simplex method","Mathematics of finance","Applications in management, life, and social sciences","Computer software"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)","Identify and distinguish the properties and graphs of the following functions: linear, quadratic, power, polynomial, rational, exponential, and logarithmic. (M)","Analyze and solve business application problems. (M)","Write and interpret solutions using vocabulary consistent with business applications. (M)","Use computer software to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH171","title":"Calculus I","credits":"4","gened":"Mathematics (M)","group":"Calculus & beyond","prereq":"A grade of “C” or higher in MATH-153 or equivalent","topics":["Limits","Continuity","Derivatives","Applications of the derivative","Integrals","The Fundamental Theorems","Algebraic functions","Trigonometric functions","Inverse trigonometric functions","Exponential functions","Logarithmic functions","Computer software"],"clos":["Demonstrate the algebraic and calculus skills related to limit, continuity, the derivative, and the definite integral. (M)","Understand and explain the concepts of limit, continuity, the derivative, and the definite integral. (M)","Use calculus to solve application problems. (M)","Explain the analysis and solution of application problems. (M)","Use computer software to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH172","title":"Calculus II","credits":"4","gened":"Mathematics (M)","group":"Calculus & beyond","prereq":"A grade of “C” or higher in MATH-171","topics":["Area using the definite integral","Volume using the definite integral","Arc length","Average value","Techniques of integration","Substitution","Integration by parts","Approximate integration and error formulas","Infinite sequences","Infinite series","Power series","Taylor series"],"clos":[]},{"code":"MATH176","title":"Calculus With Business Applications","credits":"4","gened":"Mathematics (M)","group":"Calculus & beyond","prereq":"A grade of “C” or higher in MATH-156","topics":["Functions and their graphs","Constructing mathematical models","The derivative","Applications of the derivative","The integral","Applications of the integral","Exponential functions","Logarithmic functions","Business and economics applications","Life sciences applications","Computer software"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)","Apply the concepts, techniques and tools of calculus to the solutions of application problems in the fields of business and economics. (M)","Use language consistent with current business and economic practices to interpret and report solutions in the context of the problem. (M)","Use computer software to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH226","title":"Discrete Mathematics","credits":"4","gened":"","group":"Calculus & beyond","prereq":"A grade of “C” or higher in MATH-172","topics":["Sets","Logic","Methods of proof","Functions","Number theory","Counting techniques","Discrete probability","Graphs","Trees","Relations","Boolean functions","Applications in computer science"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)","Model and solve application problems appropriate to this course. (M)","Construct a logical proof. (M)"]},{"code":"MATH273","title":"Calculus III","credits":"4","gened":"Mathematics (M)","group":"Calculus & beyond","prereq":"A grade of “C” or higher in MATH-172","topics":["Polar equations","Vectors","Vector-valued functions","Surfaces in space","Functions of several variables","Partial derivatives","Multiple integrals","Topics from vector analysis","Applications"],"clos":["Demonstrate the mathematical skills related to polar coordinates, vectors, vector-valued functions, and functions of two variables. (M)","Extend the skills of single-variable calculus to multi-dimensional functions. (M)","Analyze and solve application problems related to vectors and to multi-dimensional calculus. (M)","Explain the analysis and solution of application problems. (M)","Use computer software to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH274","title":"Elementary Differential Equations","credits":"4","gened":"Mathematics (M)","group":"Calculus & beyond","prereq":"MATH-273 (prerequisite or corequisite)","topics":["First-order differential equations","Higher-order differential equations","Growth and decay models","Chemical reaction models","Motion of a body","Spring-mass systems","Electric circuits","Qualitative analysis and slope fields","Numerical methods","Systems of differential equations"],"clos":["Use algebra and calculus skills to solve ordinary differential equations. (M)","Use the appropriate differential equation to model, analyze and solve application problems. (M)","Explain the analysis and solution of application problems. (M)","Use computer software to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH285","title":"Linear Algebra","credits":"3","gened":"Mathematics (M)","group":"Calculus & beyond","prereq":"A grade of “C” or higher in MATH-171","topics":["Systems of linear equations","Matrices","Determinants","Vector spaces","Linear transformations","Eigenvalues and eigenvectors","Diagonalizing a square matrix","Markov chains","The least squares fit problem","Polynomial interpolation"],"clos":["Demonstrate the mathematical skills appropriate to this course. (M)","Prove properties and theorems. (M)","Use computer software to understand concepts and to explore and solve problems. (M)"]},{"code":"MATH295","title":"Special Project - Mathematics","credits":"1–3","gened":"","group":"Capstone & experiential","prereq":"A grade of “C” or better in MATH-172","topics":["Student-selected advanced topic","Fractal geometry","Statistics and probability theory","Abstract algebra","Independent study design"],"clos":[]},{"code":"MATH299","title":"Mathematics Internship","credits":"1–4","gened":"","group":"Capstone & experiential","prereq":"12 credits in college level mathematics and matriculation as a STEM major, permission of instructor and Career Services","topics":["Applying mathematics in the workplace","Data science practice","Professional communication","Service learning component","Career readiness"],"clos":[]}],"representations":{"label":"Representations to include","hint":"Brookdale math course descriptions call for problems approached graphically, numerically, verbally, and algebraically. Selecting two or more asks the model to connect them explicitly.","options":["Graphical","Numerical","Verbal","Algebraic"],"defaults":["Graphical","Algebraic"],"promptLabel":"Representations to include","multiNote":"Show explicitly how these representations correspond to one another."},"domainFields":[{"id":"angleMeasure","label":"Angle measure","promptLabel":"Angle measure","options":["Not applicable","Radians only","Degrees only","Both, with the conversion shown"],"skipValue":"Not applicable","suffix":"Do not mix systems without labeling.","onlyForCourses":["MATH151","MATH152","MATH153","MATH171","MATH172","MATH273","MATH274"]},{"id":"notation","label":"Notation handling","promptLabel":"Notation","options":["MathML — accessible, screen-reader ready","LaTeX / TeX source","Unicode plain text (π, √, ²)","Typeset inside the image","Let the tool decide"]},{"id":"valueStyle","label":"Numerical values","promptLabel":"Numerical values","options":["Exact values (π/6, √2, fractions)","Exact values, with decimal approximations alongside","Decimal approximations, stated precision","No specific numbers — qualitative figure"]},{"id":"technology","label":"Technology depicted","promptLabel":"Technology depicted","options":["None","TI-84 Plus CE screen","TI-83/84 Plus (monochrome) screen","Desmos-style graphing interface","GeoGebra construction","Spreadsheet","R / RStudio output","Generic statistics software output"],"skipValue":"None","suffix":"Screens and keystrokes must match the real device or software.","hint":"Several Brookdale courses require a department-specified graphing calculator; MATH 131, 132, 156, and 171–176 use computer software in class."}],"accuracyRules":[{"id":"m1","label":"Verify every computed value before rendering","sub":"Check that stated answers actually follow from the stated steps","default":true,"text":"Verify every computed value before rendering; the stated answer must actually follow from the stated steps."},{"id":"m6","label":"Carry units through applied problems","sub":"Including in the final answer","default":false,"text":"Carry units through every step of applied work, including the final answer."},{"id":"m7","label":"No decorative mathematics","sub":"Every symbol shown must be meaningful","default":true,"text":"Include no decorative mathematics. Every symbol that appears must be meaningful and correct."},{"id":"m8","label":"Match OpenStax notation conventions","sub":"Keeps figures consistent with the OER text","default":false,"text":"Match the notation conventions of OpenStax Precalculus 2e."},{"id":"m2","label":"Label axes with variable, units, and scale","sub":"Including the origin and even tick spacing","default":true,"text":"Label both axes with the variable name, units where they exist, and an even, honest scale. Mark the origin."},{"id":"m3","label":"Mark intercepts, asymptotes, and key points","sub":"Called out with coordinates, not left implicit","default":true,"text":"Explicitly mark intercepts, asymptotes, and other key points, with coordinates."},{"id":"m4","label":"Draw to scale; do not distort for looks","sub":"Curve shape must match the equation","default":true,"text":"Draw to scale. Curve shape must match the equation — no distortion for visual appeal."},{"id":"m5","label":"State domain and range","sub":"Where a function is displayed","default":false,"text":"State the domain and range of any function shown."}],"accessRules":[{"id":"a1","label":"Alt text that states the mathematics","sub":"Describes the relationship, not the appearance","default":true,"text":"Supply alt text that states the mathematical relationship rather than the appearance (for example, \"a decreasing exponential approaching y = 0 from above\", not \"a blue curve\")."},{"id":"a2","label":"Color-blind-safe palette","sub":"","default":true,"text":"Use a color-blind-safe palette."},{"id":"a3","label":"Never encode meaning in color alone","sub":"Pair with dash pattern, shape, or direct label","default":true,"text":"Never encode meaning in color alone; pair every color distinction with a dash pattern, shape, or direct label placed at the element."},{"id":"a4","label":"Legible when projected from the back row","sub":"","default":true,"text":"Keep all type legible when projected and viewed from the back of a classroom."},{"id":"a5","label":"Survives grayscale printing","sub":"","default":true,"text":"Ensure the figure still reads correctly when printed in grayscale."},{"id":"a6","label":"Clear visual hierarchy","sub":"One dominant element, everything else subordinate","default":true,"text":"Maintain a clear visual hierarchy: one dominant element, everything else subordinate to it."},{"id":"a7","label":"Tiered scaffolding hints","sub":"Nudge, then strategy, then full explanation","default":false,"text":"Include tiered scaffolding hints — a nudge, then a strategy, then a full explanation — revealed progressively rather than all at once."},{"id":"a8","label":"Include a \"how to read this figure\" note","sub":"","default":false,"text":"Include a short \"how to read this figure\" note."},{"id":"a9","label":"Include a caption with attribution","sub":"","default":false,"text":"Include a caption with source attribution."}],"houseStandards":{"label":"Department OER standards","note":"Appends the technical requirements used across the department's open educational resources. Turn this on for anything destined for Canvas or GitHub Pages.","toggleLabel":"Apply OER technical standards","toggleSub":"Single-file, no CDN, CSP-safe, WCAG 2.1 AA, MathML, IBM Plex, dark mode, under 200 KB","heading":"DEPARTMENT OER TECHNICAL STANDARDS","rules":["Single self-contained file. No CDN links, no external scripts, no external fonts — it must work offline.","Content Security Policy safe: bind all events with addEventListener; no inline onclick or similar attributes; no eval and no Function constructor.","WCAG 2.1 AA: semantic landmarks, skip link, visible focus, 44 px minimum tap targets, 4.5:1 text contrast, keyboard reachable throughout.","Typeset mathematics in MathML.","IBM Plex typography with system fallbacks.","Support dark mode via prefers-color-scheme, using CSS custom properties for all colors.","Responsive with no horizontal scroll; must embed cleanly in a Canvas LMS iframe and deploy to GitHub Pages.","Keep the file under roughly 200 KB.","Honor prefers-reduced-motion."],"checklistItems":["Single file, no external requests — confirmed offline","No inline event handlers, no eval, no Function constructor","Keyboard reachable, visible focus, 44 px tap targets","Dark mode renders correctly","No horizontal scroll at 360 px width","File size under 200 KB"]},"licensing":{"toggleLabel":"Attribute to OpenStax Precalculus 2e under CC BY 4.0","toggleSub":"Required when adapting OpenStax content","heading":"LICENSING","rules":["This figure adapts material from OpenStax Precalculus 2e (Jay Abramson et al.), licensed CC BY 4.0.","Include the attribution in the caption or a credits line.","Do not reproduce figures or text from any commercially licensed textbook."],"checklistItem":"CC BY 4.0 attribution to OpenStax Precalculus 2e present in the caption"},"prereqLock":{"label":"Stay within stated prerequisites","sub":"Do not use notation or ideas from later courses","default":true,"text":"Stay within the prerequisites above. Do not use notation, vocabulary, or techniques from later courses.","checklistItem":"Nothing appears that is beyond the stated prerequisites"},"contexts":["Tide heights at Sandy Hook over a 24-hour cycle","Ferris wheel height at the Point Pleasant boardwalk","Daylight hours in Lincroft across a calendar year","Garden State Parkway toll revenue by month","Cooling of a coffee cup in a campus cafeteria","Population growth in Monmouth County","Loan amortization for a used car","Dosage decay of a medication in the bloodstream","Beach erosion measured after a nor'easter","Solar panel output across a day","Bacteria growth in a lab culture","Projectile motion of a baseball","Wheelchair ramp slope and ADA compliance","Cell phone plan cost comparison","Sound intensity and the decibel scale"],"visualStyles":["Textbook figure — clean, editorial","Minimal line art","Technical schematic","Hand-drawn / whiteboard sketch","Flat vector illustration","Infographic with data visualization","Isometric 3D","Blueprint / drafting","Photorealistic scene with overlaid figure"],"tones":["Clear and neutral","Friendly and encouraging","Precise and formal","Playful / high engagement","Calm and uncluttered"],"palettes":["Restrained academic (one ink, one accent)","Graph-paper blues and violet","High-contrast black and white","Warm and approachable (terracotta, sand, sage)","Cool and analytical (slate, charcoal, white)","Okabe–Ito color-blind-safe set","Grayscale only","Match Brookdale institutional colors","Let the tool choose"],"densities":["Minimal — one idea, nothing else","Moderate — balanced detail","Rich — comprehensive reference"],"imagery":["Labeled diagrams only","Diagrams plus icons","Illustrations of people in context","Abstract shapes","Type only"],"sizes":["Slide — 16:9 (1920 × 1080)","Slide — 4:3 (1024 × 768)","US Letter — 8.5 × 11 in (portrait)","US Letter — 11 × 8.5 in (landscape)","Half sheet — 8.5 × 5.5 in","Poster — 18 × 24 in","Poster — 24 × 36 in","Square — 1080 × 1080","Inline figure — fits a text column (about 700 px wide)","Responsive — fluid width","Custom"],"textAmounts":["Minimal — title and key labels only","Moderate — short caption per element","Full — self-contained, works without a lecture"],"fileFormats":["SVG — scalable, editable, accessible","Single-file HTML","PNG — screen and slides","PDF — print","Let the tool recommend"],"models":[{"id":"Claude","name":"Claude","note":"Strong at SVG, HTML, and code figures"},{"id":"ChatGPT","name":"ChatGPT","note":"Conversational; DALL·E for raster"},{"id":"Gemini","name":"Gemini","note":"Multimodal; Google Slides export"},{"id":"Generic","name":"Any tool","note":"Plain specification, no wrapper"}],"defects":[{"id":"d3","label":"Notation garbled (exponents, radicals, fractions)","text":"The notation is malformed. Rebuild every expression so exponents, radicals, fractions, subscripts, and parentheses are correct and well formed."},{"id":"d4","label":"A computed value is wrong","text":"At least one numerical value is incorrect. Recompute every value from scratch and correct it."},{"id":"d6","label":"Angle measure mixed or wrong","text":"Angle measures are inconsistent or in the wrong system. Use the angle measure specified below throughout, and label it."},{"id":"d11","label":"Content beyond the stated prerequisites","text":"Notation or techniques appear that are beyond the stated prerequisites. Replace them with the equivalent at the correct level."},{"id":"d9","label":"Color is the only distinction between elements","text":"Elements are distinguished by color alone. Add dash patterns, shapes, or direct labels so it reads without color."},{"id":"d10","label":"Alt text missing or describes appearance only","text":"The alt text is missing or describes appearance instead of the mathematical relationship. Rewrite it to state what is asserted mathematically."},{"id":"d12","label":"Wrong dimensions or length","text":"The output does not match the requested size. Reproduce it at the size specified below."},{"id":"d14","label":"Too much content crammed in","text":"It is overloaded. Cut secondary content and let the primary idea dominate."},{"id":"g1","label":"Axis scale uneven, unlabeled, or missing units","text":"The axes are mislabeled: scale is uneven, units are missing, or the origin is not marked. Redraw with an even, honest scale and complete labels."},{"id":"g2","label":"Curve shape does not match the equation","text":"The curve drawn does not match the stated equation. Re-derive the shape — intercepts, asymptotes, symmetry, end behavior — and redraw."},{"id":"g3","label":"Decorative or meaningless symbols present","text":"Remove all decorative mathematics. Every symbol that appears must be meaningful and correct."},{"id":"g4","label":"Labels overlap or are unreadable","text":"Labels collide or are cut off. Reposition them with adequate spacing and leader lines where needed."},{"id":"g5","label":"Type too small when projected","text":"Type is too small to read when projected. Increase type sizes and reduce label density."}],"checklist":{"domainHeading":"Mathematics","domain":["Every numerical value recomputed independently and confirmed","Notation is well formed — exponents, radicals, fractions, parentheses all correct","No invented symbols and no decorative mathematics","Curve or figure shape genuinely matches the stated relationship","Axes labeled with variable, units, and even scale; origin marked","Intercepts, asymptotes, and key points labeled with coordinates"],"accessibility":["Meaning survives without color — patterns or direct labels present","Text contrast meets 4.5:1","Legible when projected and when printed in grayscale"],"publication":["No content reproduced from a commercially licensed textbook","Reviewed by a second faculty member before student release"],"pedagogyHeading":"Pedagogy","pedagogy":["The figure lands the intended concept without a lecture attached"],"set":["One type scale across every figure","Axis conventions identical throughout — ticks, arrowheads, gridlines, label placement","Variable naming consistent across all figures","Each color means the same thing in every figure","The figures read in the intended order"]},"profile":{"id":"math","version":"2.0","department":"Mathematics","institution":"Brookdale Community College","eyebrow":"Brookdale Community College · Mathematics · Faculty Tooling","domainNoun":"mathematics","domainAdjective":"mathematical","catalogSource":"Course data harvested from the Brookdale Community College catalog (catalog.brookdalecc.edu), August 2026. Verify outcomes against the current catalog and your course outline of record before publishing student-facing material.","sourceWork":"OpenStax Precalculus 2e (Jay Abramson et al.)","sourceLicense":"CC BY 4.0","year":"2026","generator":"graphics","title":"Math Instructional Graphics Prompt Builder","strapline":"Compose precise, mathematically accurate prompts for AI tools that produce classroom-ready figures, worked-example cards, and interactive explorers — grounded in the published catalog outcomes for MATH 011 through MATH 299.","description":"A structured workbench for composing precise, mathematically accurate prompts that produce classroom-ready figures, diagrams, and interactive explorers for Brookdale Community College mathematics courses."},"layoutOptions":{"transparent":true,"margins":true,"imagery":true},"artifact":{"noun":"figure","plural":"figures","typeLabel":"Figure type","modeSingle":"Single figure","modeSet":"Figure set","setNote":"Choose every figure the set should contain. They will be generated as one coherent series.","seriesLabel":"What holds the set together","seriesPlaceholder":"e.g., The four figures for Section 1.4, in the order students meet them","conceptHint":"The single idea the figure must land. Narrow beats broad.","roleSingle":"an instructional figure","roleSet":"a set of instructional figures","produceNote":"Return the complete code in one block per figure, ready to save and open. After the code, list any values you computed so the instructor can check them.","produceNoteFlat":"Return the finished figure. After that, list any values you computed so the instructor can check them, and supply the alt text as plain text.","setContract":["One type scale across the whole set: identical sizes for titles, axis labels, annotations, and captions.","Identical axis conventions throughout: same tick style, arrowheads, gridline weight, and label placement.","Identical notation and variable naming across all figures. If x is the independent variable in one, it is in all.","Decide these shared conventions once, before drawing anything, and state them at the top of your response."],"setChecklist":["One type scale across every figure","Axis conventions identical throughout — ticks, arrowheads, gridlines, label placement","Variable naming consistent across all figures","Each color means the same thing in every figure","The figures read in the intended order"]},"fieldGuide":{"summary":"Read first: how AI tools fail at mathematics","intro":"Image-generation models draw <em>pictures of<\/em> mathematics rather than mathematics itself. They are unreliable in specific, predictable ways. Knowing them changes what you ask for.","sections":[{"heading":"The five recurring failures","items":["<strong>Garbled notation.<\/strong> Raster image models routinely produce malformed exponents, mismatched parentheses, invented symbols, and nonsense subscripts. The more equation text you request inside an image, the worse this gets.","<strong>Wrong curve behavior.<\/strong> Exponentials drawn with inflection points, asymptotes crossed, parabolas that are not symmetric, sine waves with drifting amplitude.","<strong>Unlabeled or dishonest axes.<\/strong> Missing scale, uneven tick spacing, an origin that is not where the axes cross.","<strong>Arithmetic invented on the spot.<\/strong> Values in a table that do not satisfy the stated function; a worked example whose steps do not reach the stated answer.","<strong>Decorative math.<\/strong> Background symbols with no meaning — which students read as content."]},{"heading":"Always verify before you publish","items":["Recompute every numerical value the figure asserts.","Check that curves match the equations shown — intercepts, asymptotes, end behavior, symmetry.","Confirm the angle measure is what you asked for. Radian and degree confusion is the most common trigonometry defect.","Read the alt text aloud. If it does not convey the mathematical claim without the picture, rewrite it.","When something is wrong, use the Revision tab rather than retyping a fresh request — it carries every constraint forward."]},{"heading":"Accessibility notes specific to mathematics","items":["Alt text should state the mathematical relationship, not the appearance: “a decreasing exponential approaching y = 0 from above” beats “a blue curve.”","Distinguish multiple curves by dash pattern <em>and<\/em> a direct label at the curve, never by color alone.","For anything destined for Canvas or an OER, request <code>MathML<\/code> rather than an image of an equation — it is the only form screen readers and braille displays can speak and render properly.","Figures should survive grayscale printing and projection from the back of a room."]},{"heading":"Licensing","items":["AI-generated figures are generally not eligible for copyright protection in the U.S., but any source material you feed in still carries its own license. If you adapt an OpenStax figure, keep the CC BY 4.0 attribution.","Never ask a model to reproduce a figure from a commercial textbook."]}],"callout":"<strong>The single most useful habit:<\/strong> if the figure contains real notation, ask for <em>SVG or HTML code<\/em>, not a raster image. Code-generating models handle typeset mathematics far more reliably than image models, and the result is scalable, editable, screen-reader accessible, and version-controllable. Set the deliverable in Step 2 accordingly."},"figures":[{"name":"Function graph","desc":"A plotted curve with labeled features."},{"name":"Anatomy of a graph","desc":"One curve, exhaustively annotated: intercepts, asymptotes, extrema, end behavior."},{"name":"Transformation sequence","desc":"A parent function shifted, stretched, and reflected in stages."},{"name":"Piecewise function display","desc":"Separate rules over separate domains, with endpoint behavior marked."},{"name":"Unit circle / reference angles","desc":"Angles, coordinates, and exact values around the circle."},{"name":"Conic section diagram","desc":"Foci, directrices, axes, and eccentricity marked on the curve."},{"name":"Number line or interval diagram","desc":"Solution sets, inequalities, or interval notation made visible."},{"name":"Worked example walkthrough","desc":"Numbered steps from problem to answer, each justified."},{"name":"Error analysis","desc":"Correct and incorrect work side by side, with the break point marked.","wants":["misconception"]},{"name":"Formula anatomy","desc":"One equation with every part labeled and explained."},{"name":"Concept map","desc":"Ideas connected by labeled relationships."},{"name":"Graph / network diagram","desc":"Vertices and edges as the mathematical object under study — not a concept map."},{"name":"Venn diagram","desc":"Overlap and intersection among sets, with every region labeled."},{"name":"Decision flowchart","desc":"Which method to use, and when — branching on the problem's features."},{"name":"Comparison chart","desc":"Function families or methods contrasted in a matrix."},{"name":"Labeled geometric figure","desc":"Triangles, circles, or solids with sides, angles, and constructions marked."},{"name":"Statistical plot","desc":"Histogram, boxplot, scatterplot, or distribution curve."},{"name":"Probability tree or two-way table","desc":"Outcomes, branches, and computed probabilities."},{"name":"Algebra tile / area model","desc":"Tiles and rectangles for products, factoring, and completing the square."},{"name":"Riemann rectangles / accumulation model","desc":"Rectangles, shells, or slices approximating an accumulating quantity."},{"name":"Sequence / series convergence","desc":"Terms, partial sums, and behavior in the limit."},{"name":"Slope / direction field","desc":"A field of tangent segments showing solution behavior without solving."},{"name":"Vector / 3D diagram","desc":"Vectors, surfaces, or regions in space."},{"name":"Matrix or tableau","desc":"Structured arrays, row operations, or simplex tableaus."},{"name":"Proof structure map","desc":"Given, goal, and the logical chain between them."},{"name":"Calculator screen walkthrough","desc":"Keystrokes and the resulting screens, in sequence."},{"name":"Real-world modeling scene","desc":"A situation illustrated, with the mathematics overlaid on it.","wants":["context"]},{"name":"Reference poster","desc":"A dense at-a-glance wall chart of formulas or procedures."},{"name":"Visual analogy","desc":"An abstract idea mapped onto something students already know.","wants":["context"]}],"suited":{"MATH011":["Worked example walkthrough","Error analysis","Number line or interval diagram","Algebra tile / area model","Labeled geometric figure","Real-world modeling scene","Visual analogy"],"MATH012":["Worked example walkthrough","Error analysis","Number line or interval diagram","Function graph","Labeled geometric figure","Comparison chart","Real-world modeling scene","Visual analogy"],"MATH015":["Worked example walkthrough","Error analysis","Number line or interval diagram","Algebra tile / area model","Function graph","Labeled geometric figure","Real-world modeling scene","Visual analogy"],"MATH021":["Function graph","Worked example walkthrough","Error analysis","Algebra tile / area model","Number line or interval diagram","Formula anatomy","Decision flowchart","Real-world modeling scene"],"MATH025":["Function graph","Worked example walkthrough","Error analysis","Algebra tile / area model","Number line or interval diagram","Decision flowchart","Calculator screen walkthrough","Comparison chart"],"MATH131":["Statistical plot","Probability tree or two-way table","Worked example walkthrough","Decision flowchart","Comparison chart","Calculator screen walkthrough","Error analysis","Real-world modeling scene"],"MATH132":["Statistical plot","Comparison chart","Decision flowchart","Worked example walkthrough","Concept map","Probability tree or two-way table","Real-world modeling scene"],"MATH136":["Venn diagram","Probability tree or two-way table","Graph / network diagram","Statistical plot","Labeled geometric figure","Comparison chart","Visual analogy","Worked example walkthrough"],"MATH145":["Function graph","Anatomy of a graph","Comparison chart","Real-world modeling scene","Worked example walkthrough","Transformation sequence","Calculator screen walkthrough","Formula anatomy"],"MATH151":["Function graph","Anatomy of a graph","Transformation sequence","Worked example walkthrough","Error analysis","Labeled geometric figure","Formula anatomy","Calculator screen walkthrough"],"MATH152":["Unit circle / reference angles","Function graph","Transformation sequence","Anatomy of a graph","Labeled geometric figure","Worked example walkthrough","Formula anatomy","Calculator screen walkthrough"],"MATH153":["Function graph","Anatomy of a graph","Unit circle / reference angles","Conic section diagram","Piecewise function display","Transformation sequence","Worked example walkthrough","Formula anatomy","Calculator screen walkthrough"],"MATH156":["Matrix or tableau","Function graph","Worked example walkthrough","Decision flowchart","Comparison chart","Real-world modeling scene","Formula anatomy"],"MATH171":["Function graph","Anatomy of a graph","Riemann rectangles / accumulation model","Worked example walkthrough","Formula anatomy","Concept map","Visual analogy","Real-world modeling scene"],"MATH172":["Riemann rectangles / accumulation model","Sequence / series convergence","Function graph","Decision flowchart","Worked example walkthrough","Formula anatomy","Comparison chart"],"MATH176":["Function graph","Anatomy of a graph","Riemann rectangles / accumulation model","Worked example walkthrough","Real-world modeling scene","Comparison chart","Formula anatomy"],"MATH226":["Proof structure map","Graph / network diagram","Venn diagram","Probability tree or two-way table","Decision flowchart","Matrix or tableau","Comparison chart","Worked example walkthrough"],"MATH273":["Vector / 3D diagram","Function graph","Anatomy of a graph","Riemann rectangles / accumulation model","Worked example walkthrough","Formula anatomy","Concept map"],"MATH274":["Slope / direction field","Function graph","Real-world modeling scene","Worked example walkthrough","Formula anatomy","Decision flowchart","Concept map"],"MATH285":["Matrix or tableau","Vector / 3D diagram","Proof structure map","Transformation sequence","Worked example walkthrough","Concept map","Formula anatomy"],"MATH295":["Concept map","Proof structure map","Worked example walkthrough","Reference poster","Comparison chart","Visual analogy"],"MATH299":["Real-world modeling scene","Statistical plot","Concept map","Comparison chart","Reference poster","Decision flowchart"]},"deliverables":[{"id":"svg","name":"SVG figure (code)","desc":"Scalable, editable, screen-reader friendly. Best choice whenever the figure contains real notation.","code":true},{"id":"html","name":"Interactive HTML explorer","desc":"A self-contained widget students can manipulate — sliders, toggles, live recalculation.","code":true},{"id":"image","name":"Static image","desc":"PNG or JPG for slides and handouts. Fast, but expect notation errors — keep text minimal.","code":false},{"id":"handout","name":"Printable handout","desc":"Page-ready layout for duplication, with work space if needed.","code":false},{"id":"desmos","name":"Desmos / GeoGebra spec","desc":"A list of expressions, sliders, and settings you paste into the graphing tool yourself.","code":true},{"id":"latex","name":"LaTeX / TikZ source","desc":"Vector figure source for documents typeset in LaTeX.","code":true},{"id":"mathml","name":"MathML block","desc":"Just the accessible markup for an expression or equation, ready to paste into Canvas or an OER page.","code":true}],"presets":[{"name":"Worked example card","set":{"deliverable":"svg","figure":"Worked example walkthrough","size":"US Letter — 8.5 × 11 in (portrait)","textAmount":"Full — self-contained, works without a lecture","density":"Moderate — balanced detail","toggles":{"a7":true,"m1":true}}},{"name":"Lecture slide figure","set":{"deliverable":"image","figure":"Function graph","size":"Slide — 16:9 (1920 × 1080)","textAmount":"Minimal — title and key labels only","density":"Minimal — one idea, nothing else","toggles":{"a4":true}}},{"name":"Interactive explorer","set":{"deliverable":"html","figure":"Transformation sequence","size":"Responsive — fluid width","textAmount":"Moderate — short caption per element","toggles":{"oerStandards":true},"domainFields":{"notation":"MathML — accessible, screen-reader ready"}}},{"name":"Misconception alert","set":{"deliverable":"svg","figure":"Error analysis","size":"Half sheet — 8.5 × 5.5 in","textAmount":"Moderate — short caption per element","density":"Minimal — one idea, nothing else"}},{"name":"Formula wall chart","set":{"deliverable":"handout","figure":"Reference poster","size":"Poster — 18 × 24 in","textAmount":"Full — self-contained, works without a lecture","density":"Rich — comprehensive reference","toggles":{"a5":true}}},{"name":"Calculator how-to","set":{"deliverable":"svg","figure":"Calculator screen walkthrough","size":"US Letter — 8.5 × 11 in (portrait)","textAmount":"Moderate — short caption per element","domainFields":{"technology":"TI-84 Plus CE screen"}}},{"name":"Section figure set","set":{"mode":"set","deliverable":"svg","figures":["Function graph","Anatomy of a graph","Worked example walkthrough","Error analysis"],"size":"Inline figure — fits a text column (about 700 px wide)","textAmount":"Moderate — short caption per element"}}],"defaults":{"course":"MATH153","deliverable":"svg","visualStyle":"Textbook figure — clean, editorial","tone":"Clear and neutral","palette":"Restrained academic (one ink, one accent)","density":"Moderate — balanced detail","imagery":"Labeled diagrams only","size":"US Letter — 8.5 × 11 in (portrait)","textAmount":"Moderate — short caption per element","fileFormat":"Let the tool recommend","model":"Claude","domainFields":{"angleMeasure":"Not applicable","notation":"MathML — accessible, screen-reader ready","valueStyle":"Exact values (π/6, √2, fractions)","technology":"None"},"figure":"Function graph"}};
+/* =============================================================
+   INSTRUCTIONAL GRAPHICS PROMPT BUILDER — application logic
+   Department-agnostic. Everything specific to a discipline lives
+   in the PROFILE object assembled by build.py.
+   All behavior bound with addEventListener. No eval, no Function().
+   ============================================================= */
+
+var P = PROFILE;
+var A = PROFILE.artifact;   // artifact vocabulary for this generator
+var LAYOUT = PROFILE.layoutOptions || { transparent: true, margins: true, imagery: true };
+var STORAGE_KEY = "igpb-" + P.profile.id + "-" + P.profile.generator + "-v2";
+
+var state = {
+  mode: "single",
+  deliverable: P.defaults.deliverable,
+  figure: P.defaults.figure,
+  figures: [P.defaults.figure],
+  imagery: P.defaults.imagery,
+  model: P.defaults.model,
+  reps: P.representations.defaults.slice(),
+  audienceTouched: false
+};
+
+function $(id){ return document.getElementById(id); }
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+                  .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function optionsHtml(list, selected){
+  var out = "";
+  for (var i=0; i<list.length; i++){
+    out += '<option value="' + esc(list[i]) + '"' +
+           (list[i] === selected ? ' selected' : '') + '>' + esc(list[i]) + '</option>';
+  }
+  return out;
+}
+
+function setSelect(id, value){
+  var sel = $(id);
+  if (!sel) return;
+  for (var i=0; i<sel.options.length; i++){
+    if (sel.options[i].value === value || sel.options[i].text === value){ sel.selectedIndex = i; return; }
+  }
+}
+
+function shortLabel(s){
+  var i = String(s).indexOf(" \u2014 ");
+  return i > -1 ? String(s).slice(0, i) : String(s);
+}
+
+/* =========================================================
+   PROFILE-DRIVEN SETUP
+   ========================================================= */
+
+function buildGuide(){
+  var g = P.fieldGuide;
+  if (!g){ $("fieldGuide").hidden = true; return; }
+  $("guideSummary").textContent = g.summary;
+  var html = "<p>" + g.intro + "</p>";
+  for (var i=0; i<g.sections.length; i++){
+    var s = g.sections[i];
+    html += "<h3>" + esc(s.heading) + "</h3><ul>";
+    for (var j=0; j<s.items.length; j++){ html += "<li>" + s.items[j] + "</li>"; }
+    html += "</ul>";
+    if (i === 0 && g.callout){ html += '<div class="callout">' + g.callout + "</div>"; }
+  }
+  $("guideBody").innerHTML = html;
+}
+
+function buildStaticSelects(){
+  $("audience").innerHTML = optionsHtml(P.audiences, "");
+  $("visualStyle").innerHTML = optionsHtml(P.visualStyles, P.defaults.visualStyle);
+  $("tone").innerHTML = optionsHtml(P.tones, P.defaults.tone);
+  $("palette").innerHTML = optionsHtml(P.palettes, P.defaults.palette);
+  $("density").innerHTML = optionsHtml(P.densities, P.defaults.density);
+  $("sizePreset").innerHTML = optionsHtml(P.sizes, P.defaults.size);
+  $("textAmount").innerHTML = optionsHtml(P.textAmounts, P.defaults.textAmount);
+  $("fileFormat").innerHTML = optionsHtml(P.fileFormats, P.defaults.fileFormat);
+
+  var ctx = "";
+  for (var i=0; i<P.contexts.length; i++){ ctx += '<option value="' + esc(P.contexts[i]) + '"></option>'; }
+  $("contextIdeas").innerHTML = ctx;
+
+  var imagery = "";
+  for (var k=0; k<P.imagery.length; k++){
+    imagery += '<button type="button" class="chip" aria-pressed="' +
+               (P.imagery[k] === state.imagery ? "true" : "false") +
+               '" data-val="' + esc(P.imagery[k]) + '">' + esc(P.imagery[k]) + '</button>';
+  }
+  $("imageryGroup").innerHTML = imagery;
+
+  var models = "";
+  for (var m=0; m<P.models.length; m++){
+    var mo = P.models[m];
+    models += '<button type="button" class="model-card" aria-pressed="' +
+              (mo.id === state.model ? "true" : "false") + '" data-model="' + esc(mo.id) + '">' +
+              '<strong>' + esc(mo.name) + '</strong><span>' + esc(mo.note) + '</span></button>';
+  }
+  $("modelGrid").innerHTML = models;
+
+  // Representations
+  $("lbl-reps").textContent = P.representations.label;
+  $("repHint").textContent = P.representations.hint;
+  var reps = "";
+  for (var r=0; r<P.representations.options.length; r++){
+    var name = P.representations.options[r];
+    reps += '<button type="button" class="chip" aria-pressed="' +
+            (state.reps.indexOf(name) > -1 ? "true" : "false") +
+            '" data-val="' + esc(name) + '">' + esc(name) + '</button>';
+  }
+  $("repGroup").innerHTML = reps;
+
+  // House standards copy
+  var h = P.houseStandards;
+  $("houseNote").textContent = h.note;
+  $("houseToggleLabel").textContent = h.toggleLabel;
+  $("houseToggleSub").textContent = h.toggleSub;
+  $("ccbyText").innerHTML = esc(P.licensing.toggleLabel) + "<small>" + esc(P.licensing.toggleSub) + "</small>";
+  $("prereqLockText").innerHTML = esc(P.prereqLock.label) + "<small>" + esc(P.prereqLock.sub) + "</small>";
+  $("prereqLock").checked = !!P.prereqLock.default;
+}
+
+function ruleRowsHtml(rules){
+  var out = "";
+  for (var i=0; i<rules.length; i++){
+    var r = rules[i];
+    out += '<div class="toggle-row"><span class="tr-text">' + esc(r.label) +
+           (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') +
+           '</span><label class="switch"><input type="checkbox" id="' + esc(r.id) + '"' +
+           (r.default ? ' checked' : '') + '><span class="slider"></span></label></div>';
+  }
+  return out;
+}
+
+function applyLayoutOptions(){
+  if (!LAYOUT.transparent && $("row-transparent")) $("row-transparent").hidden = true;
+  if (!LAYOUT.margins && $("row-margins")) $("row-margins").hidden = true;
+  if (!LAYOUT.imagery && $("field-imagery")) $("field-imagery").hidden = true;
+}
+
+function buildRules(){
+  $("accuracyRules").innerHTML = ruleRowsHtml(P.accuracyRules);
+  $("accessRules").innerHTML = ruleRowsHtml(P.accessRules);
+}
+
+function buildDomainFields(){
+  var out = "";
+  for (var i=0; i<P.domainFields.length; i++){
+    var f = P.domainFields[i];
+    var def = (P.defaults.domainFields || {})[f.id] || f.options[0];
+    out += '<div class="field" id="field-' + esc(f.id) + '">' +
+           '<label for="' + esc(f.id) + '">' + esc(f.label) + '</label>' +
+           '<select id="' + esc(f.id) + '">' + optionsHtml(f.options, def) + '</select>' +
+           (f.hint ? '<p class="hint">' + esc(f.hint) + '</p>' : '') +
+           '</div>';
+  }
+  $("domainFields").innerHTML = out;
+}
+
+function buildDefects(){
+  var out = "";
+  for (var i=0; i<P.defects.length; i++){
+    var d = P.defects[i];
+    out += '<label class="check-item"><input type="checkbox" class="defect" value="' + esc(d.id) +
+           '"><span>' + esc(d.label) + '</span></label>';
+  }
+  $("defectList").innerHTML = out;
+  var boxes = $("defectList").querySelectorAll(".defect");
+  for (var j=0; j<boxes.length; j++){ boxes[j].addEventListener("change", render); }
+}
+
+function buildPresets(){
+  var out = "";
+  for (var i=0; i<P.presets.length; i++){
+    out += '<button type="button" class="chip qs" data-preset="' + i + '">' + esc(P.presets[i].name) + '</button>';
+  }
+  $("presetGroup").innerHTML = out;
+  var btns = $("presetGroup").querySelectorAll("[data-preset]");
+  for (var j=0; j<btns.length; j++){
+    btns[j].addEventListener("click", function(e){
+      applyPreset(P.presets[parseInt(e.currentTarget.getAttribute("data-preset"), 10)]);
+    });
+  }
+}
+
+/* =========================================================
+   COURSE
+   ========================================================= */
+
+function populateCourses(){
+  var html = "";
+  for (var g=0; g<P.groups.length; g++){
+    var inGroup = P.courses.filter(function(c){ return c.group === P.groups[g]; });
+    if (!inGroup.length) continue;
+    html += '<optgroup label="' + esc(P.groups[g]) + '">';
+    for (var i=0; i<inGroup.length; i++){
+      html += '<option value="' + esc(inGroup[i].code) + '">' +
+              esc(inGroup[i].code + " \u2014 " + inGroup[i].title) + '</option>';
+    }
+    html += '</optgroup>';
+  }
+  $("course").innerHTML = html;
+  $("course").value = P.defaults.course;
+}
+
+function currentCourse(){
+  var code = $("course").value;
+  for (var i=0; i<P.courses.length; i++){ if (P.courses[i].code === code) return P.courses[i]; }
+  return P.courses[0];
+}
+
+function renderCourseFacts(){
+  var c = currentCourse();
+  var facts = '<span class="fact"><strong>' + esc(c.credits) + '</strong> credits</span>';
+  facts += '<span class="fact">' + esc(c.group) + '</span>';
+  if (c.gened) facts += '<span class="fact gened">Gen-ed: <strong>' + esc(c.gened) + '</strong></span>';
+  facts += '<span class="fact">' + c.topics.length + ' catalog topics</span>';
+  facts += '<span class="fact">' + (c.clos.length ? c.clos.length + ' published outcomes' : 'no published outcomes') + '</span>';
+  $("factstrip").innerHTML = facts;
+  $("prereqBox").innerHTML = '<strong>Assumed prior knowledge:</strong> ' + esc(c.prereq);
+}
+
+function populateTopics(){
+  var c = currentCourse(), html = "";
+  for (var i=0; i<c.topics.length; i++){
+    html += '<option value="' + esc(c.topics[i]) + '">' + esc(c.topics[i]) + '</option>';
+  }
+  html += '<option value="__custom">Other \u2014 type my own</option>';
+  $("topic").innerHTML = html;
+  $("customTopicField").hidden = true;
+}
+
+function populateOutcomes(){
+  var c = currentCourse(), box = $("outcomeList");
+  if (!c.clos.length){
+    box.innerHTML = "";
+    $("outcomeNote").textContent = "The catalog lists no course learning outcomes for " + c.code +
+      ". Enter the outcome from your course outline of record in the concept field above, or leave this blank.";
+    return;
+  }
+  var html = "";
+  for (var i=0; i<c.clos.length; i++){
+    html += '<label class="check-item"><input type="checkbox" class="clo" value="' + esc(c.clos[i]) + '"' +
+            (i === 0 ? ' checked' : '') + '><span>' + esc(c.clos[i]) + '</span></label>';
+  }
+  box.innerHTML = html;
+  $("outcomeNote").textContent = "Published in the catalog. (M) marks a General Education Mathematics outcome.";
+  var boxes = box.querySelectorAll(".clo");
+  for (var j=0; j<boxes.length; j++){ boxes[j].addEventListener("change", render); }
+}
+
+var AUDIENCE_BY_GROUP = P.audienceByGroup || {};
+
+function suggestAudience(){
+  if (state.audienceTouched) return;
+  var target = AUDIENCE_BY_GROUP[currentCourse().group];
+  if (target) setSelect("audience", target);
+}
+
+/* =========================================================
+   FIGURES
+   ========================================================= */
+
+function figureByName(name){
+  for (var i=0; i<P.figures.length; i++){ if (P.figures[i].name === name) return P.figures[i]; }
+  return P.figures[0];
+}
+
+function selectedFigureNames(){
+  return state.mode === "set" ? state.figures.slice() : [state.figure];
+}
+
+function figureOptHtml(f){
+  var isSet = state.mode === "set";
+  var checked = isSet ? state.figures.indexOf(f.name) > -1 : f.name === state.figure;
+  return '<label class="opt"><input type="' + (isSet ? "checkbox" : "radio") + '" name="figure" value="' +
+         esc(f.name) + '"' + (checked ? ' checked' : '') + '>' +
+         '<span><strong>' + esc(f.name) + '</strong><span class="desc">' + esc(f.desc) + '</span></span></label>';
+}
+
+function populateFigures(){
+  var c = currentCourse();
+  var names = P.suited[c.code] || [];
+  var suited = [], other = [], i;
+
+  for (i=0; i<P.figures.length; i++){
+    if (names.indexOf(P.figures[i].name) > -1) suited.push(P.figures[i]);
+    else other.push(P.figures[i]);
+  }
+  suited.sort(function(a,b){ return names.indexOf(a.name) - names.indexOf(b.name); });
+
+  var sHtml = "", oHtml = "";
+  for (i=0; i<suited.length; i++){ sHtml += figureOptHtml(suited[i]); }
+  for (i=0; i<other.length; i++){ oHtml += figureOptHtml(other[i]); }
+
+  $("figureGroupSuited").innerHTML = sHtml;
+  $("figureGroupOther").innerHTML = oHtml;
+  $("suitedLabel").textContent = "Suited to " + c.code;
+  $("moreFiguresSummary").textContent = "Show all other figure types (" + other.length + ")";
+
+  var inputs = document.querySelectorAll('input[name="figure"]');
+  for (i=0; i<inputs.length; i++){
+    inputs[i].addEventListener("change", onFigureChange);
+  }
+
+  // The drawer tracks one fact: does the current selection reach outside the suited set?
+  var picks = selectedFigureNames();
+  var outside = false;
+  for (i=0; i<picks.length; i++){ if (names.indexOf(picks[i]) === -1) outside = true; }
+  $("moreFigures").open = outside;
+}
+
+function onFigureChange(e){
+  if (state.mode === "set"){
+    var name = e.target.value;
+    var idx = state.figures.indexOf(name);
+    if (e.target.checked && idx === -1) state.figures.push(name);
+    else if (!e.target.checked && idx > -1) state.figures.splice(idx, 1);
+  } else {
+    state.figure = e.target.value;
+  }
+  render();
+}
+
+function syncModeUi(){
+  var isSet = state.mode === "set";
+  $("figureNote").hidden = !isSet;
+  $("seriesField").hidden = !isSet;
+  $("setCount").hidden = !isSet;
+  $("whichFigureField").hidden = !isSet;
+  var chips = $("modeGroup").querySelectorAll(".chip");
+  for (var i=0; i<chips.length; i++){
+    chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-mode") === state.mode ? "true" : "false");
+  }
+  if (isSet && !state.figures.length) state.figures = [state.figure];
+  if (!isSet && state.figures.length) state.figure = state.figures[0];
+}
+
+function syncDomainConditionals(){
+  var code = currentCourse().code;
+  for (var i=0; i<P.domainFields.length; i++){
+    var f = P.domainFields[i];
+    if (!f.onlyForCourses) continue;
+    var show = f.onlyForCourses.indexOf(code) > -1;
+    var wrap = $("field-" + f.id);
+    if (wrap) wrap.hidden = !show;
+    if (!show && f.skipValue) setSelect(f.id, f.skipValue);
+  }
+}
+
+/* =========================================================
+   COLLECT
+   ========================================================= */
+
+function collect(){
+  var c = currentCourse();
+  var topic = $("topic").value === "__custom"
+    ? ($("customTopic").value.trim() || "(topic not specified)")
+    : $("topic").value;
+
+  var outcomes = [], boxes = document.querySelectorAll(".clo:checked"), i;
+  for (i=0; i<boxes.length; i++){ outcomes.push(boxes[i].value); }
+
+  var mathRules = [];
+  for (i=0; i<P.accuracyRules.length; i++){
+    var mr = P.accuracyRules[i];
+    if ($(mr.id) && $(mr.id).checked) mathRules.push(mr.text);
+  }
+  var accRules = [];
+  for (i=0; i<P.accessRules.length; i++){
+    var ar = P.accessRules[i];
+    if ($(ar.id) && $(ar.id).checked) accRules.push(ar.text);
+  }
+
+  var domain = [];
+  for (i=0; i<P.domainFields.length; i++){
+    var f = P.domainFields[i];
+    var el = $(f.id);
+    if (!el) continue;
+    var wrap = $("field-" + f.id);
+    if (wrap && wrap.hidden) continue;
+    var val = el.value;
+    if (f.skipValue && val === f.skipValue) continue;
+    domain.push({ id: f.id, label: f.promptLabel || f.label, value: val, suffix: f.suffix || "" });
+  }
+
+  var defects = [], dboxes = document.querySelectorAll(".defect:checked");
+  for (i=0; i<dboxes.length; i++){
+    var id = dboxes[i].value;
+    for (var k=0; k<P.defects.length; k++){ if (P.defects[k].id === id) defects.push(P.defects[k]); }
+  }
+
+  var figNames = selectedFigureNames();
+  var figs = [];
+  for (i=0; i<figNames.length; i++){ figs.push(figureByName(figNames[i])); }
+
+  var deliverable = null;
+  for (i=0; i<P.deliverables.length; i++){ if (P.deliverables[i].id === state.deliverable) deliverable = P.deliverables[i]; }
+
+  return {
+    course: c,
+    topic: topic,
+    concept: $("concept").value.trim(),
+    misconception: $("misconception").value.trim(),
+    context: $("context").value.trim(),
+    outcomes: outcomes,
+    audience: $("audience").value,
+    mode: state.mode,
+    seriesIntent: $("seriesIntent").value.trim(),
+    deliverable: deliverable,
+    figures: figs,
+    reps: state.reps.slice(),
+    domain: domain,
+    mathRules: mathRules,
+    accRules: accRules,
+    visualStyle: $("visualStyle").value,
+    tone: $("tone").value,
+    palette: $("palette").value,
+    density: $("density").value,
+    imagery: state.imagery,
+    size: $("sizePreset").value === "Custom"
+      ? ($("customSize").value.trim() || "Custom (dimensions not given)")
+      : $("sizePreset").value,
+    textAmount: $("textAmount").value,
+    fileFormat: $("fileFormat").value,
+    transparent: $("transparentBg").checked,
+    margins: $("safeMargins").checked,
+    oer: $("oerStandards").checked,
+    ccby: $("ccby").checked,
+    prereqLock: $("prereqLock").checked,
+    model: state.model,
+    defects: defects,
+    defectNotes: $("defectNotes").value.trim(),
+    whichFigure: $("whichFigure").value.trim()
+  };
+}
+
+/* =========================================================
+   PROMPT ASSEMBLY
+   ========================================================= */
+
+function buildCore(v){
+  var L = [], i;
+  var isSet = v.mode === "set" && v.figures.length > 1;
+
+  L.push("DELIVERABLE");
+  if (isSet){
+    L.push("- Produce: a coherent set of " + v.figures.length + " " + A.plural + ", each as " +
+           v.deliverable.name + " \u2014 " + v.deliverable.desc);
+    L.push("- The " + A.plural + ", in order:");
+    for (i=0; i<v.figures.length; i++){
+      L.push("  " + (i+1) + ". " + v.figures[i].name + " \u2014 " + v.figures[i].desc);
+    }
+    if (v.seriesIntent) L.push("- " + A.seriesLabel + ": " + v.seriesIntent);
+  } else {
+    L.push("- Produce: " + v.deliverable.name + " \u2014 " + v.deliverable.desc);
+    L.push("- " + A.typeLabel + ": " + v.figures[0].name + " \u2014 " + v.figures[0].desc);
+  }
+  L.push("- Audience: " + v.audience);
+  L.push("");
+
+  // Per-type craft guidance — the difference between a generic answer and a usable one.
+  var guided = [];
+  for (i=0; i<v.figures.length; i++){
+    if (v.figures[i].guidance) guided.push(v.figures[i]);
+  }
+  if (guided.length){
+    L.push("IMPLEMENTATION GUIDANCE");
+    for (i=0; i<guided.length; i++){
+      L.push(guided.length > 1 ? "- " + guided[i].name + ": " + guided[i].guidance
+                               : "- " + guided[i].guidance);
+    }
+    L.push("");
+  }
+
+  L.push("COURSE CONTEXT \u2014 " + P.profile.institution);
+  L.push("- Course: " + v.course.code + " " + v.course.title + " (" + v.course.credits + " credits)");
+  if (v.course.gened) L.push("- General education designation: " + v.course.gened);
+  L.push("- Prerequisite / assumed prior knowledge: " + v.course.prereq);
+  L.push("- Topic: " + v.topic);
+  if (v.concept) L.push("- Specific concept or skill this " + A.noun + " must land: " + v.concept);
+  if (v.misconception) L.push("- Misconception to confront directly: " + v.misconception);
+  if (v.context) L.push("- Real-world context: " + v.context);
+  L.push("");
+
+  if (v.outcomes.length){
+    L.push("COURSE LEARNING OUTCOMES ADDRESSED");
+    for (i=0; i<v.outcomes.length; i++){ L.push("- " + v.outcomes[i]); }
+    L.push("");
+  }
+
+  L.push(P.profile.domainAdjective.toUpperCase() + " REQUIREMENTS");
+  L.push("- " + P.representations.promptLabel + ": " + (v.reps.length ? v.reps.join(", ") : "not specified") +
+         (v.reps.length > 1 ? ". " + P.representations.multiNote : "."));
+  for (i=0; i<v.domain.length; i++){
+    L.push("- " + v.domain[i].label + ": " + v.domain[i].value + (v.domain[i].suffix ? ". " + v.domain[i].suffix : ""));
+  }
+  if (v.prereqLock) L.push("- " + P.prereqLock.text);
+  for (i=0; i<v.mathRules.length; i++){ L.push("- " + v.mathRules[i]); }
+  L.push("");
+
+  if (isSet){
+    L.push("SHARED CONTRACT \u2014 applies identically to every part of the set");
+    L.push("- Style: " + v.visualStyle);
+    L.push("- Tone: " + v.tone);
+    L.push("- Color: " + v.palette + ". Each color must carry the same meaning throughout.");
+    L.push("- Complexity: " + v.density);
+    if (LAYOUT.imagery) L.push("- Imagery: " + v.imagery);
+    for (i=0; i<A.setContract.length; i++){ L.push("- " + A.setContract[i]); }
+    L.push("");
+  } else {
+    L.push("VISUAL DIRECTION");
+    L.push("- Style: " + v.visualStyle);
+    L.push("- Tone: " + v.tone);
+    L.push("- Color: " + v.palette);
+    L.push("- Complexity: " + v.density);
+    if (LAYOUT.imagery) L.push("- Imagery: " + v.imagery);
+    L.push("");
+  }
+
+  L.push("LAYOUT & OUTPUT");
+  L.push("- Size: " + v.size + (isSet ? " \u2014 the same for every part of the set." : ""));
+  L.push("- Amount of text: " + v.textAmount);
+  L.push("- File format: " + v.fileFormat);
+  if (LAYOUT.transparent) L.push("- Transparent background: " + (v.transparent ? "yes" : "no"));
+  if (LAYOUT.margins) L.push("- Safe print margins: " + (v.margins ? "include" : "not required"));
+  L.push("");
+
+  if (v.accRules.length){
+    L.push("ACCESSIBILITY & PEDAGOGY");
+    for (i=0; i<v.accRules.length; i++){ L.push("- " + v.accRules[i]); }
+    L.push("");
+  }
+
+  if (v.oer){
+    L.push(P.houseStandards.heading);
+    for (i=0; i<P.houseStandards.rules.length; i++){ L.push("- " + P.houseStandards.rules[i]); }
+    L.push("");
+  }
+
+  if (v.ccby){
+    L.push(P.licensing.heading);
+    for (i=0; i<P.licensing.rules.length; i++){ L.push("- " + P.licensing.rules[i]); }
+    L.push("");
+  }
+
+  return L.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function buildPrompt(v){
+  var isSet = v.mode === "set" && v.figures.length > 1;
+  var codeish = v.deliverable.code;
+  var core = buildCore(v);
+  var noun = isSet ? A.plural : A.noun;
+
+  var howSet = isSet
+    ? "Produce all " + v.figures.length + " " + A.plural + " in one response, numbered to match the order above. State your shared conventions once at the top rather than repeating them for each."
+    : null;
+
+  // Drop only the absent set instruction — blank strings are deliberate spacing.
+  function lines(arr){
+    return arr.filter(function(x){ return x !== null; }).join("\n");
+  }
+
+  if (v.model === "Claude"){
+    return lines([
+      "You are building " + (isSet ? A.roleSet : A.roleSingle) +
+        " for a community college " + P.profile.domainNoun + " course. " +
+        P.profile.domainAdjective.charAt(0).toUpperCase() + P.profile.domainAdjective.slice(1) +
+        " correctness outranks presentation in every decision.",
+      "",
+      core,
+      "",
+      "HOW TO WORK",
+      "Before producing anything, work out the " + P.profile.domainNoun + " yourself: compute every value and confirm that what you are about to assert is true. Then decide what the single most important idea is and build around it.",
+      howSet,
+      codeish ? A.produceNote : A.produceNoteFlat,
+      "List any values you computed so the instructor can check them.",
+      "",
+      "If anything in this specification is " + P.profile.domainAdjective + "ly impossible or pedagogically unsound, say so instead of producing it."
+    ]);
+  }
+
+  if (v.model === "ChatGPT"){
+    return lines([
+      "I'm a " + P.profile.domainNoun + " instructor building " + (isSet ? A.roleSet : A.roleSingle) +
+        " for my class. Please follow this specification closely \u2014 the " + P.profile.domainNoun +
+        " has to be right, not just attractive.",
+      "",
+      core,
+      "",
+      (howSet ? howSet + " " : "") +
+      "Please work the " + P.profile.domainNoun + " out first and show me the values you computed, then produce the " +
+      (codeish ? "code" : noun) + ". Include suggested alt text. If something here can't be drawn correctly, tell me rather than approximating it."
+    ]);
+  }
+
+  if (v.model === "Gemini"){
+    return lines([
+      "Generate " + (isSet ? A.roleSet : A.roleSingle) +
+        " from the specification below. Treat labels, notation, and structure as equally weighted design elements \u2014 a wrong label is a defect, not a cosmetic issue.",
+      "",
+      core,
+      "",
+      (howSet ? howSet + " " : "") +
+      "Optimize for both on-screen display and export to Google Slides. Confirm that typography stays legible at thumbnail scale. Verify all numerical values before rendering and report them alongside the output."
+    ]);
+  }
+
+  return core + (howSet ? "\n\nHOW TO WORK\n" + howSet : "");
+}
+
+/* ---------- Revision ---------- */
+function buildRevision(v){
+  if (!v.defects.length && !v.defectNotes){
+    return "Mark what is wrong with the output above, or describe the problem in the notes field.\n\n" +
+           "The correction prompt appears here and carries every constraint from your specification forward, " +
+           "so nothing you set gets lost when you ask for a fix.";
+  }
+
+  var isSet = v.mode === "set" && v.figures.length > 1;
+  var artifact = v.deliverable.code ? "code" : A.noun;
+  var target = isSet
+    ? (v.whichFigure ? v.whichFigure + " of the set" : "the set")
+    : "the " + artifact;
+
+  var L = [];
+  L.push("REVISION REQUEST");
+  L.push("");
+  L.push("You produced " + target + " from the specification below. It has defects. Correct them and return the corrected " +
+         artifact + ".");
+  L.push("");
+  L.push("DEFECTS TO CORRECT");
+  for (var i=0; i<v.defects.length; i++){ L.push("- " + v.defects[i].text); }
+  if (v.defectNotes) L.push("- From the instructor: " + v.defectNotes);
+  L.push("");
+  L.push("WHAT MUST NOT CHANGE");
+  L.push("- Every constraint in the specification below still applies in full.");
+  L.push("- Do not relax any requirement in order to fix a defect.");
+  L.push("- Do not add content, examples, or decoration that was not requested.");
+  L.push("- Keep everything that was already correct exactly as it was.");
+  L.push("");
+  L.push("ORIGINAL SPECIFICATION");
+  L.push("");
+  L.push(buildCore(v));
+  L.push("");
+  L.push("HOW TO WORK");
+  L.push("Re-derive the " + P.profile.domainNoun + " from scratch before redrawing \u2014 do not patch around the error. " +
+         "Return the corrected " + artifact + ", then a short list of exactly what you changed. " +
+         "Do not restate the specification back to me.");
+  return L.join("\n");
+}
+
+/* ---------- Checklist ---------- */
+function buildChecklist(v){
+  var L = [], i, C = P.checklist || {};
+  var isSet = v.mode === "set" && v.figures.length > 1;
+
+  L.push("REVIEW CHECKLIST");
+  L.push(v.course.code + " " + v.course.title + " \u2014 " + v.topic);
+  if (isSet){
+    L.push("Set of " + v.figures.length + " " + A.plural + " as " + v.deliverable.name);
+    for (i=0; i<v.figures.length; i++){ L.push("  " + (i+1) + ". " + v.figures[i].name); }
+  } else {
+    L.push(v.figures[0].name + " as " + v.deliverable.name);
+  }
+  L.push("");
+
+  L.push(C.domainHeading || "Accuracy");
+  for (i=0; i<(C.domain || []).length; i++){ L.push("[ ] " + C.domain[i]); }
+  for (i=0; i<v.domain.length; i++){
+    L.push("[ ] " + v.domain[i].label + " is \u201C" + v.domain[i].value + "\u201D throughout, consistently");
+  }
+  L.push("");
+
+  L.push(C.pedagogyHeading || "Pedagogy");
+  for (i=0; i<(C.pedagogy || []).length; i++){ L.push("[ ] " + C.pedagogy[i]); }
+  if (v.misconception) L.push("[ ] The misconception is directly confronted, not merely avoided");
+  if (v.prereqLock) L.push("[ ] " + P.prereqLock.checklistItem);
+  if (v.outcomes.length) L.push("[ ] Supports the selected course learning outcome(s)");
+  if (v.context) L.push("[ ] The real-world context is accurate and plausible, not decorative");
+  L.push("");
+
+  if (isSet && (C.set || []).length){
+    L.push("Set coherence");
+    for (i=0; i<C.set.length; i++){ L.push("[ ] " + C.set[i]); }
+    L.push("");
+  }
+
+  L.push("Accessibility");
+  L.push("[ ] Alt text conveys the " + P.profile.domainNoun + ", not the appearance");
+  for (i=0; i<(C.accessibility || []).length; i++){ L.push("[ ] " + C.accessibility[i]); }
+  for (i=0; i<v.domain.length; i++){
+    if (v.domain[i].id === "notation" && v.domain[i].value.indexOf("MathML") === 0){
+      L.push("[ ] MathML validates and reads correctly in a screen reader");
+    }
+  }
+  if (v.oer){
+    for (i=0; i<P.houseStandards.checklistItems.length; i++){
+      L.push("[ ] " + P.houseStandards.checklistItems[i]);
+    }
+  }
+  L.push("");
+
+  L.push("Publication");
+  if (v.ccby) L.push("[ ] " + P.licensing.checklistItem);
+  for (i=0; i<(C.publication || []).length; i++){ L.push("[ ] " + C.publication[i]); }
+  L.push("");
+  L.push("Reviewed by: ______________________   Date: ____________");
+  return L.join("\n");
+}
+
+/* =========================================================
+   COMPLETENESS — weighted, and only counts what is relevant
+   ========================================================= */
+function completeness(v){
+  var items = [];
+  items.push({ label: "a topic",  weight: 2, ok: v.topic.indexOf("(topic") !== 0 });
+  items.push({ label: "a specific concept", weight: 3, ok: !!v.concept });
+  items.push({ label: "at least one outcome", weight: 2, ok: v.outcomes.length > 0 || v.course.clos.length === 0 });
+  items.push({ label: "at least one representation", weight: 1, ok: v.reps.length > 0 });
+  items.push({ label: "more accuracy rules", weight: 2, ok: v.mathRules.length >= 3 });
+  items.push({ label: "more accessibility rules", weight: 1, ok: v.accRules.length >= 3 });
+
+  // Contextual fields only count when the chosen figure type actually calls for them.
+  var wants = {};
+  for (var i=0; i<v.figures.length; i++){
+    var w = v.figures[i].wants || [];
+    for (var j=0; j<w.length; j++){ wants[w[j]] = true; }
+  }
+  if (wants.context)      items.push({ label: "a real-world context", weight: 2, ok: !!v.context });
+  if (wants.misconception) items.push({ label: "the misconception being targeted", weight: 2, ok: !!v.misconception });
+  if (v.mode === "set" && v.figures.length > 1){
+    items.push({ label: "what holds the set together", weight: 2, ok: !!v.seriesIntent });
+  }
+
+  var got = 0, total = 0, missing = [];
+  for (var k=0; k<items.length; k++){
+    total += items[k].weight;
+    if (items[k].ok) got += items[k].weight;
+    else missing.push(items[k]);
+  }
+  missing.sort(function(a,b){ return b.weight - a.weight; });
+
+  return {
+    pct: Math.round(got / total * 100),
+    missing: missing.map(function(m){ return m.label; })
+  };
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function updateSummaries(v){
+  $("sum-visuals").textContent = [shortLabel(v.visualStyle)]
+    .concat(LAYOUT.imagery ? [v.imagery] : [])
+    .concat([shortLabel(v.density)]).join(" \u00B7 ");
+  $("sum-layout").textContent  = [shortLabel(v.size), shortLabel(v.fileFormat), shortLabel(v.textAmount)].join(" \u00B7 ");
+  $("sum-access").textContent  = v.accRules.length + " of " + P.accessRules.length + " rules on";
+  $("sum-oer").textContent     = (v.oer ? "Standards on" : "Standards off") + " \u00B7 " + (v.ccby ? "CC BY on" : "CC BY off");
+  $("sum-model").textContent   = v.model;
+}
+
+function render(){
+  var v = collect();
+  updateSummaries(v);
+
+  $("promptOut").textContent = buildPrompt(v);
+  $("reviseOut").textContent = buildRevision(v);
+  $("checkOut").textContent  = buildChecklist(v);
+
+  if (state.mode === "set"){
+    var n = state.figures.length;
+    $("setCount").textContent = n === 0
+      ? "Nothing selected yet. Pick the " + A.plural + " the set should contain."
+      : n + " " + (n === 1 ? A.noun + " selected \u2014 pick more to build a set."
+                           : A.plural + " selected, generated as one set.");
+  }
+
+  var comp = completeness(v);
+  $("meterFill").style.width = comp.pct + "%";
+  $("meterBar").setAttribute("aria-valuenow", String(comp.pct));
+  $("meterLabel").textContent = comp.pct + "%";
+  $("meterHint").textContent = comp.missing.length
+    ? "Sharper results if you add: " + comp.missing.slice(0, 3).join(", ") + "."
+    : "Fully specified. Vague prompts produce vague figures \u2014 this one is not vague.";
+
+  save();
+}
+
+/* =========================================================
+   SPEC SERIALIZATION — save, share, export, import
+   ========================================================= */
+function collectToggleIds(){
+  var ids = [];
+  for (var i=0; i<P.accuracyRules.length; i++){ ids.push(P.accuracyRules[i].id); }
+  for (var j=0; j<P.accessRules.length; j++){ ids.push(P.accessRules[j].id); }
+  return ids.concat(["transparentBg","safeMargins","oerStandards","ccby","prereqLock"]);
+}
+
+var PANEL_IDS = ["sec-visuals","sec-layout","sec-access","sec-oer","sec-model"];
+
+function currentSpec(){
+  var toggles = {}, ids = collectToggleIds(), i;
+  for (i=0; i<ids.length; i++){ if ($(ids[i])) toggles[ids[i]] = $(ids[i]).checked; }
+
+  var domain = {};
+  for (i=0; i<P.domainFields.length; i++){
+    var el = $(P.domainFields[i].id);
+    if (el) domain[P.domainFields[i].id] = el.value;
+  }
+
+  var panels = {};
+  for (i=0; i<PANEL_IDS.length; i++){ if ($(PANEL_IDS[i])) panels[PANEL_IDS[i]] = $(PANEL_IDS[i]).open; }
+
+  return {
+    v: 2,
+    profile: P.profile.id,
+    generator: P.profile.generator,
+    course: $("course").value,
+    topic: $("topic").value,
+    customTopic: $("customTopic").value,
+    concept: $("concept").value,
+    misconception: $("misconception").value,
+    context: $("context").value,
+    audience: $("audience").value,
+    audienceTouched: state.audienceTouched,
+    outcomes: (function(){
+      var out = [], b = document.querySelectorAll(".clo:checked");
+      for (var q=0; q<b.length; q++){ out.push(b[q].value); }
+      return out;
+    })(),
+    mode: state.mode,
+    seriesIntent: $("seriesIntent").value,
+    deliverable: state.deliverable,
+    figure: state.figure,
+    figures: state.figures.slice(),
+    reps: state.reps.slice(),
+    imagery: state.imagery,
+    model: state.model,
+    domain: domain,
+    visualStyle: $("visualStyle").value,
+    tone: $("tone").value,
+    palette: $("palette").value,
+    density: $("density").value,
+    sizePreset: $("sizePreset").value,
+    customSize: $("customSize").value,
+    textAmount: $("textAmount").value,
+    fileFormat: $("fileFormat").value,
+    toggles: toggles,
+    panels: panels
+  };
+}
+
+function applySpec(d){
+  if (!d) return false;
+  try {
+    if (d.course){
+      setSelect("course", d.course);
+      renderCourseFacts(); populateTopics(); populateOutcomes(); syncDomainConditionals();
+    }
+    if (d.mode){ state.mode = d.mode; syncModeUi(); }
+    if (d.topic){ setSelect("topic", d.topic); $("customTopicField").hidden = $("topic").value !== "__custom"; }
+    if (d.customTopic) $("customTopic").value = d.customTopic;
+    ["concept","misconception","context","seriesIntent","customSize"].forEach(function(k){
+      if (d[k] !== undefined && $(k)) $(k).value = d[k];
+    });
+    if (d.audience) setSelect("audience", d.audience);
+    if (d.audienceTouched) state.audienceTouched = true;
+
+    if (d.outcomes && d.outcomes.length){
+      var boxes = document.querySelectorAll(".clo");
+      for (var i=0; i<boxes.length; i++){ boxes[i].checked = d.outcomes.indexOf(boxes[i].value) > -1; }
+    }
+
+    if (d.deliverable){ state.deliverable = d.deliverable; }
+    if (d.figure) state.figure = d.figure;
+    if (d.figures) state.figures = d.figures.slice();
+    if (d.reps) state.reps = d.reps.slice();
+    if (d.imagery) state.imagery = d.imagery;
+    if (d.model) state.model = d.model;
+
+    ["visualStyle","tone","palette","density","textAmount","fileFormat"].forEach(function(k){
+      if (d[k]) setSelect(k, d[k]);
+    });
+    if (d.sizePreset) setSelect("sizePreset", d.sizePreset);
+    $("customSizeField").hidden = $("sizePreset").value !== "Custom";
+
+    if (d.domain){
+      for (var id in d.domain){
+        if (Object.prototype.hasOwnProperty.call(d.domain, id)) setSelect(id, d.domain[id]);
+      }
+    }
+    if (d.toggles){
+      for (var t in d.toggles){
+        if (Object.prototype.hasOwnProperty.call(d.toggles, t) && $(t)) $(t).checked = !!d.toggles[t];
+      }
+    }
+    if (d.panels){
+      for (var pid in d.panels){
+        if (Object.prototype.hasOwnProperty.call(d.panels, pid) && $(pid)) $(pid).open = !!d.panels[pid];
+      }
+    }
+
+    populateDeliverables();
+    populateFigures();
+    syncDomainConditionals();
+    syncReps(); syncImagery(); syncModel(); syncModeUi();
+    return true;
+  } catch(e){ return false; }
+}
+
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(currentSpec())); }
+  catch(e){ /* private browsing — fail silently */ }
+}
+
+function b64encode(str){
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for (var i=0; i<bytes.length; i++){ bin += String.fromCharCode(bytes[i]); }
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64decode(s){
+  var t = s.replace(/-/g,"+").replace(/_/g,"/");
+  while (t.length % 4){ t += "="; }
+  var bin = atob(t), bytes = new Uint8Array(bin.length);
+  for (var i=0; i<bin.length; i++){ bytes[i] = bin.charCodeAt(i); }
+  return new TextDecoder().decode(bytes);
+}
+
+function specLink(){
+  var base = window.location.href.split("#")[0];
+  return base + "#s=" + b64encode(JSON.stringify(currentSpec()));
+}
+
+function readHashSpec(){
+  var h = window.location.hash || "";
+  if (h.indexOf("#s=") !== 0) return null;
+  try { return JSON.parse(b64decode(h.slice(3))); }
+  catch(e){ return null; }
+}
+
+/* =========================================================
+   POPULATE DELIVERABLES
+   ========================================================= */
+function populateDeliverables(){
+  var html = "";
+  for (var i=0; i<P.deliverables.length; i++){
+    var d = P.deliverables[i];
+    html += '<label class="opt"><input type="radio" name="deliverable" value="' + esc(d.id) + '"' +
+            (d.id === state.deliverable ? ' checked' : '') + '>' +
+            '<span><strong>' + esc(d.name) + '</strong><span class="desc">' + esc(d.desc) + '</span></span></label>';
+  }
+  $("deliverableGroup").innerHTML = html;
+  var radios = $("deliverableGroup").querySelectorAll('input[name="deliverable"]');
+  for (var j=0; j<radios.length; j++){
+    radios[j].addEventListener("change", function(e){ state.deliverable = e.target.value; render(); });
+  }
+}
+
+/* =========================================================
+   PRESETS
+   ========================================================= */
+function applyPreset(preset){
+  var s = preset.set, k;
+  if (s.mode){ state.mode = s.mode; syncModeUi(); }
+  if (s.deliverable){ state.deliverable = s.deliverable; populateDeliverables(); }
+  if (s.figures){ state.mode = "set"; state.figures = s.figures.slice(); syncModeUi(); }
+  else if (s.figure){
+    if (state.mode === "set") state.figures = [s.figure];
+    state.figure = s.figure;
+  }
+  populateFigures();
+  if (s.size) setSelect("sizePreset", s.size);
+  if (s.textAmount) setSelect("textAmount", s.textAmount);
+  if (s.density) setSelect("density", s.density);
+  if (s.domainFields){
+    for (k in s.domainFields){
+      if (Object.prototype.hasOwnProperty.call(s.domainFields, k)) setSelect(k, s.domainFields[k]);
+    }
+  }
+  if (s.toggles){
+    for (k in s.toggles){
+      if (Object.prototype.hasOwnProperty.call(s.toggles, k) && $(k)) $(k).checked = !!s.toggles[k];
+    }
+  }
+  $("customSizeField").hidden = $("sizePreset").value !== "Custom";
+  render();
+  announce("Applied preset: " + preset.name);
+}
+
+/* =========================================================
+   SYNC HELPERS
+   ========================================================= */
+function syncReps(){
+  var chips = $("repGroup").querySelectorAll(".chip");
+  for (var i=0; i<chips.length; i++){
+    chips[i].setAttribute("aria-pressed", state.reps.indexOf(chips[i].getAttribute("data-val")) > -1 ? "true" : "false");
+  }
+}
+function syncImagery(){
+  var chips = $("imageryGroup").querySelectorAll(".chip");
+  for (var i=0; i<chips.length; i++){
+    chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-val") === state.imagery ? "true" : "false");
+  }
+}
+function syncModel(){
+  var cards = $("modelGrid").querySelectorAll(".model-card");
+  for (var i=0; i<cards.length; i++){
+    cards[i].setAttribute("aria-pressed", cards[i].getAttribute("data-model") === state.model ? "true" : "false");
+  }
+}
+function labelToggles(){
+  var rows = document.querySelectorAll(".toggle-row");
+  for (var i=0; i<rows.length; i++){
+    var input = rows[i].querySelector('input[type="checkbox"]');
+    var text = rows[i].querySelector(".tr-text");
+    if (input && text && !input.getAttribute("aria-label")){
+      input.setAttribute("aria-label", text.textContent.replace(/\s+/g, " ").trim());
+    }
+  }
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+function announce(msg){
+  var s = $("status");
+  s.textContent = msg;
+  setTimeout(function(){ if (s.textContent === msg) s.textContent = ""; }, 2600);
+}
+
+function copyText(text, label){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(function(){ announce(label + " copied to the clipboard."); })
+      .catch(function(){ announce("Copy blocked by the browser. Select the text and copy manually."); });
+  } else {
+    announce("Clipboard unavailable here. Select the text and copy manually.");
+  }
+}
+
+function download(text, filename, type){
+  var blob = new Blob([text], { type: (type || "text/plain") + ";charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  announce("Downloaded " + filename);
+}
+
+function slug(v){
+  var base = v.course.code + "-" + P.profile.generator + "-" +
+             (v.mode === "set" ? "set" : v.figures[0].name);
+  return base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+var TABS = ["tab-prompt","tab-revise","tab-check"];
+var PANELS = ["panel-prompt","panel-revise","panel-check"];
+
+function selectTab(id){
+  for (var i=0; i<TABS.length; i++){
+    var on = TABS[i] === id;
+    $(TABS[i]).setAttribute("aria-selected", on ? "true" : "false");
+    $(TABS[i]).setAttribute("tabindex", on ? "0" : "-1");
+    $(PANELS[i]).hidden = !on;
+  }
+  $(id).focus();
+}
+
+/* =========================================================
+   THEME
+   ========================================================= */
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  $("themeToggle").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  try { localStorage.setItem(STORAGE_KEY + "-theme", theme); } catch(e){}
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(){
+  $("course").addEventListener("change", function(){
+    renderCourseFacts(); populateTopics(); populateOutcomes();
+    populateFigures(); syncDomainConditionals(); suggestAudience(); render();
+  });
+
+  $("audience").addEventListener("change", function(){ state.audienceTouched = true; });
+
+  $("topic").addEventListener("change", function(){
+    $("customTopicField").hidden = $("topic").value !== "__custom";
+    if (!$("customTopicField").hidden) $("customTopic").focus();
+    render();
+  });
+
+  ["customTopic","concept","misconception","context","customSize","seriesIntent","defectNotes","whichFigure"]
+    .forEach(function(id){ $(id).addEventListener("input", render); });
+
+  ["audience","visualStyle","tone","palette","density","textAmount","fileFormat"]
+    .forEach(function(id){ $(id).addEventListener("change", render); });
+
+  for (var d=0; d<P.domainFields.length; d++){
+    var el = $(P.domainFields[d].id);
+    if (el) el.addEventListener("change", render);
+  }
+
+  $("sizePreset").addEventListener("change", function(e){
+    $("customSizeField").hidden = e.target.value !== "Custom";
+    render();
+  });
+
+  var toggleIds = collectToggleIds();
+  for (var t=0; t<toggleIds.length; t++){
+    if ($(toggleIds[t])) $(toggleIds[t]).addEventListener("change", render);
+  }
+
+  // Mode
+  var modeChips = $("modeGroup").querySelectorAll(".chip");
+  for (var mi=0; mi<modeChips.length; mi++){
+    modeChips[mi].addEventListener("click", function(e){
+      state.mode = e.currentTarget.getAttribute("data-mode");
+      syncModeUi(); populateFigures(); render();
+    });
+  }
+
+  // Representation chips (multi)
+  var repChips = $("repGroup").querySelectorAll(".chip");
+  for (var i=0; i<repChips.length; i++){
+    repChips[i].addEventListener("click", function(e){
+      var val = e.currentTarget.getAttribute("data-val");
+      var idx = state.reps.indexOf(val);
+      if (idx > -1) state.reps.splice(idx, 1); else state.reps.push(val);
+      syncReps(); render();
+    });
+  }
+
+  // Imagery chips (single)
+  var imgChips = $("imageryGroup").querySelectorAll(".chip");
+  for (var j=0; j<imgChips.length; j++){
+    imgChips[j].addEventListener("click", function(e){
+      state.imagery = e.currentTarget.getAttribute("data-val");
+      syncImagery(); render();
+    });
+  }
+
+  // Model cards
+  var cards = $("modelGrid").querySelectorAll(".model-card");
+  for (var k=0; k<cards.length; k++){
+    cards[k].addEventListener("click", function(e){
+      state.model = e.currentTarget.getAttribute("data-model");
+      syncModel(); render();
+    });
+  }
+
+  // Panels
+  for (var pi=0; pi<PANEL_IDS.length; pi++){
+    if ($(PANEL_IDS[pi])) $(PANEL_IDS[pi]).addEventListener("toggle", function(){ save(); });
+  }
+
+  // Tabs
+  for (var ti=0; ti<TABS.length; ti++){
+    (function(id){
+      $(id).addEventListener("click", function(){ selectTab(id); });
+      $(id).addEventListener("keydown", function(e){
+        var idx = TABS.indexOf(id);
+        if (e.key === "ArrowRight"){ e.preventDefault(); selectTab(TABS[(idx + 1) % TABS.length]); }
+        if (e.key === "ArrowLeft"){ e.preventDefault(); selectTab(TABS[(idx + TABS.length - 1) % TABS.length]); }
+      });
+    })(TABS[ti]);
+  }
+
+  // Actions
+  $("copyPrompt").addEventListener("click", function(){ copyText($("promptOut").textContent, "Prompt"); });
+  $("copyRevise").addEventListener("click", function(){ copyText($("reviseOut").textContent, "Revision prompt"); });
+  $("copyCheck").addEventListener("click", function(){ copyText($("checkOut").textContent, "Checklist"); });
+  $("printCheck").addEventListener("click", function(){ window.print(); });
+
+  $("clearDefects").addEventListener("click", function(){
+    var boxes = document.querySelectorAll(".defect");
+    for (var i=0; i<boxes.length; i++){ boxes[i].checked = false; }
+    $("defectNotes").value = "";
+    render();
+    announce("Defects cleared.");
+  });
+
+  $("downloadTxt").addEventListener("click", function(){
+    download($("promptOut").textContent, slug(collect()) + "-prompt.txt");
+  });
+
+  $("downloadMd").addEventListener("click", function(){
+    var v = collect();
+    var md = "# Graphic prompt \u2014 " + v.course.code + " " + v.course.title + "\n\n" +
+      "**Topic:** " + v.topic + "  \n" +
+      "**Figures:** " + v.figures.map(function(f){ return f.name; }).join(", ") + "  \n" +
+      "**Deliverable:** " + v.deliverable.name + "\n\n" +
+      "## Prompt\n\n```\n" + $("promptOut").textContent + "\n```\n\n" +
+      "## Review checklist\n\n" +
+      $("checkOut").textContent.split("\n").map(function(line){
+        return line.indexOf("[ ] ") === 0 ? "- [ ] " + line.slice(4) : line;
+      }).join("\n") + "\n";
+    download(md, slug(v) + "-prompt.md", "text/markdown");
+  });
+
+  $("copyLink").addEventListener("click", function(){
+    var link = specLink();
+    window.location.hash = link.split("#")[1];
+    copyText(link, "Link");
+  });
+
+  $("exportJson").addEventListener("click", function(){
+    download(JSON.stringify(currentSpec(), null, 2), slug(collect()) + "-spec.json", "application/json");
+  });
+
+  $("importBtn").addEventListener("click", function(){ $("importJson").click(); });
+
+  $("importJson").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var parsed = null;
+      try { parsed = JSON.parse(String(reader.result)); }
+      catch(err){ announce("That file is not valid JSON."); return; }
+      if (parsed && parsed.profile && parsed.profile !== P.profile.id){
+        announce("That specification was written for a different department profile.");
+        return;
+      }
+      if (parsed && parsed.generator && parsed.generator !== P.profile.generator){
+        announce("That specification was written for the " + parsed.generator + " builder. Open that tool instead.");
+        return;
+      }
+      if (applySpec(parsed)){ render(); announce("Specification imported."); }
+      else announce("Could not read that specification.");
+    };
+    reader.onerror = function(){ announce("Could not read that file."); };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  $("resetForm").addEventListener("click", function(){
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+    window.location.hash = "";
+    window.location.reload();
+  });
+
+  $("themeToggle").addEventListener("click", function(){
+    var current = document.documentElement.getAttribute("data-theme");
+    var isDark = current === "dark" ||
+      (current !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    applyTheme(isDark ? "light" : "dark");
+  });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  buildGuide();
+  populateCourses();
+  buildStaticSelects();
+  buildDomainFields();
+  buildRules();
+  buildDefects();
+  buildPresets();
+  applyLayoutOptions();
+
+  renderCourseFacts();
+  populateTopics();
+  populateOutcomes();
+  populateDeliverables();
+  populateFigures();
+  syncDomainConditionals();
+  suggestAudience();
+  labelToggles();
+  wire();
+
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(STORAGE_KEY + "-theme"); } catch(e){}
+  if (savedTheme) applyTheme(savedTheme);
+  else {
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    $("themeToggle").textContent = prefersDark ? "Light mode" : "Dark mode";
+  }
+
+  // A shared link wins over whatever was last used on this machine.
+  var hashSpec = readHashSpec();
+  if (hashSpec){
+    applySpec(hashSpec);
+    announce("Loaded a shared specification.");
+  } else {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e){}
+    if (saved) applySpec(saved);
+  }
+
+  labelToggles();
+  syncReps(); syncImagery(); syncModel(); syncModeUi();
+  render();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+</body>
+</html>
